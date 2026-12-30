@@ -118,6 +118,11 @@ nav a:hover{background:var(--green);color:#03140a}
 @media(max-width:760px){nav a,nav a:hover{padding:7px 14px;font-size:.92rem}}
 .subhead{font-size:1.35rem;margin:38px 0 18px}
 .pairs{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
+.center{text-align:center;margin-top:22px}
+.card ul{margin-bottom:0}
+.cost{margin:0 0 18px}.work .cost b{color:var(--green)}
+.clip video{display:block;width:min(270px,100%);height:auto;aspect-ratio:9/16;margin:auto;border:1px solid var(--line);border-radius:22px;background:#050b08}
+@media(max-width:760px){.log{height:190px}.keys{min-height:84px}}
 .note{margin-top:24px;text-align:center;color:var(--text);font-size:1.05rem}
 </style>
 </head>
@@ -126,15 +131,16 @@ nav a:hover{background:var(--green);color:#03140a}
 <div class="wrap">
   <header>
     <a class="logo" href="#">Dante</a>
-    <nav><a href="#services">Послуги</a><a href="#works">Роботи</a><a href="#how">Як замовити</a><a href="#faq">Питання</a><a href="#contact">Контакт</a></nav>
+    <nav><a href="#services">Послуги та ціни</a><a href="#works">Роботи</a><a href="#how">Як замовити</a><a href="#faq">Питання</a><a href="#contact">Контакт</a></nav>
   </header>
   <main>
     <div class="hero">
       <div>
         <h1>Сайти та боти на замовлення</h1>
         <p class="lead">Роблю сайти, Telegram-ботів для запису клієнтів і рекламні ролики, веду соцмережі для малого бізнесу та приватних майстрів.</p>
-        <a class="btn fill" href="#contact">Замовити</a>
-        <a class="btn" href="#works">Подивитися приклади</a>
+        <a class="btn fill" href="https://t.me/dante_sites_bots" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Написати в Telegram</a>
+        <a class="btn" href="#services">Ціни</a>
+        <a class="btn" href="#works">Приклади</a>
       </div>
       <div>
         <div class="phonebox">
@@ -150,10 +156,12 @@ nav a:hover{background:var(--green);color:#03140a}
 <section id="services" class="reveal">
       <h2>Послуги та ціни</h2>
       <div class="grid pairs">
-        <div class="card"><h3>Сайт-візитка</h3><p>Одна сторінка про вас: послуги, приклади робіт, відповіді на питання та контакти.</p><span class="price">від 2 000 грн</span></div>
-        <div class="card"><h3>Повноцінний сайт</h3><p>Кілька розділів чи сторінок, докладні послуги та доповнення під вашу справу.</p><span class="price">від 4 000 грн</span></div>
+        <div class="card"><h3>Сайт-візитка</h3><p>Одна сторінка, щоб клієнт швидко зрозумів, що ви робите, і зв’язався з вами.</p><ul><li>послуги та ціни</li><li>приклади робіт</li><li>відповіді на питання</li><li>контакти з кнопками зв’язку</li></ul><span class="price">від 2 000 грн</span></div>
+        <div class="card"><h3>Повноцінний сайт</h3><p>Коли однієї сторінки замало.</p><ul><li>усе, що є у візитці</li><li>кілька розділів або сторінок</li><li>докладний опис послуг</li><li>доповнення під вашу справу</li></ul><span class="price">від 4 000 грн</span></div>
         <div class="card"><h3>Telegram-бот для запису</h3><p>Клієнт сам обирає послугу, день і час, а ви отримуєте сповіщення.</p><span class="price">від 5 000 грн</span></div>
         <div class="card"><h3>Повноцінний сайт і бот разом</h3><p>Клієнт знаходить вас на сайті та одразу переходить записатися в бот.</p><span class="price">від 8 000 грн</span></div>
+        <div class="card"><h3>Складні функції</h3><p>Те, що розробляється окремо під вас, наприклад примірка тату на манекені чи фото.</p><span class="price">від 10 000 грн</span></div>
+        <div class="card"><h3>Підтримка</h3><p>Дрібні правки на сайті чи в боті після здачі: ціни, графік, тексти.</p><span class="price">від 500 грн на місяць</span></div>
       </div>
       <h3 class="subhead">Відео та соцмережі</h3>
       <div class="grid pairs">
@@ -163,6 +171,7 @@ nav a:hover{background:var(--green);color:#03140a}
         <div class="card"><h3>Оформлення профілю</h3><p>Аватар, опис і 3 перші пости. Готово за 3 дні.</p><span class="price">від 1 000 грн</span></div>
       </div>
       <p class="note">Ціна залежить від складності. Розглянемо варіанти за вашим бюджетом.<br>Оплата двома частинами: 50% на старті, 50% після здачі.</p>
+      <p class="center"><a class="btn fill" href="https://t.me/dante_sites_bots" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Написати в Telegram</a></p>
     </section>
 
     
@@ -174,7 +183,18 @@ nav a:hover{background:var(--green);color:#03140a}
           <h3>Сайт тату-студії (демо)</h3>
           <p>Демонстраційний проєкт: студія, ескізи та ціни вигадані.</p>
           <ul><li>примірка тату на 3D-манекені або власному фото</li><li>галерея ескізів і калькулятор вартості</li><li>анімації та форма запису (демо)</li></ul>
+          <p class="cost">Сайт із такою приміркою: <b>від 10 000 грн</b></p>
           <a class="btn fill" href="tattoo/index.html">Відкрити сайт</a>
+        </div>
+      </article>
+      <article class="work reveal">
+        <div class="view"><img src="media/manicure.jpg" width="1100" height="700" loading="lazy" alt="Головна сторінка сайту-візитки кабінету манікюру"></div>
+        <div>
+          <h3>Сайт-візитка для майстра манікюру (демо)</h3>
+          <p>Демонстраційний проєкт: кабінет і ціни вигадані.</p>
+          <ul><li>усе на одній сторінці</li><li>послуги, приклади, питання й контакти</li><li>палітра, яка перефарбовує сторінку</li></ul>
+          <p class="cost">Схожа візитка: <b>від 2 000 грн</b></p>
+          <a class="btn fill" href="manicure/index.html">Відкрити сайт</a>
         </div>
       </article>
       <article class="work reveal">
@@ -191,6 +211,23 @@ nav a:hover{background:var(--green);color:#03140a}
           <a class="btn fill" href="https://t.me/dante_bar_demo_bot" target="_blank" rel="noopener">Спробувати в Telegram</a>
         </div>
       </article>
+      <article class="work reveal">
+        <div class="clip"><video src="media/video-example.mp4" poster="media/video-example.jpg" width="540" height="960" controls playsinline muted preload="none" aria-label="Рекламний ролик про послуги Dante, без звуку"></video></div>
+        <div>
+          <h3>Рекламний ролик</h3>
+          <p>Мій власний ролик про відео та соцмережі: 20 секунд, вертикальний, для сторіз і Reels.</p>
+          <p class="cost">Ролик про ваші послуги: <b>від 800 грн</b></p>
+        </div>
+      </article>
+      <article class="work reveal">
+        <div class="view"><img src="media/profile-example.jpg" width="1280" height="480" loading="lazy" alt="Аватар Dante і два пости в однаковому зеленому стилі"></div>
+        <div>
+          <h3>Оформлення профілю</h3>
+          <p>Приклад на моєму бренді: аватар і пости в одному стилі.</p>
+          <p class="cost">Аватар, опис і 3 перші пости: <b>від 1 000 грн</b></p>
+          <a class="btn" href="https://www.instagram.com/dante.sites.bots/" target="_blank" rel="noopener">Відкрити Instagram</a>
+        </div>
+      </article>
     </section>
     <section id="how">
       <h2 class="reveal">Як замовити</h2>
@@ -200,6 +237,14 @@ nav a:hover{background:var(--green);color:#03140a}
         <li><h3>Надсилаєте матеріали</h3><p>Назва, послуги з цінами, графік, контакти та, за бажанням, фото.</p></li>
         <li><h3>Отримуєте свій проєкт</h3><p>Послуги, графік і тексти налаштовані під вашу справу.</p></li>
       </ol>
+    </section>
+    <section id="after" class="reveal">
+      <h2>Умови та що буде після здачі</h2>
+      <div class="grid">
+        <div class="card"><h3>Правки</h3><p>У ціну сайту чи бота входять два кола правок. Подальші правки оплачуються окремо.</p></div>
+        <div class="card"><h3>Домен і сервер</h3><p>Оплачуються окремо від розробки. Сервер потрібен, щоб бот працював цілодобово.</p></div>
+        <div class="card"><h3>Зміни після здачі</h3><p>Змінити ціну чи графік можна разово або за підтримкою від 500 грн на місяць. Послуги, ціни й графік у боті ви змінюєте самі в панелі власника.</p></div>
+      </div>
     </section>
     <section id="faq" class="reveal">
       <h2>Часті питання</h2>
