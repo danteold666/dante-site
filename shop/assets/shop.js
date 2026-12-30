@@ -10,9 +10,13 @@
   const memo = { get(s, k) { try { return s.getItem(k); } catch { return null; } }, set(s, k, v) { try { s.setItem(k, v); } catch {} } };
   if (q.get('utm_source')) memo.set(sessionStorage, 'from', [q.get('utm_source'), q.get('utm_campaign')].filter(Boolean).join(' / ').slice(0, 60));
 
+  // Кошик перечитуємо перед кожною зміною: сайт може бути відкритий у двох вкладках
   let cart = {};
-  try { cart = JSON.parse(memo.get(localStorage, 'dstore-cart')) || {}; } catch {}
-  for (const k of Object.keys(cart)) if (!items[k]?.a || !(cart[k] > 0)) delete cart[k];
+  function load() {
+    cart = {};
+    try { for (const [k, n] of Object.entries(JSON.parse(memo.get(localStorage, 'dstore-cart')) || {})) if (Object.hasOwn(items, k) && items[k].a && n > 0) cart[k] = Math.min(20, Math.floor(n) || 1); } catch {}
+  }
+  load();
 
   const dlg = $('dialog.cart'), body = $('[data-cart-body]'), badge = $('[data-count]'), toast = $('.toast');
   let timer;
@@ -43,12 +47,13 @@
     const ls = lines();
     if (!ls.length) { body.replaceChildren(el('div', { className: 'empty' }, el('img', { src: up + 'assets/3d/box.webp', alt: '', width: 260, height: 214 }), el('p', { textContent: 'Кошик порожній. Оберіть щось із каталогу.' }), el('button', { type: 'button', className: 'btn', textContent: 'До товарів', onclick: () => dlg.close() }))); return; }
     list.replaceChildren(...ls.map(l => {
-      const change = d => () => { cart[l.k] = Math.min(20, l.n + d); if (cart[l.k] < 1) delete cart[l.k]; draw(); };
+      const change = d => () => { load(); cart[l.k] = Math.min(20, (cart[l.k] || 0) + d); if (cart[l.k] < 1) delete cart[l.k]; draw(); ($(`[data-q="${l.k}${d}"]`, body) ?? $('.close', dlg)).focus(); };
+      const step = (d, props) => { const b = el('button', { type: 'button', onclick: change(d), ...props }); b.dataset.q = l.k + d; return b; };
       return el('div', { className: 'row' },
         el('img', { src: l.i, alt: '', width: 72, height: 72 }), el('span', { textContent: l.t }), el('b', { textContent: money(l.p * l.n) }),
         el('div', { className: 'qty' },
-          el('button', { type: 'button', textContent: '−', ariaLabel: `Менше: ${l.t}`, onclick: change(-1) }), el('span', { textContent: l.n }),
-          el('button', { type: 'button', textContent: '+', ariaLabel: `Більше: ${l.t}`, onclick: change(1) })));
+          step(-1, { textContent: '−', ariaLabel: `Менше: ${l.t}` }), el('span', { textContent: l.n }),
+          step(1, { textContent: '+', ariaLabel: `Більше: ${l.t}` })));
     }), el('p', { className: 'sum' }, 'Разом без доставки', el('span', { className: 'price', textContent: money(total()) })));
     if (form.parentNode !== body) body.replaceChildren(list, form);
   }
@@ -79,17 +84,21 @@
       kids.push(el('a', { className: 'btn', href, target: '_blank', rel: 'noopener', textContent: 'Відкрити Telegram' }));
       window.open(href, '_blank', 'noopener');
     }
-    kids.push(el('p', {}, el('button', { type: 'button', className: 'link', textContent: 'Скопіювати текст', onclick: async () => { try { await navigator.clipboard.writeText(text); say('Текст скопійовано'); } catch { area.select(); } } })),
+    kids.push(el('p', {}, el('button', { type: 'button', className: 'link', textContent: 'Скопіювати текст', onclick: async e => { try { const b = e.currentTarget; await navigator.clipboard.writeText(text); b.textContent = 'Текст скопійовано'; } catch { area.select(); } } })),
       el('p', {}, el('button', { type: 'button', className: 'link', textContent: 'Змінити замовлення', onclick: draw })));
     const done = el('div', { className: 'done' }, ...kids);
-    body.replaceChildren(done); dlg.scrollTop = 0;
+    body.replaceChildren(done); dlg.scrollTop = 0; area.style.height = area.scrollHeight + 4 + 'px';
   };
+
+  addEventListener('storage', () => { load(); save(); });
+  addEventListener('pageshow', e => { if (e.persisted) { load(); save(); $$('.photo').forEach(p => p.style.viewTransitionName = ''); } });
+  $('[data-skip]')?.addEventListener('click', () => document.documentElement.classList.remove('intro'));
 
   document.addEventListener('click', e => {
     const add = e.target.closest('[data-add]');
-    if (add) { const k = add.dataset.add; cart[k] = Math.min(20, (cart[k] || 0) + 1); save(); if ('go' in add.dataset) { draw(); dlg.showModal(); } else { say(`У кошику: ${items[k].t}`); fly(add); } }
+    if (add) { const k = add.dataset.add; load(); cart[k] = Math.min(20, (cart[k] || 0) + 1); save(); if ('go' in add.dataset) { draw(); dlg.showModal(); } else { say(`У кошику: ${items[k].t}`); fly(add); } }
     if (e.target.closest('[data-open-cart]')) { draw(); dlg.showModal(); }
-    if (e.target.closest('[data-close-cart]') || e.target === dlg) dlg.close();
+    if (e.target.closest('[data-close-cart]') || (e.target === dlg && e.clientX < dlg.getBoundingClientRect().left)) dlg.close();
     const th = e.target.closest('[data-full]');
     if (th) { const m = $('[data-main]'); m.removeAttribute('srcset'); m.src = th.dataset.full; $$('[data-full]').forEach(b => b.setAttribute('aria-pressed', b === th)); }
     const cb = e.target.closest('[data-cat-btn]'); if (cb) { choose(cb.dataset.catBtn); if (!e.isTrusted) $('#katalog').scrollIntoView(); }
@@ -127,7 +136,13 @@
 
   const find = $('.find'), cells = $$('#katalog .cell');
   let cat = '';
-  function choose(c) { cat = c; $$('[data-cat-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.catBtn === c)); filter(); }
+  function choose(c) { cat = c; $$('[data-cat-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.catBtn === c));
+    const b = $('[data-cat-btn][aria-pressed=true]'), row = b.parentNode;
+    row.scrollLeft = b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2;
+    $('#kt').textContent = c ? b.textContent.trim() : 'Усі товари';
+    const u = new URL(location.href); c ? u.searchParams.set('cat', c) : u.searchParams.delete('cat'); history.replaceState(history.state, '', u);
+    filter();
+  }
   function filter() {
     const words = find.q.value.toLowerCase().replace(/['ʼ`]/g, '’').split(/\s+/).filter(Boolean);
     let n = 0;

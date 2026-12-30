@@ -12,38 +12,31 @@
   "categories": [
     {
       "id": "svitlo",
-      "title": "Світло",
-      "cover": "59987"
+      "title": "Світло"
     },
     {
       "id": "kukhnya",
-      "title": "Кухня",
-      "cover": "59752"
+      "title": "Кухня"
     },
     {
       "id": "dity",
-      "title": "Дітям",
-      "cover": "59982"
+      "title": "Дітям"
     },
     {
       "id": "tvaryny",
-      "title": "Котам і собакам",
-      "cover": "60052"
+      "title": "Котам і собакам"
     },
     {
       "id": "poryadok",
-      "title": "Порядок",
-      "cover": "59829"
+      "title": "Порядок"
     },
     {
       "id": "avto",
-      "title": "В авто",
-      "cover": "59579"
+      "title": "В авто"
     },
     {
       "id": "krasa",
-      "title": "Масаж",
-      "cover": "59960"
+      "title": "Масаж"
     }
   ]
 }

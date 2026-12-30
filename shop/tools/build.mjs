@@ -6,7 +6,6 @@ const cfg = readJson('config.json');
 const curated = readJson('data/curated.json');
 const stock = readJson('data/stock.json');
 const items = stock.items.filter(i => curated[i.sku] && i.images.length).map(i => ({ ...i, ...curated[i.sku] }));
-const bySku = new Map(items.map(i => [i.sku, i]));
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const money = n => n.toLocaleString('uk-UA').replace(/\s/g, '\u00a0') + '\u00a0грн';
@@ -74,7 +73,7 @@ const bag = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5
 
 // Виконується до першого показу сторінки: відкриття один раз за візит і фото, що перелітає між сторінками
 function headScript(home) {
-  return `(()=>{const d=document.documentElement;d.classList.add('js');${home ? `try{if(!sessionStorage.dstore&&!location.hash&&!location.search.includes('cat=')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.dstore=1;d.classList.add('intro');setTimeout(()=>d.classList.remove('intro'),6000)}}catch(e){}` : ''}
+  return `(()=>{const d=document.documentElement;d.classList.add('js');${home ? `try{if(!sessionStorage.dstore&&!location.hash&&!location.search.includes('cat=')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.dstore=1;d.classList.add('intro');setTimeout(()=>d.classList.remove('intro'),4500)}}catch(e){}` : ''}
 addEventListener('pagereveal',e=>{if(!e.viewTransition)return;d.classList.remove('intro');let s;try{s=navigation.activation.from.url.match(/\\/p\\/(\\w+)\\//)}catch(x){}const c=s&&!document.querySelector('.big')&&document.querySelector('.cell[data-sku="'+s[1]+'"] .photo');if(c){c.style.viewTransitionName='photo';e.viewTransition.finished.then(()=>c.style.viewTransitionName='')}})})()`;
 }
 
@@ -89,14 +88,13 @@ const card = (i, up) => `<li class="cell" data-sku="${esc(i.sku)}" data-cat="${e
 
 const write = (p, s) => { fs.mkdirSync((root + p).replace(/[^/]+$/, ''), { recursive: true }); fs.writeFileSync(root + p, s); };
 const cats = cfg.categories.filter(c => items.some(i => i.cat === c.id));
-const cover = c => (bySku.get(c.cover) ?? items.find(i => i.cat === c.id)).images[0];
 
 fs.rmSync(root + 'p', { recursive: true, force: true });
 
 write('index.html', page({
   title: `${cfg.name}: корисні речі для дому, дітей, тварин і авто`,
   description: 'Світильники, речі для кухні, іграшки, товари для котів і собак. Оплата при отриманні, доставка по Україні.',
-  path: '', image: sized(cover(cats[0]), 1000), up: '', home: true,
+  path: '', image: new URL('../media/og-shop.jpg', cfg.baseUrl).href, up: '', home: true,
   body: `<section class="hero">
   <div class="stage"><img class="poster" src="assets/3d/poster.webp" srcset="assets/3d/poster-m.webp 780w, assets/3d/poster.webp 1600w" sizes="100vw" alt="" width="1600" height="800"><span class="tip" hidden></span></div>
   <button type="button" class="skip-intro" data-skip>Пропустити</button>
@@ -142,7 +140,7 @@ ${near.length ? `<section class="wrap"><h2>Схожі товари</h2><ul class
 
 write('umovy/index.html', page({
   title: `Доставка й повернення | ${cfg.name}`, description: 'Як доставляємо, як оплатити й повернути товар, що робимо з вашими даними.',
-  path: 'umovy/', image: sized(cover(cats[0]), 1000), up: '../',
+  path: 'umovy/', image: new URL('../media/og-shop.jpg', cfg.baseUrl).href, up: '../',
   body: `<article class="wrap prose panel"><h1>Доставка й повернення</h1>
 <h2>Доставка</h2><p>Відправляємо Новою поштою та Укрпоштою по Україні. Вартість доставки рахує пошта за своїм тарифом. Точний термін підтвердимо, коли приймемо замовлення.</p>
 <h2>Оплата</h2><p>Платите при отриманні. Пошта може взяти комісію за переказ грошей, її суму покаже перевізник.</p>

@@ -90,11 +90,11 @@ async function start() {
     });
     // Товари
     TOYS.forEach((n, i) => {
-      const o = part[n], c = L[n], q = p((t - at.out - .3 - i * .08) / .8), e = outCubic(q);
+      const o = part[n], c = L[n], q = p((t - at.out - .3 - i * .08) / 1), e = outCubic(q), side = n === 'tvaryny' ? e : outCubic(p((q - .3) / .7));
       o.hover += ((over === n ? 1 : 0) - o.hover) * Math.min(1, dt * 10); o.spin *= Math.exp(-dt * 2.4);
       const inBox = n === 'tvaryny', away = inBox ? 0 : scroll * 2.4;
       const bob = inBox ? Math.max(0, Math.sin(t * .8)) * .1 : Math.sin(t * 1.1 + i * 1.7) * .13;
-      o.g.position.set((c[0] + Math.sign(c[0]) * away) * e, L.box[1] + .4 + (c[1] - L.box[1] - .4) * e + (inBox ? 0 : Math.sin(q * Math.PI) * 1.2) + bob * e, c[2] * e + o.hover * .5);
+      o.g.position.set((c[0] + Math.sign(c[0]) * away) * side, L.box[1] + .4 + (c[1] - L.box[1] - .4) * side + (inBox ? 0 : Math.sin(q * Math.PI) * 3) + bob * e, c[2] * side + o.hover * .5);
       o.g.scale.setScalar(Math.max(.001, c[3] * outBack(clamp(q * 1.1)) * (1 + o.hover * .14)));
       o.g.rotation.set(Math.sin(t * .7 + i) * .05, c[4] + (1 - e) * 4 + Math.sin(t * .6 + i * 2) * .16 + o.spin, Math.sin(t * .9 + i) * .05);
     });
@@ -132,13 +132,17 @@ async function start() {
   let on = true, id = 0;
   const loop = () => { frame(); id = on && !document.hidden && !calm ? requestAnimationFrame(loop) : 0; };
   const wake = () => { if (!id && on && !document.hidden && !calm) { clock.getDelta(); id = requestAnimationFrame(loop); } };
-  new IntersectionObserver(([e]) => { on = e.isIntersecting; wake(); }).observe(stage);
-  document.addEventListener('visibilitychange', wake);
   if (!calm) addEventListener('scroll', () => { scroll = clamp(scrollY / Math.max(1, H)); }, { passive: true });
   new ResizeObserver(resize).observe(stage); resize();
   await renderer.compileAsync(scene, camera);
   document.querySelector('[data-skip]')?.addEventListener('click', () => { t = Math.max(t, 6); done(); });
-  clock.getDelta(); loop();
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; wake(); }).observe(stage);
+  document.addEventListener('visibilitychange', wake);
+  // Телефон може забрати відеопам'ять: тоді лишаємо готову картинку
+  renderer.domElement.addEventListener('webglcontextlost', () => { on = false; stage.classList.remove('live'); renderer.domElement.remove(); done(); });
+  // Завантажилося запізно або відкриття пропустили: одразу показуємо готову сцену
+  if (intro && !root.classList.contains('intro')) t = 6;
+  clock.getDelta(); if (calm) frame(); else wake();
 }
 
 start().catch(() => { stage.classList.add('flat'); done(); });
