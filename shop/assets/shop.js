@@ -1,0 +1,112 @@
+(() => {
+  const { items, live, telegram } = window.SHOP;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const money = n => n.toLocaleString('uk-UA') + ' грн';
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+  // Звідки прийшов покупець (?utm_source=tiktok): додається до замовлення
+  const q = new URLSearchParams(location.search);
+  const memo = { get(s, k) { try { return s.getItem(k); } catch { return null; } }, set(s, k, v) { try { s.setItem(k, v); } catch {} } };
+  if (q.get('utm_source')) memo.set(sessionStorage, 'from', [q.get('utm_source'), q.get('utm_campaign')].filter(Boolean).join(' / ').slice(0, 60));
+
+  let cart = {};
+  try { cart = JSON.parse(memo.get(localStorage, 'polytsia-cart')) || {}; } catch {}
+  for (const k of Object.keys(cart)) if (!items[k]?.a || !(cart[k] > 0)) delete cart[k];
+
+  const dlg = $('dialog.cart'), body = $('[data-cart-body]'), badge = $('[data-count]'), toast = $('.toast');
+  let timer;
+  const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('on'), 2500); };
+  const lines = () => Object.entries(cart).map(([k, n]) => ({ k, n, ...items[k] }));
+  const total = () => lines().reduce((s, l) => s + l.p * l.n, 0);
+  const save = () => {
+    memo.set(localStorage, 'polytsia-cart', JSON.stringify(cart));
+    const n = lines().reduce((s, l) => s + l.n, 0);
+    badge.textContent = n; badge.hidden = !n;
+  };
+
+  const list = el('div'), form = el('form', { className: 'order', noValidate: true });
+  form.innerHTML = `
+    <h2>Куди доставити</h2>
+    <label>Ім’я та прізвище<input name="name" autocomplete="name" required></label>
+    <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="067 123 45 67" required></label>
+    <label>Пошта<select name="post"><option>Нова пошта, відділення</option><option>Нова пошта, поштомат</option><option>Укрпошта</option></select></label>
+    <label>Місто або село<input name="city" autocomplete="address-level2" required></label>
+    <label><span data-branch>Номер відділення</span><input name="branch" required></label>
+    <label>Коментар, якщо потрібно<textarea name="note" rows="2"></textarea></label>
+    <button class="btn">${live ? 'Перейти до Telegram' : 'Показати замовлення'}</button>
+    <p class="small">${live ? 'Відкриється Telegram із готовим повідомленням. Оплата при отриманні.' : 'Магазин ще не відкрито: ви побачите приклад замовлення, він нікуди не надсилається.'}</p>`;
+  form.post.onchange = () => { $('[data-branch]', form).textContent = { 1: 'Номер поштомата', 2: 'Індекс' }[form.post.selectedIndex] ?? 'Номер відділення'; };
+
+  function draw() {
+    save();
+    const ls = lines();
+    if (!ls.length) { body.replaceChildren(el('p', { textContent: 'Кошик порожній. Оберіть щось із полиці.' }), el('button', { type: 'button', className: 'link', textContent: 'До товарів', onclick: () => dlg.close() })); return; }
+    list.replaceChildren(...ls.map(l => {
+      const change = d => () => { cart[l.k] = Math.min(20, l.n + d); if (cart[l.k] < 1) delete cart[l.k]; draw(); };
+      return el('div', { className: 'row' },
+        el('img', { src: l.i, alt: '', width: 72, height: 72 }), el('span', { textContent: l.t }), el('b', { textContent: money(l.p * l.n) }),
+        el('div', { className: 'qty' },
+          el('button', { type: 'button', textContent: '−', ariaLabel: `Менше: ${l.t}`, onclick: change(-1) }), el('span', { textContent: l.n }),
+          el('button', { type: 'button', textContent: '+', ariaLabel: `Більше: ${l.t}`, onclick: change(1) })));
+    }), el('p', { className: 'sum' }, 'Разом без доставки', el('span', { className: 'tag', textContent: money(total()) })));
+    if (form.parentNode !== body) body.replaceChildren(list, form);
+  }
+
+  const phone = v => { const d = v.replace(/\D/g, '').replace(/^38(?=0)/, ''); return /^0\d{9}$/.test(d) ? '+38' + d : ''; };
+  function fail(input, text) {
+    const id = 'err-' + input.name;
+    input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id);
+    input.after(el('span', { className: 'err', id, textContent: text }));
+  }
+  form.onsubmit = e => {
+    e.preventDefault();
+    $$('.err', form).forEach(x => x.remove()); $$('[aria-invalid]', form).forEach(x => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
+    const v = n => form[n].value.trim();
+    if (v('name').length < 3) fail(form.elements.name, 'Напишіть ім’я та прізвище, як у документі: їх перевірять на пошті.');
+    if (!phone(v('phone'))) fail(form.phone, 'Потрібен номер із 10 цифр, наприклад 067 123 45 67.');
+    if (!v('city')) fail(form.city, 'Вкажіть місто або село.');
+    if (!/\d/.test(v('branch'))) fail(form.branch, 'Вкажіть номер або індекс.');
+    const bad = $('[aria-invalid]', form); if (bad) return bad.focus();
+    const from = memo.get(sessionStorage, 'from');
+    const text = ['Нове замовлення', '', ...lines().map(l => `${l.t} (арт. ${l.k}): ${l.n} шт. × ${money(l.p)}`), `Разом: ${money(total())}, оплата при отриманні`, '',
+      v('name'), phone(v('phone')), `${v('post')}: ${v('city')}, ${v('branch')}`, v('note') && `Коментар: ${v('note')}`, from && `Звідки: ${from}`].filter((x, i, a) => x || (x === '' && a[i - 1])).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    const area = el('textarea', { readOnly: true, value: text, ariaLabel: 'Текст замовлення' });
+    const kids = [el('h2', { textContent: live ? 'Залишилось надіслати' : 'Так виглядатиме замовлення' }),
+      el('p', { textContent: live ? 'У Telegram натисніть «Надіслати». Якщо чат порожній, скопіюйте текст і вставте його там.' : 'Магазин ще не відкрито, тому нічого не надіслано.' }), area];
+    if (live) {
+      const href = `https://t.me/${telegram}?text=${encodeURIComponent(text)}`;
+      kids.push(el('a', { className: 'btn', href, target: '_blank', rel: 'noopener', textContent: 'Відкрити Telegram' }));
+      window.open(href, '_blank', 'noopener');
+    }
+    kids.push(el('p', {}, el('button', { type: 'button', className: 'link', textContent: 'Скопіювати текст', onclick: async () => { try { await navigator.clipboard.writeText(text); say('Текст скопійовано'); } catch { area.select(); } } })),
+      el('p', {}, el('button', { type: 'button', className: 'link', textContent: 'Змінити замовлення', onclick: draw })));
+    const done = el('div', { className: 'done' }, ...kids);
+    body.replaceChildren(done); dlg.scrollTop = 0;
+  };
+
+  document.addEventListener('click', e => {
+    const add = e.target.closest('[data-add]');
+    if (add) { const k = add.dataset.add; cart[k] = Math.min(20, (cart[k] || 0) + 1); save(); if ('go' in add.dataset) { draw(); dlg.showModal(); } else say(`У кошику: ${items[k].t}`); }
+    if (e.target.closest('[data-open-cart]')) { draw(); dlg.showModal(); }
+    if (e.target.closest('[data-close-cart]') || e.target === dlg) dlg.close();
+    const th = e.target.closest('[data-full]');
+    if (th) { const m = $('[data-main]'); m.removeAttribute('srcset'); m.src = th.dataset.full; $$('[data-full]').forEach(b => b.setAttribute('aria-pressed', b === th)); }
+    const pick = e.target.closest('[data-pick]'); if (pick) choose(pick.dataset.pick);
+    const cb = e.target.closest('[data-cat-btn]'); if (cb) choose(cb.dataset.catBtn);
+    if (e.target.closest('[data-reset]')) { find.reset(); choose(''); }
+  });
+
+  const find = $('.find'), cells = $$('#katalog .cell');
+  let cat = '';
+  function choose(c) { cat = c; $$('[data-cat-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.catBtn === c)); filter(); }
+  function filter() {
+    const words = find.q.value.toLowerCase().replace(/['ʼ`]/g, '’').split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const c of cells) { c.hidden = !((!cat || c.dataset.cat === cat) && words.every(w => c.dataset.text.includes(w))); n += !c.hidden; }
+    const dir = { up: 1, down: -1 }[find.sort.value];
+    $('.goods').append(...(dir ? [...cells].sort((a, b) => dir * (a.dataset.price - b.dataset.price)) : cells));
+    $('.none').hidden = n > 0; $('.goods').hidden = !n;
+  }
+  if (find) { find.oninput = filter; find.onsubmit = e => e.preventDefault(); if ($$('[data-cat-btn]').some(b => b.dataset.catBtn === q.get('cat'))) choose(q.get('cat')); }
+  save();
+})();
