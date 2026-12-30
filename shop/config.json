@@ -1,17 +1,49 @@
 {
-  "name": "Полиця",
+  "name": "D-Store",
   "live": false,
   "baseUrl": "https://danteold666.github.io/dante-site/shop/",
   "telegram": "dante_sites_bots",
   "seller": null,
-  "pricing": { "multiplier": 1.5, "minMargin": 150, "feedMarkupPercent": 0 },
+  "pricing": {
+    "multiplier": 1.5,
+    "minMargin": 150,
+    "feedMarkupPercent": 0
+  },
   "categories": [
-    { "id": "svitlo", "title": "Світло", "cover": "59987" },
-    { "id": "kukhnya", "title": "Кухня", "cover": "59752" },
-    { "id": "dity", "title": "Дітям", "cover": "59982" },
-    { "id": "tvaryny", "title": "Котам і собакам", "cover": "60052" },
-    { "id": "poryadok", "title": "Порядок", "cover": "59829" },
-    { "id": "avto", "title": "В авто", "cover": "59579" },
-    { "id": "krasa", "title": "Масаж", "cover": "59960" }
+    {
+      "id": "svitlo",
+      "title": "Світло",
+      "cover": "59987"
+    },
+    {
+      "id": "kukhnya",
+      "title": "Кухня",
+      "cover": "59752"
+    },
+    {
+      "id": "dity",
+      "title": "Дітям",
+      "cover": "59982"
+    },
+    {
+      "id": "tvaryny",
+      "title": "Котам і собакам",
+      "cover": "60052"
+    },
+    {
+      "id": "poryadok",
+      "title": "Порядок",
+      "cover": "59829"
+    },
+    {
+      "id": "avto",
+      "title": "В авто",
+      "cover": "59579"
+    },
+    {
+      "id": "krasa",
+      "title": "Масаж",
+      "cover": "59960"
+    }
   ]
 }

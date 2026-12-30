@@ -32,48 +32,58 @@ function page({ title, description, path, image, up, body, home = false }) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(image)}">
-<meta name="theme-color" content="#2348c9">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%232348c9'/%3E%3Cpath d='M5 5h10v9H5zM17 5h10v9H17zM5 18h22v6H5z' fill='%23fff'/%3E%3Cpath d='M9 22h9v6H9z' fill='%23ffd43a'/%3E%3C/svg%3E">
-<link rel="preload" href="${up}assets/fonts/dela-gothic-one-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#7fb4ff">
+<link rel="icon" type="image/webp" href="${up}assets/3d/box.webp">
+<link rel="preload" href="${up}assets/fonts/montserrat-alternates-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/shop.css">
+<script>${headScript(home)}</script>
 </head>
-<body data-up="${up}">
+<body>
+<div class="bg" aria-hidden="true"></div>
 <a class="skip" href="#main">До товарів</a>
 ${cfg.live ? '' : '<p class="notice">Магазин готується до відкриття. Кошик можна спробувати, але замовлення ще не приймаємо.</p>'}
 <header class="top wrap">
-  <a class="logo" href="${home ? '#main' : up + 'index.html'}">${esc(cfg.name)}</a>
+  <a class="logo" href="${home ? '#main' : up + 'index.html'}"><img src="${up}assets/3d/word.webp" width="900" height="210" alt="${esc(cfg.name)}"></a>
   <nav aria-label="Головне меню"><a href="${home ? '' : up + 'index.html'}#katalog">Товари</a><a href="${up}umovy/index.html">Доставка й повернення</a></nav>
-  <button class="cart-btn" type="button" data-open-cart>Кошик <b data-count hidden>0</b></button>
+  <button class="btn cart-btn" type="button" data-open-cart>${bag}Кошик <b data-count hidden>0</b></button>
 </header>
 <main id="main">
 ${body}
 </main>
-<footer class="wrap foot">
+<footer class="foot"><div class="wrap">
   <p><b>${esc(cfg.name)}</b><br>Ціни та наявність оновлено ${stock.updated.split('-').reverse().join('.')}.</p>
   <p><a href="${up}umovy/index.html">Доставка й повернення</a><br><a href="https://t.me/${esc(cfg.telegram)}" target="_blank" rel="noopener">Написати в Telegram</a></p>
   <p>Сайт зробив <a href="${up}../index.html">Dante</a></p>
-</footer>
+</div></footer>
 <dialog class="cart" aria-labelledby="cart-title">
   <div class="cart-head"><h2 id="cart-title">Кошик</h2><button type="button" class="close" data-close-cart>Закрити</button></div>
   <div data-cart-body></div>
 </dialog>
 <p class="toast" role="status" aria-live="polite"></p>
 <script>window.SHOP=${JSON.stringify({
-    live: cfg.live, telegram: cfg.telegram,
+    up, live: cfg.live, telegram: cfg.telegram,
     items: Object.fromEntries(items.map(i => [i.sku, { t: i.title, p: i.price, a: i.available, i: sized(i.images[0], 300) }])),
   }).replace(/</g, '\\u003c')}</script>
-<script src="${up}assets/shop.js" defer></script>
+<script src="${up}assets/shop.js" defer></script>${home ? '\n<script type="module" src="assets/scene.js"></script>' : ''}
 </body>
 </html>
 `;
 }
 
-const card = (i, up) => `<li class="cell" data-cat="${esc(i.cat)}" data-price="${i.price}" data-text="${esc((i.title + ' ' + i.text).toLowerCase())}">
+const bag = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>';
+
+// Виконується до першого показу сторінки: відкриття один раз за візит і фото, що перелітає між сторінками
+function headScript(home) {
+  return `(()=>{const d=document.documentElement;d.classList.add('js');${home ? `try{if(!sessionStorage.dstore&&!location.hash&&!location.search.includes('cat=')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.dstore=1;d.classList.add('intro');setTimeout(()=>d.classList.remove('intro'),6000)}}catch(e){}` : ''}
+addEventListener('pagereveal',e=>{if(!e.viewTransition)return;d.classList.remove('intro');let s;try{s=navigation.activation.from.url.match(/\\/p\\/(\\w+)\\//)}catch(x){}const c=s&&!document.querySelector('.big')&&document.querySelector('.cell[data-sku="'+s[1]+'"] .photo');if(c){c.style.viewTransitionName='photo';e.viewTransition.finished.then(()=>c.style.viewTransitionName='')}})})()`;
+}
+
+const card = (i, up) => `<li class="cell" data-sku="${esc(i.sku)}" data-cat="${esc(i.cat)}" data-price="${i.price}" data-text="${esc((i.title + ' ' + i.text).toLowerCase())}">
   <a class="photo" href="${up}p/${esc(i.sku)}/index.html">${img(i.images[0], i.title, '(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px')}</a>
   <div class="edge">
-    <span class="tag">${money(i.price)}</span>
     <h3><a href="${up}p/${esc(i.sku)}/index.html">${esc(i.title)}</a></h3>
-    ${i.available ? `<button type="button" class="add" data-add="${esc(i.sku)}" aria-label="Додати в кошик: ${esc(i.title)}">У кошик</button>` : '<span class="out">Немає в наявності</span>'}
+    <span class="price">${money(i.price)}</span>
+    ${i.available ? `<button type="button" class="btn add" data-add="${esc(i.sku)}" aria-label="Додати в кошик: ${esc(i.title)}">${bag}У кошик</button>` : '<span class="out">Немає в наявності</span>'}
   </div>
 </li>`;
 
@@ -87,25 +97,26 @@ write('index.html', page({
   title: `${cfg.name}: корисні речі для дому, дітей, тварин і авто`,
   description: 'Світильники, речі для кухні, іграшки, товари для котів і собак. Оплата при отриманні, доставка по Україні.',
   path: '', image: sized(cover(cats[0]), 1000), up: '', home: true,
-  body: `<section class="hero wrap">
-  <div class="say"><h1>Корисне стоїть на видноті</h1>
-  <p>Речі для дому, дітей, тварин і авто. Платите, коли забираєте посилку.</p></div>
-  <ul class="unit rack">
-${cats.map((c, n) => `    <li><a href="#katalog" data-pick="${esc(c.id)}">${img(cover(c), '', '(max-width:640px) 50vw, 400px', n < 4 ? 'fetchpriority="high"' : 'loading="lazy"')}<span class="tag">${esc(c.title)}</span></a></li>`).join('\n')}
-  </ul>
+  body: `<section class="hero">
+  <div class="stage"><img class="poster" src="assets/3d/poster.webp" srcset="assets/3d/poster-m.webp 780w, assets/3d/poster.webp 1600w" sizes="100vw" alt="" width="1600" height="800"><span class="tip" hidden></span></div>
+  <button type="button" class="skip-intro" data-skip>Пропустити</button>
+  <div class="wrap say"><h1>Знахідки для дому, дітей, тварин і авто</h1>
+  <p>Оберіть річ, замовте за хвилину й заплатіть, коли заберете посилку.</p>
+  <a class="btn big-btn" href="#katalog">Обрати товар</a></div>
 </section>
+<div class="tape" aria-hidden="true"><div>${('<span>Оплата при отриманні</span><i></i><span>Нова пошта й Укрпошта</span><i></i><span>14 днів на повернення</span><i></i>').repeat(6)}</div></div>
 <section class="wrap" id="katalog" aria-labelledby="kt">
   <div class="kt"><h2 id="kt">Усі товари</h2>
   <form class="find" role="search"><label>Пошук<input type="search" name="q" autocomplete="off"></label>
-  <label>Порядок<select name="sort"><option value="">Як на полиці</option><option value="up">Спочатку дешевші</option><option value="down">Спочатку дорожчі</option></select></label></form></div>
-  <div class="cats" role="group" aria-label="Категорії"><button type="button" data-cat-btn="" aria-pressed="true">Усі</button>${cats.map(c => `<button type="button" data-cat-btn="${esc(c.id)}" aria-pressed="false">${esc(c.title)}</button>`).join('')}</div>
+  <label>Порядок<select name="sort"><option value="">Наш вибір</option><option value="up">Спочатку дешевші</option><option value="down">Спочатку дорожчі</option></select></label></form></div>
+  <div class="cats" role="group" aria-label="Категорії"><button type="button" data-cat-btn="" data-pick="" aria-pressed="true"><img src="assets/3d/box.webp" alt="" width="280" height="230">Усі</button>${cats.map(c => `<button type="button" data-cat-btn="${esc(c.id)}" data-pick="${esc(c.id)}" aria-pressed="false"><img src="assets/3d/${esc(c.id)}.webp" alt="" width="280" height="280">${esc(c.title)}</button>`).join('')}</div>
   <p class="none" hidden>Нічого не знайшлося. Спробуйте коротше слово або <button type="button" data-reset>покажіть усі товари</button>.</p>
-  <ul class="unit goods">
+  <ul class="goods">
 ${items.map(i => card(i, '')).join('\n')}
   </ul>
 </section>
 <section class="wrap how" aria-labelledby="how"><h2 id="how">Як замовити</h2>
-  <ol><li><b>Зберіть кошик</b>Залиште ім’я, телефон і відділення пошти.</li><li><b>Надішліть у Telegram</b>Замовлення відкриється готовим повідомленням, лишиться натиснути «Надіслати».</li><li><b>Заберіть і заплатіть</b>Огляньте посилку на пошті, а потім оплатіть.</li></ol>
+  <ol class="steps"><li><b>Зберіть кошик</b>Залиште ім’я, телефон і відділення пошти.</li><li><b>Надішліть у Telegram</b>Замовлення відкриється готовим повідомленням, лишиться натиснути «Надіслати».</li><li><b>Заберіть і заплатіть</b>Огляньте посилку на пошті, а потім оплатіть.</li></ol>
 </section>`,
 }));
 
@@ -120,19 +131,19 @@ for (const i of items) {
   ${i.images.length > 1 ? `<div class="thumbs">${i.images.map((u, n) => `<button type="button" data-full="${esc(sized(u, 1000))}" aria-pressed="${n === 0}" aria-label="Фото ${n + 1}"><img src="${esc(sized(u, 1000))}" width="90" height="90" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div>
   <div class="info"><p class="back"><a href="../../index.html?cat=${esc(i.cat)}#katalog">${esc(cat?.title ?? 'Усі товари')}</a></p>
   <h1>${esc(i.title)}</h1><p class="text">${esc(i.text)}</p>
-  <p class="tag price">${money(i.price)}</p>
-  ${i.available ? `<button type="button" class="btn" data-add="${esc(i.sku)}" data-go>Додати в кошик</button>` : '<p class="out">Зараз немає в наявності</p>'}
+  <p class="price">${money(i.price)}</p>
+  ${i.available ? `<button type="button" class="btn big-btn" data-add="${esc(i.sku)}" data-go>${bag}Додати в кошик</button>` : '<p class="out">Зараз немає в наявності</p>'}
   <dl>${i.specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>Артикул</dt><dd>${esc(i.sku)}</dd></div></dl>
   <p class="small">Нова пошта або Укрпошта, оплата при отриманні. <a href="../../umovy/index.html">Доставка й повернення</a></p></div>
 </article>
-${near.length ? `<section class="wrap"><h2>З тієї ж полиці</h2><ul class="unit goods">${near.map(x => card(x, '../../')).join('\n')}</ul></section>` : ''}`,
+${near.length ? `<section class="wrap"><h2>Схожі товари</h2><ul class="goods">${near.map(x => card(x, '../../')).join('\n')}</ul></section>` : ''}`,
   }));
 }
 
 write('umovy/index.html', page({
   title: `Доставка й повернення | ${cfg.name}`, description: 'Як доставляємо, як оплатити й повернути товар, що робимо з вашими даними.',
   path: 'umovy/', image: sized(cover(cats[0]), 1000), up: '../',
-  body: `<article class="wrap prose"><h1>Доставка й повернення</h1>
+  body: `<article class="wrap prose panel"><h1>Доставка й повернення</h1>
 <h2>Доставка</h2><p>Відправляємо Новою поштою та Укрпоштою по Україні. Вартість доставки рахує пошта за своїм тарифом. Точний термін підтвердимо, коли приймемо замовлення.</p>
 <h2>Оплата</h2><p>Платите при отриманні. Пошта може взяти комісію за переказ грошей, її суму покаже перевізник.</p>
 <h2>Повернення</h2><p>Товар належної якості можна повернути протягом 14 днів, не рахуючи дня покупки, якщо ним не користувалися та збереглися упаковка, ярлики й чек. Доставку назад у такому разі оплачує покупець. Деякі товари за законом не повертаються, якщо вони справні.</p><p>Якщо річ прийшла з браком або не та, напишіть нам і додайте фото.</p>

@@ -1,5 +1,6 @@
 (() => {
-  const { items, live, telegram } = window.SHOP;
+  const { up, items, live, telegram } = window.SHOP;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const money = n => n.toLocaleString('uk-UA') + ' грн';
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -10,7 +11,7 @@
   if (q.get('utm_source')) memo.set(sessionStorage, 'from', [q.get('utm_source'), q.get('utm_campaign')].filter(Boolean).join(' / ').slice(0, 60));
 
   let cart = {};
-  try { cart = JSON.parse(memo.get(localStorage, 'polytsia-cart')) || {}; } catch {}
+  try { cart = JSON.parse(memo.get(localStorage, 'dstore-cart')) || {}; } catch {}
   for (const k of Object.keys(cart)) if (!items[k]?.a || !(cart[k] > 0)) delete cart[k];
 
   const dlg = $('dialog.cart'), body = $('[data-cart-body]'), badge = $('[data-count]'), toast = $('.toast');
@@ -19,7 +20,7 @@
   const lines = () => Object.entries(cart).map(([k, n]) => ({ k, n, ...items[k] }));
   const total = () => lines().reduce((s, l) => s + l.p * l.n, 0);
   const save = () => {
-    memo.set(localStorage, 'polytsia-cart', JSON.stringify(cart));
+    memo.set(localStorage, 'dstore-cart', JSON.stringify(cart));
     const n = lines().reduce((s, l) => s + l.n, 0);
     badge.textContent = n; badge.hidden = !n;
   };
@@ -40,7 +41,7 @@
   function draw() {
     save();
     const ls = lines();
-    if (!ls.length) { body.replaceChildren(el('p', { textContent: 'Кошик порожній. Оберіть щось із полиці.' }), el('button', { type: 'button', className: 'link', textContent: 'До товарів', onclick: () => dlg.close() })); return; }
+    if (!ls.length) { body.replaceChildren(el('div', { className: 'empty' }, el('img', { src: up + 'assets/3d/box.webp', alt: '', width: 260, height: 214 }), el('p', { textContent: 'Кошик порожній. Оберіть щось із каталогу.' }), el('button', { type: 'button', className: 'btn', textContent: 'До товарів', onclick: () => dlg.close() }))); return; }
     list.replaceChildren(...ls.map(l => {
       const change = d => () => { cart[l.k] = Math.min(20, l.n + d); if (cart[l.k] < 1) delete cart[l.k]; draw(); };
       return el('div', { className: 'row' },
@@ -48,7 +49,7 @@
         el('div', { className: 'qty' },
           el('button', { type: 'button', textContent: '−', ariaLabel: `Менше: ${l.t}`, onclick: change(-1) }), el('span', { textContent: l.n }),
           el('button', { type: 'button', textContent: '+', ariaLabel: `Більше: ${l.t}`, onclick: change(1) })));
-    }), el('p', { className: 'sum' }, 'Разом без доставки', el('span', { className: 'tag', textContent: money(total()) })));
+    }), el('p', { className: 'sum' }, 'Разом без доставки', el('span', { className: 'price', textContent: money(total()) })));
     if (form.parentNode !== body) body.replaceChildren(list, form);
   }
 
@@ -86,15 +87,43 @@
 
   document.addEventListener('click', e => {
     const add = e.target.closest('[data-add]');
-    if (add) { const k = add.dataset.add; cart[k] = Math.min(20, (cart[k] || 0) + 1); save(); if ('go' in add.dataset) { draw(); dlg.showModal(); } else say(`У кошику: ${items[k].t}`); }
+    if (add) { const k = add.dataset.add; cart[k] = Math.min(20, (cart[k] || 0) + 1); save(); if ('go' in add.dataset) { draw(); dlg.showModal(); } else { say(`У кошику: ${items[k].t}`); fly(add); } }
     if (e.target.closest('[data-open-cart]')) { draw(); dlg.showModal(); }
     if (e.target.closest('[data-close-cart]') || e.target === dlg) dlg.close();
     const th = e.target.closest('[data-full]');
     if (th) { const m = $('[data-main]'); m.removeAttribute('srcset'); m.src = th.dataset.full; $$('[data-full]').forEach(b => b.setAttribute('aria-pressed', b === th)); }
-    const pick = e.target.closest('[data-pick]'); if (pick) choose(pick.dataset.pick);
-    const cb = e.target.closest('[data-cat-btn]'); if (cb) choose(cb.dataset.catBtn);
+    const cb = e.target.closest('[data-cat-btn]'); if (cb) { choose(cb.dataset.catBtn); if (!e.isTrusted) $('#katalog').scrollIntoView(); }
+    // Фото обраного товару перелітає на його сторінку
+    const link = e.target.closest('.cell a'); if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey) link.closest('.cell').querySelector('.photo').style.viewTransitionName = $('.big') ? '' : 'photo';
     if (e.target.closest('[data-reset]')) { find.reset(); choose(''); }
   });
+
+  function fly(btn) {
+    const cartBtn = $('.cart-btn'), img = btn.closest('.cell')?.querySelector('.photo img');
+    if (calm || !img) return;
+    const a = img.getBoundingClientRect(), b = cartBtn.getBoundingClientRect(), c = img.cloneNode();
+    c.className = 'fly'; c.alt = ''; Object.assign(c.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+    document.body.append(c);
+    const x = b.left + b.width / 2 - a.left - a.width / 2, y = b.top + b.height / 2 - a.top - a.height / 2;
+    c.animate([{ transform: 'none' }, { transform: `translate(${x * .35}px,${y * .5 - 60}px) rotate(-14deg) scale(.6)`, offset: .45 }, { transform: `translate(${x}px,${y}px) rotate(20deg) scale(.08)`, opacity: .6 }], { duration: 650, easing: 'cubic-bezier(.4,0,.4,1)' })
+      .finished.finally(() => { c.remove(); cartBtn.classList.remove('bump'); void cartBtn.offsetWidth; cartBtn.classList.add('bump'); });
+  }
+
+  // Картки й фото нахиляються за курсором
+  if (!calm && matchMedia('(hover: hover)').matches) for (const c of $$('.cell, .big')) {
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--ry', (x - .5) * 9 + 'deg'); c.style.setProperty('--rx', (.5 - y) * 7 + 'deg');
+      c.style.setProperty('--x', x * 100 + '%'); c.style.setProperty('--y', y * 100 + '%');
+    });
+    c.addEventListener('pointerleave', () => { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
+  }
+  // Лінія кроків заповнюється під час прокрутки
+  const steps = $('.steps');
+  if (steps && !calm) {
+    const upd = () => { const r = steps.getBoundingClientRect(); steps.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / (r.height + innerHeight * .3)))); };
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
 
   const find = $('.find'), cells = $$('#katalog .cell');
   let cat = '';
