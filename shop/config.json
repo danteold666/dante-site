@@ -1,0 +1,42 @@
+{
+  "name": "D-Store",
+  "live": false,
+  "baseUrl": "https://danteold666.github.io/dante-site/shop/",
+  "telegram": "dante_sites_bots",
+  "seller": null,
+  "pricing": {
+    "multiplier": 1.5,
+    "minMargin": 150,
+    "feedMarkupPercent": 0
+  },
+  "categories": [
+    {
+      "id": "svitlo",
+      "title": "Світло"
+    },
+    {
+      "id": "kukhnya",
+      "title": "Кухня"
+    },
+    {
+      "id": "dity",
+      "title": "Дітям"
+    },
+    {
+      "id": "tvaryny",
+      "title": "Котам і собакам"
+    },
+    {
+      "id": "poryadok",
+      "title": "Порядок"
+    },
+    {
+      "id": "avto",
+      "title": "В авто"
+    },
+    {
+      "id": "krasa",
+      "title": "Масаж"
+    }
+  ]
+}
