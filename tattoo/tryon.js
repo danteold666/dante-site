@@ -70,7 +70,7 @@ function makeParts(){
   }
   const torso=(id,group,label,name,x,y,z,size,view)=>PARTS[id]={name,group,label,c:[x,y],f:[0,0,z],size,view};
   const[cy,ca,cx,cs]=S.chest;
-  torso("chest","chest","Всі груди","Груди",0,cy,1,ca,.66);
+  torso("chest","chest","Груди повністю","Груди",0,cy,1,ca,.66);
   torso("chestL","chest","Ліва частина","Груди зліва",cx,cy,1,cs,.6);
   torso("chestR","chest","Права частина","Груди справа",-cx,cy,1,cs,.6);
   torso("stomach",null,null,"Живіт",0,S.stomach[0],1,S.stomach[1],.64);
@@ -234,7 +234,7 @@ const button=(box,id,text,click)=>{const b=document.createElement("button");b.ty
 function select(id,turn=true){
   if(turn||!base.length)yaw=0;
   else{const d=cam.position.clone().sub(frameOf(id).C),f=frameOf(id).f,a=Math.atan2(d.x,d.z)-Math.atan2(f.x,f.z);yaw=Math.atan2(Math.sin(a),Math.cos(a));}
-  part=id;off=[0,0];const s=PARTS[id];window.tattooPlace=s.name+(sex==="f"?" (жіноча постать)":"");
+  part=id;off=[0,0];const s=PARTS[id];window.tattooPlace=s.name.replace(" пр."," (праворуч)").replace(" лів."," (ліворуч)")+(sex==="f"?" (жіноча постать)":"");
   mark("#parts",k=>k===(s.group||id));
   $("subparts").replaceChildren();$("subparts").hidden=!s.group;
   if(s.group)for(const k in PARTS)if(PARTS[k].group===s.group)button("subparts",k,PARTS[k].label,()=>select(k));
@@ -294,6 +294,10 @@ cv.onpointerup=e=>{
   drag=null;
 };
 cv.onpointercancel=()=>drag=null;
+cv.addEventListener("keydown",e=>{
+  const step={ArrowLeft:.2,ArrowRight:-.2}[e.key];if(!step)return;
+  e.preventDefault();yaw+=step;update(false);
+});
 
 ["tsize","trot"].forEach(id=>$(id).addEventListener("input",()=>update()));
 $("tink").addEventListener("input",()=>update(false));
