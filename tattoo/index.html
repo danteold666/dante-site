@@ -86,6 +86,14 @@ details p{color:var(--muted);margin-top:10px}
 .thumbs button.on{border-color:var(--red)}
 .thumbs svg{width:100%;height:100%;display:block}
 #photo{display:none}
+.view{min-width:0}
+#stage3d{width:100%;aspect-ratio:4/5;display:block;border:1px solid var(--line);cursor:grab;touch-action:pan-y}
+#stage3d:active{cursor:grabbing}
+.cap{color:var(--muted);margin-bottom:8px}
+@media(max-width:760px){#bodybox{margin-top:-24px}#bodybox .cap{display:none}#thickbox{margin-bottom:6px}}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.parts button{background:#111010;border:1px solid var(--line);border-radius:12px;color:var(--bone);font:inherit;font-size:.8rem;line-height:1.2;padding:8px 2px;cursor:pointer}
+.parts button.on{border-color:var(--red);background:var(--red);color:#fff}
 @media(max-width:760px){.try{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.9rem;text-align:center}
 .reveal>*{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
@@ -151,18 +159,24 @@ section{padding:56px 0}
   <section id="try" class="reveal">
     <h2><small>ПРИМІРКА</small>Приміряйте тату</h2>
     <div class="try">
-      <canvas id="stage" width="600" height="750" aria-label="Примірка ескізу на руці. Перетягуйте, щоб перемістити."></canvas>
+      <div class="view"><canvas id="stage3d" aria-label="3D-манекен. Перетягуйте тату, щоб перемістити; проведіть убік, щоб покрутити." hidden></canvas><canvas id="stage" width="600" height="750" aria-label="Примірка ескізу. Перетягуйте, щоб перемістити."></canvas></div>
       <div>
+        <div id="bodybox" hidden>
+          <p class="cap">Частина тіла</p>
+          <div class="parts" id="parts"></div>
+          <label id="thickbox"><span id="thickname">Товщина рук</span>: <output id="thickval">100%</output><input type="range" id="thick" min="75" max="140" value="100"></label>
+        </div>
+        <p class="cap">Ескіз</p>
         <div class="thumbs" id="thumbs"></div>
         <label>Розмір<input type="range" id="tsize" min="80" max="460" value="230"></label>
         <label>Поворот<input type="range" id="trot" min="-180" max="180" value="0"></label>
         <label>Насиченість<input type="range" id="tink" min="30" max="100" value="85"></label>
-        <label>Вигин по руці<input type="range" id="tcurve" min="0" max="100" value="65"></label>
+        <label id="curvebox">Вигин по руці<input type="range" id="tcurve" min="0" max="100" value="65"></label>
         <label class="btn" for="photo" tabindex="0" id="upload">Завантажити своє фото</label><input type="file" id="photo" accept="image/*">
-        <button type="button" class="btn" id="arm" hidden>Повернути малюнок руки</button>
+        <button type="button" class="btn" id="arm" hidden>Повернути манекен</button>
         <button type="button" class="btn" id="save">Зберегти картинку</button>
         <button type="button" class="btn red" id="pick">Хочу такий</button>
-        <p style="color:var(--muted)">Перетягуйте тату пальцем або мишею. Фото нікуди не надсилається й залишається на вашому пристрої. Примірка приблизна: справжнє тату на шкірі виглядатиме трохи інакше.</p>
+        <p style="color:var(--muted)">Перетягуйте тату пальцем або мишею. Проведіть по манекену вбік, щоб покрутити його. Фото нікуди не надсилається й залишається на вашому пристрої. Примірка приблизна: справжнє тату на шкірі виглядатиме трохи інакше.</p>
       </div>
     </div>
   </section>
@@ -211,6 +225,8 @@ section{padding:56px 0}
 
 <dialog id="box"><div id="big"></div><p id="cap"></p><button class="btn red" id="want">Хочу такий</button><button class="btn" id="close">Закрити</button></dialog>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="model.js"></script>
 <script>
 const $=id=>document.getElementById(id), TAU=Math.PI*2;
 const pt=(r,a)=>[+(r*Math.cos(a)).toFixed(2),+(r*Math.sin(a)).toFixed(2)];
@@ -281,7 +297,7 @@ let chosen=works[0], ink=new Image(), photo=null, pos={x:300,y:330}, grab=null;
 function loadInk(){
   const body=chosen[2].replaceAll("currentColor","#14222c").replaceAll('pathLength="1" ',"");
   const img=new Image();
-  img.onload=()=>{ink=img;draw();};
+  img.onload=()=>{ink=img;draw();dispatchEvent(new Event("inkchange"));};
   img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="-200 -200 400 400" fill="none" stroke="#14222c" stroke-width="3.2">${body}</svg>`);
 }
 function drawArm(){
@@ -339,17 +355,17 @@ stage.onpointerup=stage.onpointercancel=()=>grab=null;
 $("photo").onchange=e=>{
   const file=e.target.files[0];if(!file)return;
   const url=URL.createObjectURL(file), img=new Image();
-  img.onload=()=>{photo=img;pos={x:300,y:375};$("arm").hidden=false;URL.revokeObjectURL(url);draw();};
+  img.onload=()=>{photo=img;pos={x:300,y:375};$("arm").hidden=false;window.tryon3d?.show(false);URL.revokeObjectURL(url);draw();};
   img.onerror=()=>{URL.revokeObjectURL(url);alert("Не вдалося відкрити фото. Спробуйте JPG або PNG.");};
   img.src=url;e.target.value="";
 };
 $("upload").onkeydown=e=>{if(e.key==="Enter")$("photo").click();};
-$("arm").onclick=()=>{photo=null;pos={x:300,y:330};$("arm").hidden=true;draw();};
-$("save").onclick=()=>stage.toBlob(blob=>{
+$("arm").onclick=()=>{photo=null;pos={x:300,y:330};$("arm").hidden=true;window.tryon3d?.show(true);draw();};
+$("save").onclick=()=>(!photo&&window.tryon3d?tryon3d.blob:f=>stage.toBlob(f))(blob=>{
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="prymirka-tatu.png";a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 });
-$("pick").onclick=()=>{$("idea").value=`Хочу ескіз «${chosen[0]}» (${chosen[1]})`;$("book").scrollIntoView();};
+$("pick").onclick=()=>{$("idea").value=`Хочу ескіз «${chosen[0]}» (${chosen[1]})`+(!photo&&window.tattooPlace?`, місце: ${tattooPlace}`:"");$("book").scrollIntoView();};
 
 function calc(){
   const size=+$("size").value;$("cm").textContent=size;
@@ -363,5 +379,6 @@ addEventListener("scroll",()=>$("nav").classList.toggle("solid",scrollY>30),{pas
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");seen.unobserve(e.target);}}));
 document.querySelectorAll(".reveal").forEach(s=>seen.observe(s));
 </script>
+<script src="tryon.js"></script>
 </body>
 </html>
