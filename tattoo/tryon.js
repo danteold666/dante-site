@@ -305,6 +305,7 @@ new ResizeObserver(()=>update(false)).observe(cv);
 
 window.tryon3d={
   show(on){$("stage3d").hidden=!on;$("stage").hidden=on;$("bodybox").hidden=!on;$("curvebox").hidden=on;if(on)update();},
+  fit(){const s=PARTS[part];return{cm:Math.min(30,Math.max(3,Math.round(tattooSize()*100))),rate:s.kind&&!part.startsWith("thigh")?"1":"1.2"};},
   blob(done){render();cv.toBlob(done);}
 };
 makeParts();window.tryon3d.show(true);setInk();setSex("m");

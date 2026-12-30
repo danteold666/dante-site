@@ -28,7 +28,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{overflow-x:clip;scroll-behavior:smooth;background:var(--bg)}
-body{color:var(--bone);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+body{color:var(--bone);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.6;overflow-x:hidden;overflow-x:clip}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:50;background-image:radial-gradient(#fff .6px,transparent .7px);background-size:4px 4px}
 h1,h2,h3,.disp{font-family:"Osw",Impact,sans-serif;text-transform:uppercase;line-height:1.05}
 a{color:inherit;text-decoration:none}
@@ -149,10 +149,41 @@ section{padding:56px 0}
 }
 /* Завкруглені кнопки */
 .btn,nav div a{border-radius:999px}
+/* Рядок про демо */
+nav .demo{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;padding:8px 20px;background:var(--bone);color:#171413;font-size:.95rem;text-align:center}
+nav .demo a,nav .demo a:hover{font-weight:700;text-decoration:underline;background:none;border:0;padding:0;color:#a3142a;border-radius:0}
+nav.solid .demo{display:none}
+.hero{padding-top:150px}
+.offer{border:1px solid var(--red);padding:clamp(22px,4vw,40px);margin-bottom:80px}
+.offer h2{font-size:clamp(1.7rem,4.4vw,2.8rem);margin-bottom:12px}
+.offer p{color:var(--muted);margin-bottom:22px;max-width:44em}
+/* Заявка */
+.total .btn{margin:20px 0 0}
+.sum{border:1px solid var(--line);background:#111010;padding:18px 20px;margin-bottom:22px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:10px 0 0;overflow-wrap:anywhere}
+.sum dt{color:var(--muted)}.sum dd{font-weight:600}
+.plain{background:none;border:0;color:var(--bone);font:inherit;text-decoration:underline;cursor:pointer;padding:10px 0 0}
+.ticket{border-color:var(--red);margin:18px 0 0;max-width:560px}
+.hintline{color:var(--muted);font-size:.95rem}
+.soon{display:inline-block;border:1px dashed var(--muted);color:var(--bone);padding:3px 12px;margin-bottom:14px;font-size:.9rem}
+@media(max-width:760px){
+.hero{padding-top:170px}
+.try{display:block}
+#bodybox{margin-top:0}
+.view{background:var(--bg);padding-bottom:12px}
+#stage3d{height:46svh;aspect-ratio:auto}
+#stage{height:min(46svh,calc((100vw - 40px)*1.25));width:auto;margin:auto}
+.parts:not(.sexes),.thumbs{display:flex;overflow-x:auto;scrollbar-width:none}
+.parts:not(.sexes) button{flex:none;padding:9px 14px;font-size:.88rem}
+.thumbs{margin-bottom:12px}.thumbs button{flex:0 0 64px}
+.styles.trio{grid-template-columns:1fr}
+dialog .btn{display:block;width:100%}
+}
+@media(max-width:760px) and (min-height:501px){.view{position:sticky;top:var(--nav,84px);z-index:3}}
 </style>
 </head>
 <body>
-<nav id="nav"><div class="wrap"><b>ЧОРНА<i>•</i>ГОЛКА</b><div><a href="#works">Ескізи</a><a href="#try">Примірка</a><a href="#styles">Стилі</a><a href="#price">Вартість</a><a href="#book">Запис</a></div></div></nav>
+<nav id="nav"><p class="demo"><span>Це демо-сайт.</span><a href="../index.html#contact">Хочу такий для свого бізнесу</a></p><div class="wrap"><b>ЧОРНА<i>•</i>ГОЛКА</b><div><a href="#works">Ескізи</a><a href="#try">Примірка</a><a href="#styles">Стилі</a><a href="#price">Вартість</a><a href="#book">Запис</a></div></div></nav>
 
 <header class="hero">
   <svg id="mandala" viewBox="-200 -200 400 400" fill="none" stroke="#ece6da" stroke-width=".7" aria-hidden="true"></svg>
@@ -217,18 +248,30 @@ section{padding:56px 0}
         <label>Стиль<select id="style"><option value="1">Лайнворк</option><option value="1.3">Дотворк</option><option value="1.45">Орнамент</option><option value="1.2">Геометрія</option></select></label>
         <label>Місце<select id="place"><option value="1">Передпліччя, плече, литка</option><option value="1.2">Груди, живіт, спина, стегно</option><option value="1.35">Ребра, кисть, шия</option></select></label>
       </div>
-      <div class="total"><span>Приблизно</span><strong id="sum"></strong><p style="color:var(--muted)">Демонстраційні ціни. Точну вартість називає майстер після обговорення ескізу.</p></div>
+      <div class="total"><span>Приблизно</span><strong id="sum"></strong><p style="color:var(--muted)">Демонстраційні ціни. Точну вартість називає майстер після обговорення ескізу.</p><button type="button" class="btn red" id="tobook">Додати в заявку</button></div>
     </div>
   </section>
 
   <section id="book" class="reveal">
     <h2><small>ЗАПИС</small>Залишити заявку</h2>
     <form class="form" id="form">
+      <div class="sum full" id="order" hidden><b>У вашій заявці</b><dl id="orderlist"></dl><button type="button" class="plain" id="clear">Прибрати з заявки</button></div>
       <label>Ім’я<input required name="name" pattern=".*\S.*" title="Введіть ім’я" autocomplete="name"></label>
       <label>Телефон<input required type="tel" name="phone" pattern="(?=(\D*\d){9})[+0-9 \(\)\-]{9,20}" title="Номер телефону, наприклад +380671234567" autocomplete="tel"></label>
       <label class="full">Ідея тату<textarea rows="4" name="idea" id="idea"></textarea></label>
-      <div class="full"><button class="btn red">Надіслати</button><p id="done" role="status"></p></div>
+      <div class="full"><button class="btn red">Надіслати</button><a class="btn" href="https://t.me/dante_bar_demo_bot" target="_blank" rel="noopener">Записатися через Telegram</a>
+      <p class="hintline">Кнопка Telegram відкриє приклад бота для запису. Він налаштований для вигаданого барбершопу, а для студії в ньому будуть ваші послуги та графік.</p><p id="done" role="status"></p></div>
     </form>
+    <div class="sum ticket" id="ticket" tabindex="-1" hidden><b>Таку заявку побачив би майстер</b><dl id="ticketlist"></dl></div>
+  </section>
+
+  <section id="studio" class="reveal">
+    <h2><small>ПРО СТУДІЮ</small>Майстер і місце</h2>
+    <div class="styles trio">
+      <article><span class="soon">Тут буде ваша інформація</span><h3>Майстер</h3><p>Ім’я, фото, досвід і стилі, у яких працюєте.</p></article>
+      <article><span class="soon">Тут буде ваша інформація</span><h3>Стерильність</h3><p>Які голки й матеріали використовуєте та як обробляєте інструменти.</p></article>
+      <article><span class="soon">Тут буде ваша інформація</span><h3>Як знайти</h3><p>Адреса, карта, графік роботи та підказка, як зайти.</p></article>
+    </div>
   </section>
 
   <section class="reveal">
@@ -236,14 +279,18 @@ section{padding:56px 0}
     <details><summary>Чи боляче?</summary><p>Відчуття залежать від місця та людини. Біля кісток зазвичай чутливіше.</p></details>
     <details><summary>Як підготуватися?</summary><p>Виспіться, поїжте перед сеансом і не вживайте алкоголь напередодні. Про хвороби, алергії та ліки скажіть майстру заздалегідь.</p></details>
     <details><summary>Чи є вікові обмеження?</summary><p>Студія працює лише з клієнтами від 18 років.</p></details>
+    <details><summary>Як доглядати за тату після сеансу?</summary><p>Тримайте тату в чистоті, не розчісуйте його й не здирайте кірочки. Поки шкіра гоїться, уникайте басейну, ванни та прямого сонця. Докладну пам’ятку дає майстер. Якщо біль чи почервоніння посилюються, зверніться до лікаря.</p></details>
+    <details><summary>Чи потрібна передоплата?</summary><p>Так, вона закріплює за вами час. Суму майстер називає під час запису, і вона входить у вартість тату.</p></details>
+    <details><summary>Чи можна перенести сеанс?</summary><p>Так. Попередьте майстра щонайменше за добу, і ви разом оберете інший час.</p></details>
   </section>
+  <aside class="offer"><h2>Хочете такий сайт?</h2><p>Ескізи, ціни, тексти й кольори будуть вашими. Сайт із приміркою на манекені та фото коштує від 10 000 грн.</p><a class="btn red" href="../index.html#contact">Обговорити свій сайт</a></aside>
 </main>
 
 <footer>Демонстраційний сайт: студія, ескізи та ціни вигадані.<br>Зроблено в <a href="../index.html" style="text-decoration:underline">Dante: сайти та боти на замовлення</a>.</footer>
 
-<dialog id="box" aria-labelledby="cap"><div id="big"></div><p id="cap"></p><button class="btn red" id="want">Хочу такий</button><button class="btn" id="close">Закрити</button></dialog>
+<dialog id="box" aria-labelledby="cap"><div id="big"></div><p id="cap"></p><button class="btn red" id="fit">Приміряти</button><button class="btn" id="want">Хочу такий</button><button class="btn" id="close">Закрити</button></dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id), TAU=Math.PI*2;
 const pt=(r,a)=>[+(r*Math.cos(a)).toFixed(2),+(r*Math.sin(a)).toFixed(2)];
@@ -304,7 +351,8 @@ function show(filter){
 });
 show("Усі");
 $("close").onclick=()=>$("box").close();
-$("want").onclick=()=>{$("idea").value=`Хочу ескіз «${current[0]}» (${current[1]})`;$("box").close();$("book").scrollIntoView();};
+$("want").onclick=()=>{$("box").close();order.spot="";addSketch(current);};
+$("fit").onclick=()=>{$("box").close();choose(current);$("try").scrollIntoView();};
 
 const stage=$("stage"), ctx=stage.getContext("2d"), layer=document.createElement("canvas"), S=700;
 layer.width=layer.height=S;
@@ -382,16 +430,54 @@ $("save").onclick=()=>(!photo&&window.tryon3d?tryon3d.blob:f=>stage.toBlob(f))(b
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="prymirka-tatu.png";a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 });
-$("pick").onclick=()=>{$("idea").value=`Хочу ескіз «${chosen[0]}» (${chosen[1]})`+(!photo&&window.tattooPlace?`, місце: ${tattooPlace}`:"");$("book").scrollIntoView();};
 
+/* Калькулятор і заявка. Поки розрахунок у заявці, вона показує поточні значення калькулятора */
+const order={sketch:"",spot:"",calc:false};
+const chosenText=id=>$(id).selectedOptions[0].text;
+function orderRows(){
+  const rows=[];
+  if(order.sketch)rows.push(["Ескіз",order.sketch]);
+  if(order.sketch||order.calc)rows.push(["Стиль",chosenText("style")]);
+  if(order.spot||order.calc)rows.push(["Місце",order.spot||chosenText("place")]);
+  if(order.calc)rows.push(["Розмір",$("size").value+" см"],["Приблизна ціна",$("sum").textContent]);
+  return rows;
+}
+function fill(list,rows){
+  $(list).replaceChildren(...rows.flatMap(([name,value])=>{const a=document.createElement("dt"),b=document.createElement("dd");a.textContent=name;b.textContent=value;return[a,b];}));
+}
+function showOrder(){const rows=orderRows();$("order").hidden=!rows.length;fill("orderlist",rows);}
 function calc(){
   const size=+$("size").value;$("cm").textContent=size;
   const price=Math.round((800+size*190)*$("style").value*$("place").value/100)*100;
   $("sum").textContent=price.toLocaleString("uk-UA")+" грн";
+  showOrder();
 }
-["size","style","place"].forEach(id=>$(id).oninput=calc);calc();
+function goBook(){$("ticket").hidden=true;$("done").textContent="";calc();$("book").scrollIntoView();}
+function addSketch(work){
+  order.sketch=`«${work[0]}»`;
+  [...$("style").options].forEach(o=>o.selected=o.text===work[1]);
+  goBook();
+}
+// з манекена беремо ще й місце та справжній розмір; на фото розмір невідомий
+$("pick").onclick=()=>{
+  const fit=!photo&&window.tryon3d?tryon3d.fit():null;
+  order.spot=fit?tattooPlace:"";
+  if(fit){$("size").value=fit.cm;$("place").value=fit.rate;order.calc=true;}
+  addSketch(chosen);
+};
+$("tobook").onclick=()=>{order.calc=true;goBook();};
+$("clear").onclick=()=>{order.sketch=order.spot="";order.calc=false;showOrder();};
+["size","style"].forEach(id=>$(id).oninput=calc);
+$("place").oninput=()=>{order.spot="";calc();};
+calc();
 
-$("form").onsubmit=e=>{e.preventDefault();$("done").textContent="Це демо-сайт: заявка нікуди не надсилається. У справжньому вона прийшла б майстру.";e.target.reset();};
+$("form").onsubmit=e=>{
+  e.preventDefault();const data=new FormData(e.target), idea=data.get("idea").trim();
+  fill("ticketlist",[["Ім’я",data.get("name").trim()],["Телефон",data.get("phone").trim()],...orderRows(),...(idea?[["Побажання",idea]]:[])]);
+  $("done").textContent="Це демо-сайт: заявка нікуди не надсилається й не зберігається.";
+  $("ticket").hidden=false;e.target.reset();$("clear").onclick();$("ticket").focus({preventScroll:true});$("ticket").scrollIntoView({block:"center"});
+};
+new ResizeObserver(()=>document.documentElement.style.setProperty("--nav",$("nav").offsetHeight+"px")).observe($("nav"));
 addEventListener("scroll",()=>$("nav").classList.toggle("solid",scrollY>30),{passive:true});
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");seen.unobserve(e.target);}}));
 document.querySelectorAll(".reveal").forEach(s=>seen.observe(s));
