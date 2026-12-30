@@ -51,6 +51,8 @@ async function start() {
   const flaps = ['Fny', 'Fpy', 'Fnx', 'Fpx'].map(n => part.box.o.getObjectByName(n));
 
   let L, tall, W = 0, H = 0;
+  // Коли відкриття закінчується, сцена меншає: плавно ведемо її від старого розміру до нового
+  const glide = { at: -9, k: 1, y: 0, px: 0, mid: 0 };
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return;
     tall = W / H < 1.15; L = tall ? LAYOUT.tall : LAYOUT.wide;
@@ -59,7 +61,10 @@ async function start() {
     const half = Math.tan(camera.fov * Math.PI / 360), needH = tall ? 9.6 : 7.7;
     camera.position.set(0, .35, Math.max(L.view / (2 * half * camera.aspect), needH / (2 * half)));
     camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
-    if (calm) frame();
+    const box = stage.getBoundingClientRect(), px = H / (2 * half * camera.position.z), mid = box.top + scrollY + H / 2;
+    if (glide.px && intro && t < 6 && glide.at < 0) Object.assign(glide, { at: t, k: glide.px / px, y: (mid - glide.mid) / px });
+    Object.assign(glide, { px, mid });
+    if (calm || shown) frame(); // зміна розміру очищує полотно, тому малюємо одразу
   }
 
   const intro = root.classList.contains('intro') && !calm;
@@ -99,7 +104,7 @@ async function start() {
       o.g.rotation.set(Math.sin(t * .7 + i) * .05, c[4] + (1 - e) * 4 + Math.sin(t * .6 + i * 2) * .16 + o.spin, Math.sin(t * .9 + i) * .05);
     });
     eye.lerp(mouse, Math.min(1, dt * 4));
-    world.rotation.set(eye.y * .07 + scroll * .35, eye.x * .13, 0); world.position.y = scroll * 1.2;
+    world.rotation.set(eye.y * .07 + scroll * .35, eye.x * .13, 0); const g = 1 - outCubic(p((t - glide.at) / .8)); world.scale.setScalar(1 + (glide.k - 1) * g); world.position.y = scroll * 1.2 + glide.y * g;
     renderer.render(scene, camera);
     if (!shown) { shown = true; stage.append(renderer.domElement); stage.classList.add('live'); }
     if (t >= at.ui) done();
@@ -142,7 +147,7 @@ async function start() {
   renderer.domElement.addEventListener('webglcontextlost', () => { on = false; stage.classList.remove('live'); renderer.domElement.remove(); done(); });
   // Завантажилося запізно або відкриття пропустили: одразу показуємо готову сцену
   if (intro && !root.classList.contains('intro')) t = 6;
-  clock.getDelta(); if (calm) frame(); else wake();
+  clock.getDelta(); resize(); if (calm) frame(); else wake();
 }
 
 start().catch(() => { stage.classList.add('flat'); done(); });
