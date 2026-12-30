@@ -92,6 +92,15 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
 .reveal.in>*{opacity:1;transform:none}
 @media(max-width:760px){.calc,.form{grid-template-columns:1fr}#mandala{opacity:.3;right:-35vw}nav .wrap{padding:10px 0 4px;gap:2px}nav div{width:100%;justify-content:space-between;gap:0 8px;font-size:.88rem}nav div a{padding:9px 0}section{padding:72px 0;scroll-margin-top:24px}input[type=range]{height:36px;margin-top:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#mandala *{stroke-dashoffset:0}.reveal>*{opacity:1;transform:none}}
+/* Виразніші кнопки */
+nav div{gap:10px}
+nav div a{color:#fff;background:rgba(10,9,9,.85);border:1px solid var(--red);padding:8px 16px;transition:background .25s}
+nav div a:hover{color:#fff;background:var(--red)}
+.btn{border-width:2px}
+.btn:not(.red){background:rgba(10,9,9,.85)}
+.btn:not(.red):hover{background:var(--bone);color:var(--bg)}
+.btn.red{box-shadow:0 6px 24px rgba(217,38,62,.45)}
+@media(max-width:760px){nav div{gap:4px;justify-content:space-between;flex-wrap:nowrap;padding-bottom:6px;font-size:.8rem}nav div a{padding:8px 6px}}
 </style>
 </head>
 <body>
