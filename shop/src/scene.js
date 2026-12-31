@@ -53,7 +53,7 @@ async function start() {
     model.position.sub(mid); // обертається навколо власного центру
     const toy = new Group(); toy.add(model);
     const g = new Group(), skin = new Mesh(shell, glass()); skin.renderOrder = 2; g.add(toy, skin); scene.add(g);
-    const b = { el, g, toy, skin, i, fit: 1 / Math.hypot(Math.max(s.x, s.z * .8), s.y) * 2, turn: TURN[el.dataset.pick] ?? .4, over: false, hover: 0, spin: 0, x: 0, y: 0, r: 1 };
+    const b = { el, g, toy, skin, i, fit: 1 / Math.hypot(Math.max(s.x, s.z * .8), s.y) * 2, turn: TURN[el.dataset.pick] ?? .4, over: false, hover: 0, spin: 0, x: 0, y: 0, r: 1, ox: 0, oy: 0, vx: 0, vy: 0 };
     el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { b.over = true; b.spin = 1.2; } });
     el.addEventListener('pointerleave', () => { b.over = false; });
     el.addEventListener('focus', () => { b.over = el.matches(':focus-visible'); }); el.addEventListener('blur', () => { b.over = false; });
@@ -92,6 +92,32 @@ async function start() {
   const intro = root.classList.contains('intro') && !calm, at = intro ? { word: .35, balls: .95, ui: 2.1 } : { word: -9, balls: -.1, ui: 0 };
   const clock = new Timer(); let t = calm ? 99 : 0, mx = 0, my = 0, ex = 0, ey = 0;
 
+  // Поштовх: рух миші чи пальця відносить кулю, пружина повертає її на місце, а сусідні кулі відштовхуються.
+  // Нерухомий палець не штовхає, тому в кулю легко влучити
+  function push(cx, cy, mvx, mvy) {
+    const s = stage.getBoundingClientRect(), x = (cx - s.left - W / 2) / PX, y = (H / 2 - (cy - s.top)) / PX;
+    for (const b of balls) {
+      const rx = b.x + b.ox - x, ry = b.y + b.oy - y, d = Math.hypot(rx, ry), near = clamp(1 - d / (b.r * 1.45)); if (!near) continue;
+      const v = Math.min(.6, Math.hypot(mvx, mvy) / PX), k = near * 9;
+      b.vx += (mvx / PX * .8 + rx / (d || 1) * v * .7) * k; b.vy += (-mvy / PX * .8 + ry / (d || 1) * v * .7) * k; b.spin = clamp(b.spin + mvx * .02 * near, -5, 5);
+    }
+  }
+  function physics(dt) {
+    for (let step = 0; step < 2; step++) {
+      const h = dt / 2;
+      for (const b of balls) {
+        b.vx += (-b.ox * 34 - b.vx * 4.2) * h; b.vy += (-b.oy * 34 - b.vy * 4.2) * h;
+        b.ox += b.vx * h; b.oy += b.vy * h;
+        const m = b.r * .55, d = Math.hypot(b.ox, b.oy); if (d > m) { b.ox *= m / d; b.oy *= m / d; b.vx *= .6; b.vy *= .6; }
+      }
+      for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+        const a = balls[i], b = balls[j], home = Math.hypot(b.x - a.x, b.y - a.y), min = Math.min(a.r + b.r, home), x = b.x + b.ox - a.x - a.ox, y = b.y + b.oy - a.y - a.oy, d = Math.hypot(x, y);
+        if (d >= min || !d) continue;
+        const f = (min - d) * 60 * h; a.vx -= x / d * f; a.vy -= y / d * f; b.vx += x / d * f; b.vy += y / d * f;
+      }
+    }
+  }
+
   function frame() {
     clock.update(); const dt = Math.min(clock.getDelta(), .05); if (!calm) t += dt;
     ex += (mx - ex) * Math.min(1, dt * 4); ey += (my - ey) * Math.min(1, dt * 4);
@@ -104,13 +130,14 @@ async function start() {
       l.rotation.set(rot.x, rot.y + (1 - e) * 2.4 + Math.sin(t * .9 + i * .55) * .05, rot.z);
     });
     // Кулі спливають знизу й трохи пружинять
+    if (dt) physics(dt);
     for (const b of balls) {
       const q = clamp((t - at.balls - (b.i % 5) * .07 - Math.floor(b.i / 5) * .12) / 1.1), e = outCubic(q), k = b.i * 1.7;
       b.hover += ((b.over ? 1 : 0) - b.hover) * Math.min(1, dt * 9); b.spin *= Math.exp(-dt * 2.4);
-      const dx = Math.sin(t * .6 + k) * .035 + (1 - e) * Math.sin(k) * .8, dy = Math.sin(t * .85 + k) * .055 - (1 - e) * (intro ? 7 : .6);
-      const wob = Math.sin(t * 2.1 + k) * .008 + Math.sin(q * 14) * (1 - q) * .09, s = b.r * (calm ? 1 : Math.max(.001, outBack(clamp(q * 1.15)))) * (1 + b.hover * .055);
+      const dx = Math.sin(t * .6 + k) * .035 + (1 - e) * Math.sin(k) * .8 + b.ox, dy = Math.sin(t * .85 + k) * .055 - (1 - e) * (intro ? 7 : .6) + b.oy;
+      const wob = Math.sin(t * 2.1 + k) * .008 + Math.sin(q * 14) * (1 - q) * .09 + clamp((Math.abs(b.vx) - Math.abs(b.vy)) * .035, -.09, .09), s = b.r * (calm ? 1 : Math.max(.001, outBack(clamp(q * 1.15)))) * (1 + b.hover * .055);
       b.g.position.set(b.x + dx, b.y + dy, b.hover * .3); b.g.scale.set(s * (1 + wob), s * (1 - wob), s);
-      b.toy.position.y = .16; b.toy.scale.setScalar(b.fit * .82 * (1 + b.hover * .06));
+      b.toy.position.y = .16; b.toy.scale.setScalar(b.fit * (W < 700 ? .77 : .82) * (1 + b.hover * .06));
       b.toy.rotation.set(.16 + ey * .18 + Math.sin(t * .7 + k) * .04, b.turn + ex * .4 + Math.sin(t * .5 + k) * .16 + b.spin, 0);
       b.skin.material.uniforms.t.value = t + k; b.skin.material.uniforms.on.value = b.hover;
       b.el.style.transform = `translate(${(dx * PX).toFixed(1)}px,${(-dy * PX).toFixed(1)}px)`;
@@ -120,7 +147,18 @@ async function start() {
     if (t >= at.ui) done();
   }
 
-  if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  if (!calm) {
+    let last = null;
+    addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1;
+      if (last) push(e.clientX, e.clientY, clamp(e.clientX - last.x, -60, 60), clamp(e.clientY - last.y, -60, 60)); last = { x: e.clientX, y: e.clientY };
+    }, { passive: true });
+    // На телефоні слухаємо саме touchmove: він приходить і тоді, коли палець водночас гортає сторінку
+    let finger = null;
+    stage.addEventListener('touchstart', e => { const p = e.touches[0]; finger = { x: p.clientX, y: p.clientY }; }, { passive: true });
+    stage.addEventListener('touchmove', e => { const p = e.touches[0]; if (finger) push(p.clientX, p.clientY, clamp(p.clientX - finger.x, -60, 60), clamp(p.clientY - finger.y, -60, 60)); finger = { x: p.clientX, y: p.clientY }; }, { passive: true });
+  }
   let on = true, id = 0;
   const loop = () => { frame(); id = on && !document.hidden && !calm ? requestAnimationFrame(loop) : 0; };
   const wake = () => { if (!id && on && !document.hidden && !calm) { clock.update(); id = requestAnimationFrame(loop); } };

@@ -147,6 +147,7 @@ dt{color:var(--soft)}dd{text-align:right;font-weight:500}
 [aria-invalid=true]{border-color:#ff9aa8}
 .done textarea{height:230px;margin:12px 0;font-size:.95rem}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);width:max-content;background:var(--ink);color:#0b1230;box-shadow:0 12px 30px rgba(0,0,0,.5);font-weight:500;padding:13px 24px;border-radius:99px;transition:transform .3s cubic-bezier(.2,1,.4,1);z-index:5;max-width:calc(100% - 32px)}
+.toast:empty{visibility:hidden}
 .toast.on{transform:translate(-50%,0)}
 .fly{position:fixed;z-index:8;border-radius:20px;object-fit:cover;pointer-events:none}
 
@@ -169,13 +170,15 @@ dt{color:var(--soft)}dd{text-align:right;font-weight:500}
  .top{padding:8px 8px 8px 18px;top:8px;margin-top:8px}
  .top nav{display:none}.cart-btn{margin-left:auto;padding-inline:18px}
  .notice{font-size:.85rem;padding-block:7px}
- .stage{padding:22px 12px 56px}.word{width:72vw;margin-bottom:16px}
- .balls li:nth-child(n){translate:none}.balls li:nth-child(even){translate:0 30px}
- .balls{grid-template-columns:repeat(2,minmax(0,200px));gap:6px 12px}
- .ball span{font-size:1.08rem}
+ .stage{padding:40px 22px 72px}.word{width:68vw;margin-bottom:38px}
+ .balls li:nth-child(n){translate:none}.balls li:nth-child(even){translate:0 46px}
+ .balls{grid-template-columns:repeat(2,minmax(0,190px));gap:30px 26px}
+ .ball span{font-size:1rem;padding:4px 13px 5px;bottom:7%}
+ .say{gap:18px}.say h1{font-size:1.75rem}.say p{font-size:1.08rem}
+ .hero{padding-bottom:80px}#katalog{padding-top:64px}.how{padding-top:84px}
  .cats{flex-wrap:nowrap;overflow-x:auto;margin:20px -16px 14px;padding:4px 16px 10px;scrollbar-width:none}
  .cats button{flex:none}
- .goods{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .goods{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
  .cell{border-radius:20px;padding:6px 6px 12px}.photo{border-radius:15px}
  .edge{grid-template-columns:minmax(0,1fr);padding:11px 5px 0}.edge h3{font-size:.98rem}.edge .price{font-size:1.2rem}.add{width:100%}
  .find{width:100%;flex-wrap:nowrap}.find label{flex:1;min-width:0}

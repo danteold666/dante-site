@@ -53,7 +53,7 @@ function page({ title, description, path, image, up, body, home = false }) {
 <body>
 <div class="bg" aria-hidden="true"></div>
 <a class="skip" href="#main">До товарів</a>
-${cfg.live ? '' : '<p class="notice">Магазин готується до відкриття. Кошик можна спробувати, але замовлення ще не приймаємо.</p>'}
+${cfg.live ? '' : '<p class="notice">Скоро відкриття. Замовлення ще не приймаємо.</p>'}
 <header class="top wrap">
   <a class="logo" href="${home ? '#main' : up + 'index.html'}"><img src="${up}assets/3d/word.webp" width="1000" height="220" alt="${esc(cfg.name)}"></a>
   <nav aria-label="Головне меню"><a href="${home ? '' : up + 'index.html'}#katalog">Товари</a><a href="${up}umovy/index.html">Доставка й повернення</a></nav>
