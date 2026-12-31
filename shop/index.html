@@ -2,21 +2,23 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-tF+EOJLsKZJeNWOJGGmsU4W33jGtHFo99FJbqEqZw38=' 'sha256-poX41/JDa8334P/pWJl4QZuZYkBg0hTCusBXHX73A18='; style-src 'self'; img-src 'self' https://dropt.in.ua; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>D-Store: корисні речі для дому, дітей, тварин і авто</title>
-<meta name="description" content="Світильники, речі для кухні, іграшки, товари для котів і собак. Оплата при отриманні, доставка по Україні.">
+<title>D-Store: корисні речі для дому, авто й відпочинку</title>
+<meta name="description" content="Інструменти, речі для авто й туризму, електроніка, світло, товари для кухні, дому, тварин і дітей. Оплата при отриманні, доставка по Україні.">
 <link rel="canonical" href="https://danteold666.github.io/dante-site/shop/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="D-Store: корисні речі для дому, дітей, тварин і авто">
-<meta property="og:description" content="Світильники, речі для кухні, іграшки, товари для котів і собак. Оплата при отриманні, доставка по Україні.">
+<meta property="og:title" content="D-Store: корисні речі для дому, авто й відпочинку">
+<meta property="og:description" content="Інструменти, речі для авто й туризму, електроніка, світло, товари для кухні, дому, тварин і дітей. Оплата при отриманні, доставка по Україні.">
 <meta property="og:url" content="https://danteold666.github.io/dante-site/shop/">
 <meta property="og:image" content="https://danteold666.github.io/dante-site/media/og-shop.jpg">
-<meta name="theme-color" content="#7fb4ff">
+<meta name="theme-color" content="#0a1130">
 <link rel="icon" type="image/webp" href="assets/3d/box.webp">
-<link rel="preload" href="assets/fonts/montserrat-alternates-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/shop.css">
-<script>(()=>{const d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.dstore&&!location.hash&&!location.search.includes('cat=')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.dstore=1;d.classList.add('intro');setTimeout(()=>d.classList.remove('intro'),4500)}}catch(e){}
+<script>(()=>{const d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.dstore&&!location.hash&&!location.search.includes('cat=')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.dstore=1;d.classList.add('intro');setTimeout(()=>d.classList.remove('intro'),4000)}}catch(e){}
 addEventListener('pagereveal',e=>{if(!e.viewTransition)return;d.classList.remove('intro');let s;try{s=navigation.activation.from.url.match(/\/p\/(\w+)\//)}catch(x){}const c=s&&!document.querySelector('.big')&&document.querySelector('.cell[data-sku="'+s[1]+'"] .photo');if(c){c.style.viewTransitionName='photo';e.viewTransition.finished.then(()=>c.style.viewTransitionName='')}})})()</script>
 </head>
 <body>
@@ -24,48 +26,137 @@ addEventListener('pagereveal',e=>{if(!e.viewTransition)return;d.classList.remove
 <a class="skip" href="#main">До товарів</a>
 <p class="notice">Магазин готується до відкриття. Кошик можна спробувати, але замовлення ще не приймаємо.</p>
 <header class="top wrap">
-  <a class="logo" href="#main"><img src="assets/3d/word.webp" width="900" height="210" alt="D-Store"></a>
+  <a class="logo" href="#main"><img src="assets/3d/word.webp" width="1000" height="220" alt="D-Store"></a>
   <nav aria-label="Головне меню"><a href="#katalog">Товари</a><a href="umovy/index.html">Доставка й повернення</a></nav>
   <button class="btn cart-btn" type="button" data-open-cart><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>Кошик <b data-count hidden>0</b></button>
 </header>
 <main id="main">
 <section class="hero">
-  <div class="stage"><img class="poster" src="assets/3d/poster.webp" srcset="assets/3d/poster-m.webp 780w, assets/3d/poster.webp 1600w" sizes="100vw" alt="" width="1600" height="800"><span class="tip" hidden></span></div>
+  <div class="stage"><div class="word"><img src="assets/3d/word.webp" width="1000" height="220" alt=""></div>
+  <ul class="balls"><li><a class="ball" href="?cat=instrumenty#katalog" data-pick="instrumenty"><img src="assets/3d/instrumenty.webp" alt="" width="420" height="420"><span>Інструменти</span></a></li><li><a class="ball" href="?cat=avto#katalog" data-pick="avto"><img src="assets/3d/avto.webp" alt="" width="420" height="420"><span>Авто</span></a></li><li><a class="ball" href="?cat=turyzm#katalog" data-pick="turyzm"><img src="assets/3d/turyzm.webp" alt="" width="420" height="420"><span>Туризм</span></a></li><li><a class="ball" href="?cat=elektronika#katalog" data-pick="elektronika"><img src="assets/3d/elektronika.webp" alt="" width="420" height="420"><span>Електроніка</span></a></li><li><a class="ball" href="?cat=svitlo#katalog" data-pick="svitlo"><img src="assets/3d/svitlo.webp" alt="" width="420" height="420"><span>Світло</span></a></li><li><a class="ball" href="?cat=kukhnya#katalog" data-pick="kukhnya"><img src="assets/3d/kukhnya.webp" alt="" width="420" height="420"><span>Кухня й кава</span></a></li><li><a class="ball" href="?cat=poryadok#katalog" data-pick="poryadok"><img src="assets/3d/poryadok.webp" alt="" width="420" height="420"><span>Дім</span></a></li><li><a class="ball" href="?cat=tvaryny#katalog" data-pick="tvaryny"><img src="assets/3d/tvaryny.webp" alt="" width="420" height="420"><span>Тварини</span></a></li><li><a class="ball" href="?cat=krasa#katalog" data-pick="krasa"><img src="assets/3d/krasa.webp" alt="" width="420" height="420"><span>Масаж</span></a></li><li><a class="ball" href="?cat=dity#katalog" data-pick="dity"><img src="assets/3d/dity.webp" alt="" width="420" height="420"><span>Дітям</span></a></li></ul></div>
   <button type="button" class="skip-intro" data-skip>Пропустити</button>
-  <div class="wrap say"><h1>Знахідки для дому, дітей, тварин і авто</h1>
+  <div class="wrap say"><h1>Корисні речі для дому, авто й відпочинку</h1>
   <p>Оберіть річ, замовте за хвилину й заплатіть, коли заберете посилку.</p>
   <a class="btn big-btn" href="#katalog">Обрати товар</a></div>
 </section>
 <div class="tape" aria-hidden="true"><div><span>Оплата при отриманні</span><i></i><span>Нова пошта й Укрпошта</span><i></i><span>14 днів на повернення</span><i></i><span>Оплата при отриманні</span><i></i><span>Нова пошта й Укрпошта</span><i></i><span>14 днів на повернення</span><i></i><span>Оплата при отриманні</span><i></i><span>Нова пошта й Укрпошта</span><i></i><span>14 днів на повернення</span><i></i><span>Оплата при отриманні</span><i></i><span>Нова пошта й Укрпошта</span><i></i><span>14 днів на повернення</span><i></i><span>Оплата при отриманні</span><i></i><span>Нова пошта й Укрпошта</span><i></i><span>14 днів на повернення</span><i></i><span>Оплата при отриманні</span><i></i><span>Нова пошта й Укрпошта</span><i></i><span>14 днів на повернення</span><i></i></div></div>
 <section class="wrap" id="katalog" aria-labelledby="kt">
-  <div class="kt"><h2 id="kt">Усі товари</h2>
+  <div class="kt"><h2 id="kt" tabindex="-1">Усі товари</h2>
   <form class="find" role="search"><label>Пошук<input type="search" name="q" autocomplete="off"></label>
   <label>Порядок<select name="sort"><option value="">Наш вибір</option><option value="up">Спочатку дешевші</option><option value="down">Спочатку дорожчі</option></select></label></form></div>
-  <div class="cats" role="group" aria-label="Категорії"><button type="button" data-cat-btn="" data-pick="" aria-pressed="true"><img src="assets/3d/box.webp" alt="" width="280" height="230">Усі</button><button type="button" data-cat-btn="svitlo" data-pick="svitlo" aria-pressed="false"><img src="assets/3d/svitlo.webp" alt="" width="280" height="280">Світло</button><button type="button" data-cat-btn="kukhnya" data-pick="kukhnya" aria-pressed="false"><img src="assets/3d/kukhnya.webp" alt="" width="280" height="280">Кухня</button><button type="button" data-cat-btn="dity" data-pick="dity" aria-pressed="false"><img src="assets/3d/dity.webp" alt="" width="280" height="280">Дітям</button><button type="button" data-cat-btn="tvaryny" data-pick="tvaryny" aria-pressed="false"><img src="assets/3d/tvaryny.webp" alt="" width="280" height="280">Котам і собакам</button><button type="button" data-cat-btn="poryadok" data-pick="poryadok" aria-pressed="false"><img src="assets/3d/poryadok.webp" alt="" width="280" height="280">Порядок</button><button type="button" data-cat-btn="avto" data-pick="avto" aria-pressed="false"><img src="assets/3d/avto.webp" alt="" width="280" height="280">В авто</button><button type="button" data-cat-btn="krasa" data-pick="krasa" aria-pressed="false"><img src="assets/3d/krasa.webp" alt="" width="280" height="280">Масаж</button></div>
+  <div class="cats" role="group" aria-label="Категорії"><button type="button" data-cat-btn="" aria-pressed="true">Усі</button><button type="button" data-cat-btn="instrumenty" aria-pressed="false"><img src="assets/3d/instrumenty.webp" alt="" width="420" height="420" loading="lazy">Інструменти</button><button type="button" data-cat-btn="avto" aria-pressed="false"><img src="assets/3d/avto.webp" alt="" width="420" height="420" loading="lazy">Авто</button><button type="button" data-cat-btn="turyzm" aria-pressed="false"><img src="assets/3d/turyzm.webp" alt="" width="420" height="420" loading="lazy">Туризм</button><button type="button" data-cat-btn="elektronika" aria-pressed="false"><img src="assets/3d/elektronika.webp" alt="" width="420" height="420" loading="lazy">Електроніка</button><button type="button" data-cat-btn="svitlo" aria-pressed="false"><img src="assets/3d/svitlo.webp" alt="" width="420" height="420" loading="lazy">Світло</button><button type="button" data-cat-btn="kukhnya" aria-pressed="false"><img src="assets/3d/kukhnya.webp" alt="" width="420" height="420" loading="lazy">Кухня й кава</button><button type="button" data-cat-btn="poryadok" aria-pressed="false"><img src="assets/3d/poryadok.webp" alt="" width="420" height="420" loading="lazy">Дім</button><button type="button" data-cat-btn="tvaryny" aria-pressed="false"><img src="assets/3d/tvaryny.webp" alt="" width="420" height="420" loading="lazy">Тварини</button><button type="button" data-cat-btn="krasa" aria-pressed="false"><img src="assets/3d/krasa.webp" alt="" width="420" height="420" loading="lazy">Масаж</button><button type="button" data-cat-btn="dity" aria-pressed="false"><img src="assets/3d/dity.webp" alt="" width="420" height="420" loading="lazy">Дітям</button></div>
   <p class="none" hidden>Нічого не знайшлося. Спробуйте коротше слово або <button type="button" data-reset>покажіть усі товари</button>.</p>
   <ul class="goods">
-<li class="cell" data-sku="59987" data-cat="svitlo" data-price="649" data-text="світильник «дерево», 60 см дерево із зеленим листям і теплими світлодіодами на гілках. увечері світить м’яко, вдень виглядає як декор на комоді чи полиці.">
-  <a class="photo" href="p/59987/index.html"><img src="https://dropt.in.ua/image/cache/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Світильник «Дерево», 60 см" loading="lazy"></a>
+<li class="cell" data-sku="59978" data-cat="instrumenty" data-price="4269" data-text="акумуляторна ланцюгова пила для гілок і заготовок на подвір’ї чи дачі, без кабелю й подовжувача.">
+  <a class="photo" href="p/59978/index.html"><img src="https://dropt.in.ua/image/cache/catalog/akumulyatorna-lantsyuhova-pyla-0303-synya-12-dyuymiv-pyla-dl-20038-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/akumulyatorna-lantsyuhova-pyla-0303-synya-12-dyuymiv-pyla-dl-20038-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/akumulyatorna-lantsyuhova-pyla-0303-synya-12-dyuymiv-pyla-dl-20038-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Акумуляторна ланцюгова пила" loading="lazy"></a>
   <div class="edge">
-    <h3><a href="p/59987/index.html">Світильник «Дерево», 60 см</a></h3>
-    <span class="price">649 грн</span>
-    <button type="button" class="btn add" data-add="59987" aria-label="Додати в кошик: Світильник «Дерево», 60 см"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+    <h3><a href="p/59978/index.html">Акумуляторна ланцюгова пила</a></h3>
+    <span class="price">4 269 грн</span>
+    <button type="button" class="btn add" data-add="59978" aria-label="Додати в кошик: Акумуляторна ланцюгова пила"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
   </div>
 </li>
-<li class="cell" data-sku="59964" data-cat="svitlo" data-price="349" data-text="нічник «зайчик» із сенсором силіконовий зайчик у шарфі. вмикається дотиком і працює від акумулятора, тож дріт біля ліжка не потрібен.">
-  <a class="photo" href="p/59964/index.html"><img src="https://dropt.in.ua/image/cache/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Нічник «Зайчик» із сенсором" loading="lazy"></a>
+<li class="cell" data-sku="59175" data-cat="avto" data-price="399" data-text="скребок для скла з підігрівом працює від прикурювача й підтоплює лід, поки ви чистите скло.">
+  <a class="photo" href="p/59175/index.html"><img src="https://dropt.in.ua/image/cache/catalog/avtomobilnyy-skrebok-shkrebok-12-v-iz-pidihrivom-elektrychny-19235-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/avtomobilnyy-skrebok-shkrebok-12-v-iz-pidihrivom-elektrychny-19235-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/avtomobilnyy-skrebok-shkrebok-12-v-iz-pidihrivom-elektrychny-19235-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Скребок для скла з підігрівом" loading="lazy"></a>
   <div class="edge">
-    <h3><a href="p/59964/index.html">Нічник «Зайчик» із сенсором</a></h3>
-    <span class="price">349 грн</span>
-    <button type="button" class="btn add" data-add="59964" aria-label="Додати в кошик: Нічник «Зайчик» із сенсором"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+    <h3><a href="p/59175/index.html">Скребок для скла з підігрівом</a></h3>
+    <span class="price">399 грн</span>
+    <button type="button" class="btn add" data-add="59175" aria-label="Додати в кошик: Скребок для скла з підігрівом"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
   </div>
 </li>
-<li class="cell" data-sku="59963" data-cat="svitlo" data-price="359" data-text="нічник «панда» на акумуляторі м’яка силіконова панда, яка розсіює світло. заряджається від usb.">
-  <a class="photo" href="p/59963/index.html"><img src="https://dropt.in.ua/image/cache/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Нічник «Панда» на акумуляторі" loading="lazy"></a>
+<li class="cell" data-sku="59741" data-cat="turyzm" data-price="529" data-text="аварійне укриття з термоплівки легкий набір 3 в 1 на випадок негоди: плівка всередині відбиває тепло тіла.">
+  <a class="photo" href="p/59741/index.html"><img src="https://dropt.in.ua/image/cache/catalog/avariynyy-nabir-3-v-1-ven-2014-ukryttya-tent-spalnyy-mishok-19802-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/avariynyy-nabir-3-v-1-ven-2014-ukryttya-tent-spalnyy-mishok-19802-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/avariynyy-nabir-3-v-1-ven-2014-ukryttya-tent-spalnyy-mishok-19802-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Аварійне укриття з термоплівки" loading="lazy"></a>
   <div class="edge">
-    <h3><a href="p/59963/index.html">Нічник «Панда» на акумуляторі</a></h3>
-    <span class="price">359 грн</span>
-    <button type="button" class="btn add" data-add="59963" aria-label="Додати в кошик: Нічник «Панда» на акумуляторі"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+    <h3><a href="p/59741/index.html">Аварійне укриття з термоплівки</a></h3>
+    <span class="price">529 грн</span>
+    <button type="button" class="btn add" data-add="59741" aria-label="Додати в кошик: Аварійне укриття з термоплівки"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59543" data-cat="elektronika" data-price="1179" data-text="велика колонка з підсвіткою два динаміки з кільцевою підсвіткою для музики на подвір’ї чи вдома.">
+  <a class="photo" href="p/59543/index.html"><img src="https://dropt.in.ua/image/cache/catalog/portatyvna-bluetooth-kolonka-ms-3630-z-dvoma-dynamikamy-4-dy-19605-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/portatyvna-bluetooth-kolonka-ms-3630-z-dvoma-dynamikamy-4-dy-19605-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/portatyvna-bluetooth-kolonka-ms-3630-z-dvoma-dynamikamy-4-dy-19605-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Велика колонка з підсвіткою" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59543/index.html">Велика колонка з підсвіткою</a></h3>
+    <span class="price">1 179 грн</span>
+    <button type="button" class="btn add" data-add="59543" aria-label="Додати в кошик: Велика колонка з підсвіткою"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59739" data-cat="svitlo" data-price="599" data-text="ліхтар на шию, дві лампи лежить на шиї й світить туди, де працюють руки. для читання, рукоділля та дрібного ремонту.">
+  <a class="photo" href="p/59739/index.html"><img src="https://dropt.in.ua/image/cache/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Ліхтар на шию, дві лампи" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59739/index.html">Ліхтар на шию, дві лампи</a></h3>
+    <span class="price">599 грн</span>
+    <button type="button" class="btn add" data-add="59739" aria-label="Додати в кошик: Ліхтар на шию, дві лампи"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59202" data-cat="kukhnya" data-price="479" data-text="гейзерна кавоварка, 270 мл класична кава на плиті: вода піднімається через мелену каву у верхню чашу.">
+  <a class="photo" href="p/59202/index.html"><img src="https://dropt.in.ua/image/cache/catalog/heyzerna-kavovarka-unique-un-1902-270-ml-kavnyk-heyzernoho-t-19262-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/heyzerna-kavovarka-unique-un-1902-270-ml-kavnyk-heyzernoho-t-19262-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/heyzerna-kavovarka-unique-un-1902-270-ml-kavnyk-heyzernoho-t-19262-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Гейзерна кавоварка, 270 мл" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59202/index.html">Гейзерна кавоварка, 270 мл</a></h3>
+    <span class="price">479 грн</span>
+    <button type="button" class="btn add" data-add="59202" aria-label="Додати в кошик: Гейзерна кавоварка, 270 мл"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="57606" data-cat="poryadok" data-price="659" data-text="стелаж із кошиком для білизни кошик унизу і дві полиці над ним. стає у вузьке місце у ванній.">
+  <a class="photo" href="p/57606/index.html"><img src="https://dropt.in.ua/image/cache/catalog/koshyk-dlya-bilyzny-u-vannu-z-2-polytsyamy-130kh42kh31-sm-ch-17669-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/koshyk-dlya-bilyzny-u-vannu-z-2-polytsyamy-130kh42kh31-sm-ch-17669-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/koshyk-dlya-bilyzny-u-vannu-z-2-polytsyamy-130kh42kh31-sm-ch-17669-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Стелаж із кошиком для білизни" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/57606/index.html">Стелаж із кошиком для білизни</a></h3>
+    <span class="price">659 грн</span>
+    <button type="button" class="btn add" data-add="57606" aria-label="Додати в кошик: Стелаж із кошиком для білизни"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59840" data-cat="tvaryny" data-price="699" data-text="лежанка-кігтеточка із сизалю кіт точить кігті там, де спить, а не об диван. овальна, з бортиками.">
+  <a class="photo" href="p/59840/index.html"><img src="https://dropt.in.ua/image/cache/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Лежанка-кігтеточка із сизалю" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59840/index.html">Лежанка-кігтеточка із сизалю</a></h3>
+    <span class="price">699 грн</span>
+    <button type="button" class="btn add" data-add="59840" aria-label="Додати в кошик: Лежанка-кігтеточка із сизалю"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59059" data-cat="krasa" data-price="1439" data-text="масажний пістолет перкусійний масаж для спини, плечей і ніг після роботи чи тренування.">
+  <a class="photo" href="p/59059/index.html"><img src="https://dropt.in.ua/image/cache/catalog/masazher-inspire-sl-8890-perkusiynyy-masazhnyy-pistolet-iz-1-19119-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/masazher-inspire-sl-8890-perkusiynyy-masazhnyy-pistolet-iz-1-19119-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/masazher-inspire-sl-8890-perkusiynyy-masazhnyy-pistolet-iz-1-19119-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Масажний пістолет" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59059/index.html">Масажний пістолет</a></h3>
+    <span class="price">1 439 грн</span>
+    <button type="button" class="btn add" data-add="59059" aria-label="Додати в кошик: Масажний пістолет"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59569" data-cat="dity" data-price="239" data-text="наклейка-дошка для крейди чорна плівка, яка клеїться на гладку стіну чи двері й перетворює їх на дошку.">
+  <a class="photo" href="p/59569/index.html"><img src="https://dropt.in.ua/image/cache/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Наклейка-дошка для крейди" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59569/index.html">Наклейка-дошка для крейди</a></h3>
+    <span class="price">239 грн</span>
+    <button type="button" class="btn add" data-add="59569" aria-label="Додати в кошик: Наклейка-дошка для крейди"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59980" data-cat="instrumenty" data-price="4409" data-text="гайковерт і тріскачковий ключ ударний гайковерт швидко зриває гайки, а ключ із храповиком дістає туди, де тісно.">
+  <a class="photo" href="p/59980/index.html"><img src="https://dropt.in.ua/image/cache/catalog/akumulyatornyy-haykovert-z-triskachkovym-klyuchem-duku-0827-20040-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/akumulyatornyy-haykovert-z-triskachkovym-klyuchem-duku-0827-20040-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/akumulyatornyy-haykovert-z-triskachkovym-klyuchem-duku-0827-20040-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Гайковерт і тріскачковий ключ" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59980/index.html">Гайковерт і тріскачковий ключ</a></h3>
+    <span class="price">4 409 грн</span>
+    <button type="button" class="btn add" data-add="59980" aria-label="Додати в кошик: Гайковерт і тріскачковий ключ"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59579" data-cat="avto" data-price="1179" data-text="компресор для шин із ліхтарем качає шини авто, мотоцикла й велосипеда, а також м’ячі. сам вимикається на заданому тиску.">
+  <a class="photo" href="p/59579/index.html"><img src="https://dropt.in.ua/image/cache/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Компресор для шин із ліхтарем" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59579/index.html">Компресор для шин із ліхтарем</a></h3>
+    <span class="price">1 179 грн</span>
+    <button type="button" class="btn add" data-add="59579" aria-label="Додати в кошик: Компресор для шин із ліхтарем"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59817" data-cat="turyzm" data-price="709" data-text="рукавички з підігрівом гріють долоні, а пальці лишаються вільними. на кожній рукавичці є кнопка й дисплей.">
+  <a class="photo" href="p/59817/index.html"><img src="https://dropt.in.ua/image/cache/catalog/bezpali-rukavychky-z-pidihrivom-i-dyspleyem-mitenky-z-usb-za-19878-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/bezpali-rukavychky-z-pidihrivom-i-dyspleyem-mitenky-z-usb-za-19878-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/bezpali-rukavychky-z-pidihrivom-i-dyspleyem-mitenky-z-usb-za-19878-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Рукавички з підігрівом" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59817/index.html">Рукавички з підігрівом</a></h3>
+    <span class="price">709 грн</span>
+    <button type="button" class="btn add" data-add="59817" aria-label="Додати в кошик: Рукавички з підігрівом"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59686" data-cat="elektronika" data-price="659" data-text="bluetooth-колонка в стилі ретро грає з телефона, флешки й карти пам’яті, ловить fm-радіо.">
+  <a class="photo" href="p/59686/index.html"><img src="https://dropt.in.ua/image/cache/catalog/portatyvna-bluetooth-kolonka-killburn-w4-z-fm-radio-ta-tws-k-19747-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/portatyvna-bluetooth-kolonka-killburn-w4-z-fm-radio-ta-tws-k-19747-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/portatyvna-bluetooth-kolonka-killburn-w4-z-fm-radio-ta-tws-k-19747-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Bluetooth-колонка в стилі ретро" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59686/index.html">Bluetooth-колонка в стилі ретро</a></h3>
+    <span class="price">659 грн</span>
+    <button type="button" class="btn add" data-add="59686" aria-label="Додати в кошик: Bluetooth-колонка в стилі ретро"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
   </div>
 </li>
 <li class="cell" data-sku="59894" data-cat="svitlo" data-price="549" data-text="проєктор зоряного неба малює космос на стелі або стіні. картинку змінюють слайдами, а гнучка ніжка дає навести її куди треба.">
@@ -76,12 +167,244 @@ addEventListener('pagereveal',e=>{if(!e.viewTransition)return;d.classList.remove
     <button type="button" class="btn add" data-add="59894" aria-label="Додати в кошик: Проєктор зоряного неба"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
   </div>
 </li>
-<li class="cell" data-sku="59739" data-cat="svitlo" data-price="599" data-text="ліхтар на шию, дві лампи лежить на шиї й світить туди, де працюють руки. для читання, рукоділля та дрібного ремонту.">
-  <a class="photo" href="p/59739/index.html"><img src="https://dropt.in.ua/image/cache/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Ліхтар на шию, дві лампи" loading="lazy"></a>
+<li class="cell" data-sku="59510" data-cat="kukhnya" data-price="739" data-text="кавомолка на акумуляторі меле каву без розетки: вдома, в офісі або в поїздці.">
+  <a class="photo" href="p/59510/index.html"><img src="https://dropt.in.ua/image/cache/catalog/kavomolka-akumulyatorna-chorna-z-usb-zaryadkoyu-kompaktna-be-19572-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/kavomolka-akumulyatorna-chorna-z-usb-zaryadkoyu-kompaktna-be-19572-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/kavomolka-akumulyatorna-chorna-z-usb-zaryadkoyu-kompaktna-be-19572-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Кавомолка на акумуляторі" loading="lazy"></a>
   <div class="edge">
-    <h3><a href="p/59739/index.html">Ліхтар на шию, дві лампи</a></h3>
-    <span class="price">599 грн</span>
-    <button type="button" class="btn add" data-add="59739" aria-label="Додати в кошик: Ліхтар на шию, дві лампи"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+    <h3><a href="p/59510/index.html">Кавомолка на акумуляторі</a></h3>
+    <span class="price">739 грн</span>
+    <button type="button" class="btn add" data-add="59510" aria-label="Додати в кошик: Кавомолка на акумуляторі"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59729" data-cat="poryadok" data-price="1249" data-text="шкатулка для прикрас прозора кришка, відділення всередині та дві шухляди. прикраси видно, і вони не плутаються.">
+  <a class="photo" href="p/59729/index.html"><img src="https://dropt.in.ua/image/cache/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Шкатулка для прикрас" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59729/index.html">Шкатулка для прикрас</a></h3>
+    <span class="price">1 249 грн</span>
+    <button type="button" class="btn add" data-add="59729" aria-label="Додати в кошик: Шкатулка для прикрас"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59949" data-cat="tvaryny" data-price="679" data-text="годівниця з таймером і датчиком кришка відкривається, коли тварина підходить. решту часу корм закритий.">
+  <a class="photo" href="p/59949/index.html"><img src="https://dropt.in.ua/image/cache/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Годівниця з таймером і датчиком" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59949/index.html">Годівниця з таймером і датчиком</a></h3>
+    <span class="price">679 грн</span>
+    <button type="button" class="btn add" data-add="59949" aria-label="Додати в кошик: Годівниця з таймером і датчиком"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59552" data-cat="krasa" data-price="369" data-text="щітка-масажер для голови вібрує та розпилює рідкий засіб для волосся просто під час масажу.">
+  <a class="photo" href="p/59552/index.html"><img src="https://dropt.in.ua/image/cache/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Щітка-масажер для голови" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59552/index.html">Щітка-масажер для голови</a></h3>
+    <span class="price">369 грн</span>
+    <button type="button" class="btn add" data-add="59552" aria-label="Додати в кошик: Щітка-масажер для голови"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59856" data-cat="dity" data-price="459" data-text="набір для малювання, 82 предмети різні матеріали для малювання в одному кейсі з ручкою. легко прибрати й узяти із собою.">
+  <a class="photo" href="p/59856/index.html"><img src="https://dropt.in.ua/image/cache/catalog/dytyachyy-nabir-dlya-malyuvannya-art-set-82-predmety-v-rozhe-19917-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/dytyachyy-nabir-dlya-malyuvannya-art-set-82-predmety-v-rozhe-19917-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/dytyachyy-nabir-dlya-malyuvannya-art-set-82-predmety-v-rozhe-19917-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Набір для малювання, 82 предмети" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59856/index.html">Набір для малювання, 82 предмети</a></h3>
+    <span class="price">459 грн</span>
+    <button type="button" class="btn add" data-add="59856" aria-label="Додати в кошик: Набір для малювання, 82 предмети"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59991" data-cat="instrumenty" data-price="349" data-text="викрутки, біти й плоскогубці базовий набір для дому: підтягнути ручку, зібрати меблі, замінити розетку.">
+  <a class="photo" href="p/59991/index.html"><img src="https://dropt.in.ua/image/cache/catalog/nabir-vykrutok-14-v-1-z-bitamy-ta-ploskohubtsyamy-ruchnyy-in-20051-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/nabir-vykrutok-14-v-1-z-bitamy-ta-ploskohubtsyamy-ruchnyy-in-20051-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/nabir-vykrutok-14-v-1-z-bitamy-ta-ploskohubtsyamy-ruchnyy-in-20051-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Викрутки, біти й плоскогубці" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59991/index.html">Викрутки, біти й плоскогубці</a></h3>
+    <span class="price">349 грн</span>
+    <button type="button" class="btn add" data-add="59991" aria-label="Додати в кошик: Викрутки, біти й плоскогубці"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59888" data-cat="avto" data-price="629" data-text="зарядка для акумулятора авто автоматично заряджає свинцево-кислотні акумулятори авто й мотоцикла від розетки.">
+  <a class="photo" href="p/59888/index.html"><img src="https://dropt.in.ua/image/cache/catalog/zaryadnyy-prystriy-dlya-avtomobilnoho-akumulyatora-12-v-expe-19948-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/zaryadnyy-prystriy-dlya-avtomobilnoho-akumulyatora-12-v-expe-19948-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/zaryadnyy-prystriy-dlya-avtomobilnoho-akumulyatora-12-v-expe-19948-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Зарядка для акумулятора авто" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59888/index.html">Зарядка для акумулятора авто</a></h3>
+    <span class="price">629 грн</span>
+    <button type="button" class="btn add" data-add="59888" aria-label="Додати в кошик: Зарядка для акумулятора авто"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59878" data-cat="turyzm" data-price="3489" data-text="газова конфорка на балон ставиться просто на газовий балон: зварити юшку чи каву там, де немає плити.">
+  <a class="photo" href="p/59878/index.html"><img src="https://dropt.in.ua/image/cache/catalog/hazova-konforka-na-balon-21-sm-dlya-kempinhu-turystychnyy-pa-19938-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/hazova-konforka-na-balon-21-sm-dlya-kempinhu-turystychnyy-pa-19938-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/hazova-konforka-na-balon-21-sm-dlya-kempinhu-turystychnyy-pa-19938-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Газова конфорка на балон" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59878/index.html">Газова конфорка на балон</a></h3>
+    <span class="price">3 489 грн</span>
+    <button type="button" class="btn add" data-add="59878" aria-label="Додати в кошик: Газова конфорка на балон"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59866" data-cat="elektronika" data-price="2339" data-text="механічна клавіатура в стилі ретро металевий корпус, клавіші з чітким клацанням і біла підсвітка.">
+  <a class="photo" href="p/59866/index.html"><img src="https://dropt.in.ua/image/cache/catalog/retro-mekhanichna-klaviatura-eweadn-v20-drotova-klaviatura-z-19926-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/retro-mekhanichna-klaviatura-eweadn-v20-drotova-klaviatura-z-19926-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/retro-mekhanichna-klaviatura-eweadn-v20-drotova-klaviatura-z-19926-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Механічна клавіатура в стилі ретро" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59866/index.html">Механічна клавіатура в стилі ретро</a></h3>
+    <span class="price">2 339 грн</span>
+    <button type="button" class="btn add" data-add="59866" aria-label="Додати в кошик: Механічна клавіатура в стилі ретро"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59963" data-cat="svitlo" data-price="359" data-text="нічник «панда» на акумуляторі м’яка силіконова панда, яка розсіює світло. заряджається від usb.">
+  <a class="photo" href="p/59963/index.html"><img src="https://dropt.in.ua/image/cache/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Нічник «Панда» на акумуляторі" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59963/index.html">Нічник «Панда» на акумуляторі</a></h3>
+    <span class="price">359 грн</span>
+    <button type="button" class="btn add" data-add="59963" aria-label="Додати в кошик: Нічник «Панда» на акумуляторі"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59752" data-cat="kukhnya" data-price="689" data-text="обертова полиця для спецій три яруси крутяться на 360°, тож потрібна пляшка чи баночка завжди спереду. основа тримається на присосках.">
+  <a class="photo" href="p/59752/index.html"><img src="https://dropt.in.ua/image/cache/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Обертова полиця для спецій" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59752/index.html">Обертова полиця для спецій</a></h3>
+    <span class="price">689 грн</span>
+    <button type="button" class="btn add" data-add="59752" aria-label="Додати в кошик: Обертова полиця для спецій"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59829" data-cat="poryadok" data-price="879" data-text="закрита шафа для взуття чотири секції з дверцятами ховають взуття від пилу й очей. займає мало місця біля входу.">
+  <a class="photo" href="p/59829/index.html"><img src="https://dropt.in.ua/image/cache/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Закрита шафа для взуття" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59829/index.html">Закрита шафа для взуття</a></h3>
+    <span class="price">879 грн</span>
+    <button type="button" class="btn add" data-add="59829" aria-label="Додати в кошик: Закрита шафа для взуття"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="60051" data-cat="tvaryny" data-price="549" data-text="переноска-сидіння в авто м’яке сидіння з бортиками й сітчастими боковинами. кріпиться ремінцями з фастексами, спереду є кишеня.">
+  <a class="photo" href="p/60051/index.html"><img src="https://dropt.in.ua/image/cache/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Переноска-сидіння в авто" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/60051/index.html">Переноска-сидіння в авто</a></h3>
+    <span class="price">549 грн</span>
+    <button type="button" class="btn add" data-add="60051" aria-label="Додати в кошик: Переноска-сидіння в авто"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59614" data-cat="krasa" data-price="299" data-text="імпульсний масажер для шиї одягається на шию й працює без дроту, руки вільні.">
+  <a class="photo" href="p/59614/index.html"><img src="https://dropt.in.ua/image/cache/catalog/masazher-dlya-shyyi-pr-a09-akumulyatornyy-impulsnyy-lehkyy-p-19675-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/masazher-dlya-shyyi-pr-a09-akumulyatornyy-impulsnyy-lehkyy-p-19675-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/masazher-dlya-shyyi-pr-a09-akumulyatornyy-impulsnyy-lehkyy-p-19675-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Імпульсний масажер для шиї" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59614/index.html">Імпульсний масажер для шиї</a></h3>
+    <span class="price">299 грн</span>
+    <button type="button" class="btn add" data-add="59614" aria-label="Додати в кошик: Імпульсний масажер для шиї"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59864" data-cat="dity" data-price="1029" data-text="дитяча камера, що друкує фото дитина знімає і одразу отримує роздруківку на термопапері.">
+  <a class="photo" href="p/59864/index.html"><img src="https://dropt.in.ua/image/cache/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Дитяча камера, що друкує фото" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59864/index.html">Дитяча камера, що друкує фото</a></h3>
+    <span class="price">1 029 грн</span>
+    <button type="button" class="btn add" data-add="59864" aria-label="Додати в кошик: Дитяча камера, що друкує фото"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59995" data-cat="instrumenty" data-price="4089" data-text="болгарка, гайковерт і шуруповерт три інструменти на знімних акумуляторах в одному кейсі. поки один акумулятор заряджається, працюєте другим.">
+  <a class="photo" href="p/59995/index.html"><img src="https://dropt.in.ua/image/cache/catalog/nabir-and1613-3-v-1-bolharka-haykovert-shurupovert-48-v-akum-20055-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/nabir-and1613-3-v-1-bolharka-haykovert-shurupovert-48-v-akum-20055-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/nabir-and1613-3-v-1-bolharka-haykovert-shurupovert-48-v-akum-20055-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Болгарка, гайковерт і шуруповерт" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59995/index.html">Болгарка, гайковерт і шуруповерт</a></h3>
+    <span class="price">4 089 грн</span>
+    <button type="button" class="btn add" data-add="59995" aria-label="Додати в кошик: Болгарка, гайковерт і шуруповерт"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59915" data-cat="avto" data-price="789" data-text="кишеньковий компресор для шин працює від свого акумулятора, тиск показує на екрані спереду.">
+  <a class="photo" href="p/59915/index.html"><img src="https://dropt.in.ua/image/cache/catalog/bezdrotovyy-kompresor-dlya-shyn-z-akumulyatorom-3300-ma-hod-19975-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/bezdrotovyy-kompresor-dlya-shyn-z-akumulyatorom-3300-ma-hod-19975-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/bezdrotovyy-kompresor-dlya-shyn-z-akumulyatorom-3300-ma-hod-19975-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Кишеньковий компресор для шин" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59915/index.html">Кишеньковий компресор для шин</a></h3>
+    <span class="price">789 грн</span>
+    <button type="button" class="btn add" data-add="59915" aria-label="Додати в кошик: Кишеньковий компресор для шин"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59880" data-cat="turyzm" data-price="1109" data-text="ліхтар із сонячною панеллю світить у наметі й під час вимкнень, заряджається від сонця та підживлює телефон через usb.">
+  <a class="photo" href="p/59880/index.html"><img src="https://dropt.in.ua/image/cache/catalog/sonyachnyy-likhtar-z-power-bank-ast-8017-stantsiya-osvitlenn-19940-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/sonyachnyy-likhtar-z-power-bank-ast-8017-stantsiya-osvitlenn-19940-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/sonyachnyy-likhtar-z-power-bank-ast-8017-stantsiya-osvitlenn-19940-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Ліхтар із сонячною панеллю" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59880/index.html">Ліхтар із сонячною панеллю</a></h3>
+    <span class="price">1 109 грн</span>
+    <button type="button" class="btn add" data-add="59880" aria-label="Додати в кошик: Ліхтар із сонячною панеллю"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59939" data-cat="elektronika" data-price="1029" data-text="кишеньковий 4g-роутер вставте sim-картку й роздавайте wi-fi на дачі, в дорозі або під час вимкнень.">
+  <a class="photo" href="p/59939/index.html"><img src="https://dropt.in.ua/image/cache/catalog/portatyvnyy-4g-lte-wi-fi-router-z-sim-kartkoyu-26x-723-mobil-19999-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/portatyvnyy-4g-lte-wi-fi-router-z-sim-kartkoyu-26x-723-mobil-19999-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/portatyvnyy-4g-lte-wi-fi-router-z-sim-kartkoyu-26x-723-mobil-19999-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Кишеньковий 4G-роутер" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59939/index.html">Кишеньковий 4G-роутер</a></h3>
+    <span class="price">1 029 грн</span>
+    <button type="button" class="btn add" data-add="59939" aria-label="Додати в кошик: Кишеньковий 4G-роутер"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59964" data-cat="svitlo" data-price="349" data-text="нічник «зайчик» із сенсором силіконовий зайчик у шарфі. вмикається дотиком і працює від акумулятора, тож дріт біля ліжка не потрібен.">
+  <a class="photo" href="p/59964/index.html"><img src="https://dropt.in.ua/image/cache/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Нічник «Зайчик» із сенсором" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59964/index.html">Нічник «Зайчик» із сенсором</a></h3>
+    <span class="price">349 грн</span>
+    <button type="button" class="btn add" data-add="59964" aria-label="Додати в кошик: Нічник «Зайчик» із сенсором"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59808" data-cat="kukhnya" data-price="609" data-text="набір для віскі в дерев’яній коробці дві склянки й камені, які охолоджують напій і не розбавляють його. готовий подарунок.">
+  <a class="photo" href="p/59808/index.html"><img src="https://dropt.in.ua/image/cache/catalog/nabir-sklyanok-z-kaminnyam-dlya-viski-v-derevyaniy-korobtsi-19869-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/nabir-sklyanok-z-kaminnyam-dlya-viski-v-derevyaniy-korobtsi-19869-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/nabir-sklyanok-z-kaminnyam-dlya-viski-v-derevyaniy-korobtsi-19869-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Набір для віскі в дерев’яній коробці" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59808/index.html">Набір для віскі в дерев’яній коробці</a></h3>
+    <span class="price">609 грн</span>
+    <button type="button" class="btn add" data-add="59808" aria-label="Додати в кошик: Набір для віскі в дерев’яній коробці"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="60052" data-cat="tvaryny" data-price="519" data-text="лежак зі штучного хутра м’який лежак із піднятими бортиками для кота або маленької собаки.">
+  <a class="photo" href="p/60052/index.html"><img src="https://dropt.in.ua/image/cache/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Лежак зі штучного хутра" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/60052/index.html">Лежак зі штучного хутра</a></h3>
+    <span class="price">519 грн</span>
+    <button type="button" class="btn add" data-add="60052" aria-label="Додати в кошик: Лежак зі штучного хутра"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59666" data-cat="krasa" data-price="449" data-text="арка для розтяжки спини рельєфна арка для розтягування вдома. висоту підкачують ручною грушею, батарейки не потрібні.">
+  <a class="photo" href="p/59666/index.html"><img src="https://dropt.in.ua/image/cache/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Арка для розтяжки спини" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59666/index.html">Арка для розтяжки спини</a></h3>
+    <span class="price">449 грн</span>
+    <button type="button" class="btn add" data-add="59666" aria-label="Додати в кошик: Арка для розтяжки спини"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59982" data-cat="dity" data-price="479" data-text="розкопки динозаврів, 12 яєць у кожному глиняному яйці захована інша фігурка. долота, пензлики та картки вже в наборі.">
+  <a class="photo" href="p/59982/index.html"><img src="https://dropt.in.ua/image/cache/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Розкопки динозаврів, 12 яєць" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59982/index.html">Розкопки динозаврів, 12 яєць</a></h3>
+    <span class="price">479 грн</span>
+    <button type="button" class="btn add" data-add="59982" aria-label="Додати в кошик: Розкопки динозаврів, 12 яєць"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="60044" data-cat="instrumenty" data-price="1139" data-text="електрична міні-викрутка для ноутбуків, телефонів, окулярів та іншої дрібної техніки. важкі гвинти можна докрутити рукою.">
+  <a class="photo" href="p/60044/index.html"><img src="https://dropt.in.ua/image/cache/catalog/akumulyatorna-mini-vykrutka-dlya-remontu-elektroniky-elektry-20090-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/akumulyatorna-mini-vykrutka-dlya-remontu-elektroniky-elektry-20090-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/akumulyatorna-mini-vykrutka-dlya-remontu-elektroniky-elektry-20090-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Електрична міні-викрутка" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/60044/index.html">Електрична міні-викрутка</a></h3>
+    <span class="price">1 139 грн</span>
+    <button type="button" class="btn add" data-add="60044" aria-label="Додати в кошик: Електрична міні-викрутка"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="60025" data-cat="avto" data-price="499" data-text="подушки в авто: поперек і голова комплект із двох подушок для довгої дороги. підходить водієві та пасажиру.">
+  <a class="photo" href="p/60025/index.html"><img src="https://dropt.in.ua/image/cache/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Подушки в авто: поперек і голова" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/60025/index.html">Подушки в авто: поперек і голова</a></h3>
+    <span class="price">499 грн</span>
+    <button type="button" class="btn add" data-add="60025" aria-label="Додати в кошик: Подушки в авто: поперек і голова"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59946" data-cat="elektronika" data-price="2509" data-text="вулична камера із сонячною панеллю наглядає за дачею чи гаражем без розетки й домашнього інтернету: зв’язок через sim-картку 4g.">
+  <a class="photo" href="p/59946/index.html"><img src="https://dropt.in.ua/image/cache/catalog/vulychka-4g-kamera-vq06-4g-iz-sonyachnoyu-panellyu-kamera-vi-20006-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/vulychka-4g-kamera-vq06-4g-iz-sonyachnoyu-panellyu-kamera-vi-20006-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/vulychka-4g-kamera-vq06-4g-iz-sonyachnoyu-panellyu-kamera-vi-20006-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Вулична камера із сонячною панеллю" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59946/index.html">Вулична камера із сонячною панеллю</a></h3>
+    <span class="price">2 509 грн</span>
+    <button type="button" class="btn add" data-add="59946" aria-label="Додати в кошик: Вулична камера із сонячною панеллю"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59987" data-cat="svitlo" data-price="649" data-text="світильник «дерево», 60 см дерево із зеленим листям і теплими світлодіодами на гілках. увечері світить м’яко, вдень виглядає як декор на комоді чи полиці.">
+  <a class="photo" href="p/59987/index.html"><img src="https://dropt.in.ua/image/cache/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Світильник «Дерево», 60 см" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59987/index.html">Світильник «Дерево», 60 см</a></h3>
+    <span class="price">649 грн</span>
+    <button type="button" class="btn add" data-add="59987" aria-label="Додати в кошик: Світильник «Дерево», 60 см"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59845" data-cat="kukhnya" data-price="249" data-text="форми для аерогриля, 6 шт. силіконові форми різного діаметра для аерогриля, мультипечі та духовки.">
+  <a class="photo" href="p/59845/index.html"><img src="https://dropt.in.ua/image/cache/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Форми для аерогриля, 6 шт." loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59845/index.html">Форми для аерогриля, 6 шт.</a></h3>
+    <span class="price">249 грн</span>
+    <button type="button" class="btn add" data-add="59845" aria-label="Додати в кошик: Форми для аерогриля, 6 шт."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
+  </div>
+</li>
+<li class="cell" data-sku="59960" data-cat="krasa" data-price="699" data-text="роликовий масажер без дроту шість роликових секцій і три швидкості. тримається однією рукою, заряджається через type-c.">
+  <a class="photo" href="p/59960/index.html"><img src="https://dropt.in.ua/image/cache/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Роликовий масажер без дроту" loading="lazy"></a>
+  <div class="edge">
+    <h3><a href="p/59960/index.html">Роликовий масажер без дроту</a></h3>
+    <span class="price">699 грн</span>
+    <button type="button" class="btn add" data-add="59960" aria-label="Додати в кошик: Роликовий масажер без дроту"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
   </div>
 </li>
 <li class="cell" data-sku="59958" data-cat="kukhnya" data-price="1249" data-text="овочерізка, набір 28 предметів нарізає, шаткує й натирає вручну. нарізане збирається в контейнери з набору.">
@@ -100,164 +423,12 @@ addEventListener('pagereveal',e=>{if(!e.viewTransition)return;d.classList.remove
     <button type="button" class="btn add" data-add="60049" aria-label="Додати в кошик: Баночки для спецій на магніті, 6 шт."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
   </div>
 </li>
-<li class="cell" data-sku="59752" data-cat="kukhnya" data-price="689" data-text="обертова полиця для спецій три яруси крутяться на 360°, тож потрібна пляшка чи баночка завжди спереду. основа тримається на присосках.">
-  <a class="photo" href="p/59752/index.html"><img src="https://dropt.in.ua/image/cache/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Обертова полиця для спецій" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/59752/index.html">Обертова полиця для спецій</a></h3>
-    <span class="price">689 грн</span>
-    <button type="button" class="btn add" data-add="59752" aria-label="Додати в кошик: Обертова полиця для спецій"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="59845" data-cat="kukhnya" data-price="249" data-text="форми для аерогриля, 6 шт. силіконові форми різного діаметра для аерогриля, мультипечі та духовки.">
-  <a class="photo" href="p/59845/index.html"><img src="https://dropt.in.ua/image/cache/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Форми для аерогриля, 6 шт." loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/59845/index.html">Форми для аерогриля, 6 шт.</a></h3>
-    <span class="price">249 грн</span>
-    <button type="button" class="btn add" data-add="59845" aria-label="Додати в кошик: Форми для аерогриля, 6 шт."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
 <li class="cell" data-sku="60050" data-cat="kukhnya" data-price="629" data-text="розсувна дошка для піци дошка-лопатка з тефлоновим покриттям: на ній розкладають тісто і з неї ж переносять піцу.">
   <a class="photo" href="p/60050/index.html"><img src="https://dropt.in.ua/image/cache/catalog/doshka-dlya-pitsy-z-teflonovym-pokryttyam-ven-pz2-rozsuvna-l-20096-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/doshka-dlya-pitsy-z-teflonovym-pokryttyam-ven-pz2-rozsuvna-l-20096-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/doshka-dlya-pitsy-z-teflonovym-pokryttyam-ven-pz2-rozsuvna-l-20096-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Розсувна дошка для піци" loading="lazy"></a>
   <div class="edge">
     <h3><a href="p/60050/index.html">Розсувна дошка для піци</a></h3>
     <span class="price">629 грн</span>
     <button type="button" class="btn add" data-add="60050" aria-label="Додати в кошик: Розсувна дошка для піци"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="59829" data-cat="poryadok" data-price="879" data-text="закрита шафа для взуття чотири секції з дверцятами ховають взуття від пилу й очей. займає мало місця біля входу.">
-  <a class="photo" href="p/59829/index.html"><img src="https://dropt.in.ua/image/cache/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Закрита шафа для взуття" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/59829/index.html">Закрита шафа для взуття</a></h3>
-    <span class="price">879 грн</span>
-    <button type="button" class="btn add" data-add="59829" aria-label="Додати в кошик: Закрита шафа для взуття"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="59729" data-cat="poryadok" data-price="1249" data-text="шкатулка для прикрас прозора кришка, відділення всередині та дві шухляди. прикраси видно, і вони не плутаються.">
-  <a class="photo" href="p/59729/index.html"><img src="https://dropt.in.ua/image/cache/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Шкатулка для прикрас" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/59729/index.html">Шкатулка для прикрас</a></h3>
-    <span class="price">1 249 грн</span>
-    <button type="button" class="btn add" data-add="59729" aria-label="Додати в кошик: Шкатулка для прикрас"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="57606" data-cat="poryadok" data-price="659" data-text="стелаж із кошиком для білизни кошик унизу і дві полиці над ним. стає у вузьке місце у ванній.">
-  <a class="photo" href="p/57606/index.html"><img src="https://dropt.in.ua/image/cache/catalog/koshyk-dlya-bilyzny-u-vannu-z-2-polytsyamy-130kh42kh31-sm-ch-17669-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/koshyk-dlya-bilyzny-u-vannu-z-2-polytsyamy-130kh42kh31-sm-ch-17669-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/koshyk-dlya-bilyzny-u-vannu-z-2-polytsyamy-130kh42kh31-sm-ch-17669-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Стелаж із кошиком для білизни" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/57606/index.html">Стелаж із кошиком для білизни</a></h3>
-    <span class="price">659 грн</span>
-    <button type="button" class="btn add" data-add="57606" aria-label="Додати в кошик: Стелаж із кошиком для білизни"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="59960" data-cat="krasa" data-price="699" data-text="роликовий масажер без дроту шість роликових секцій і три швидкості. тримається однією рукою, заряджається через type-c.">
-  <a class="photo" href="p/59960/index.html"><img src="https://dropt.in.ua/image/cache/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Роликовий масажер без дроту" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/59960/index.html">Роликовий масажер без дроту</a></h3>
-    <span class="price">699 грн</span>
-    <button type="button" class="btn add" data-add="59960" aria-label="Додати в кошик: Роликовий масажер без дроту"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="59666" data-cat="krasa" data-price="449" data-text="арка для розтяжки спини рельєфна арка для розтягування вдома. висоту підкачують ручною грушею, батарейки не потрібні.">
-  <a class="photo" href="p/59666/index.html"><img src="https://dropt.in.ua/image/cache/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Арка для розтяжки спини" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/59666/index.html">Арка для розтяжки спини</a></h3>
-    <span class="price">449 грн</span>
-    <button type="button" class="btn add" data-add="59666" aria-label="Додати в кошик: Арка для розтяжки спини"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="59552" data-cat="krasa" data-price="369" data-text="щітка-масажер для голови вібрує та розпилює рідкий засіб для волосся просто під час масажу.">
-  <a class="photo" href="p/59552/index.html"><img src="https://dropt.in.ua/image/cache/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Щітка-масажер для голови" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/59552/index.html">Щітка-масажер для голови</a></h3>
-    <span class="price">369 грн</span>
-    <button type="button" class="btn add" data-add="59552" aria-label="Додати в кошик: Щітка-масажер для голови"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="60052" data-cat="tvaryny" data-price="519" data-text="лежак зі штучного хутра м’який лежак із піднятими бортиками для кота або маленької собаки.">
-  <a class="photo" href="p/60052/index.html"><img src="https://dropt.in.ua/image/cache/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Лежак зі штучного хутра" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/60052/index.html">Лежак зі штучного хутра</a></h3>
-    <span class="price">519 грн</span>
-    <button type="button" class="btn add" data-add="60052" aria-label="Додати в кошик: Лежак зі штучного хутра"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="60051" data-cat="tvaryny" data-price="549" data-text="переноска-сидіння в авто м’яке сидіння з бортиками й сітчастими боковинами. кріпиться ремінцями з фастексами, спереду є кишеня.">
-  <a class="photo" href="p/60051/index.html"><img src="https://dropt.in.ua/image/cache/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Переноска-сидіння в авто" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/60051/index.html">Переноска-сидіння в авто</a></h3>
-    <span class="price">549 грн</span>
-    <button type="button" class="btn add" data-add="60051" aria-label="Додати в кошик: Переноска-сидіння в авто"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="59949" data-cat="tvaryny" data-price="679" data-text="годівниця з таймером і датчиком кришка відкривається, коли тварина підходить. решту часу корм закритий.">
-  <a class="photo" href="p/59949/index.html"><img src="https://dropt.in.ua/image/cache/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Годівниця з таймером і датчиком" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/59949/index.html">Годівниця з таймером і датчиком</a></h3>
-    <span class="price">679 грн</span>
-    <button type="button" class="btn add" data-add="59949" aria-label="Додати в кошик: Годівниця з таймером і датчиком"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="59840" data-cat="tvaryny" data-price="699" data-text="лежанка-кігтеточка із сизалю кіт точить кігті там, де спить, а не об диван. овальна, з бортиками.">
-  <a class="photo" href="p/59840/index.html"><img src="https://dropt.in.ua/image/cache/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Лежанка-кігтеточка із сизалю" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/59840/index.html">Лежанка-кігтеточка із сизалю</a></h3>
-    <span class="price">699 грн</span>
-    <button type="button" class="btn add" data-add="59840" aria-label="Додати в кошик: Лежанка-кігтеточка із сизалю"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="60025" data-cat="avto" data-price="499" data-text="подушки в авто: поперек і голова комплект із двох подушок для довгої дороги. підходить водієві та пасажиру.">
-  <a class="photo" href="p/60025/index.html"><img src="https://dropt.in.ua/image/cache/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Подушки в авто: поперек і голова" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/60025/index.html">Подушки в авто: поперек і голова</a></h3>
-    <span class="price">499 грн</span>
-    <button type="button" class="btn add" data-add="60025" aria-label="Додати в кошик: Подушки в авто: поперек і голова"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="59579" data-cat="avto" data-price="1179" data-text="компресор для шин із ліхтарем качає шини авто, мотоцикла й велосипеда, а також м’ячі. сам вимикається на заданому тиску.">
-  <a class="photo" href="p/59579/index.html"><img src="https://dropt.in.ua/image/cache/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Компресор для шин із ліхтарем" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/59579/index.html">Компресор для шин із ліхтарем</a></h3>
-    <span class="price">1 179 грн</span>
-    <button type="button" class="btn add" data-add="59579" aria-label="Додати в кошик: Компресор для шин із ліхтарем"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="59175" data-cat="avto" data-price="399" data-text="скребок для скла з підігрівом працює від прикурювача й підтоплює лід, поки ви чистите скло.">
-  <a class="photo" href="p/59175/index.html"><img src="https://dropt.in.ua/image/cache/catalog/avtomobilnyy-skrebok-shkrebok-12-v-iz-pidihrivom-elektrychny-19235-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/avtomobilnyy-skrebok-shkrebok-12-v-iz-pidihrivom-elektrychny-19235-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/avtomobilnyy-skrebok-shkrebok-12-v-iz-pidihrivom-elektrychny-19235-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Скребок для скла з підігрівом" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/59175/index.html">Скребок для скла з підігрівом</a></h3>
-    <span class="price">399 грн</span>
-    <button type="button" class="btn add" data-add="59175" aria-label="Додати в кошик: Скребок для скла з підігрівом"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="59982" data-cat="dity" data-price="479" data-text="розкопки динозаврів, 12 яєць у кожному глиняному яйці захована інша фігурка. долота, пензлики та картки вже в наборі.">
-  <a class="photo" href="p/59982/index.html"><img src="https://dropt.in.ua/image/cache/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Розкопки динозаврів, 12 яєць" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/59982/index.html">Розкопки динозаврів, 12 яєць</a></h3>
-    <span class="price">479 грн</span>
-    <button type="button" class="btn add" data-add="59982" aria-label="Додати в кошик: Розкопки динозаврів, 12 яєць"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="59864" data-cat="dity" data-price="1029" data-text="дитяча камера, що друкує фото дитина знімає і одразу отримує роздруківку на термопапері.">
-  <a class="photo" href="p/59864/index.html"><img src="https://dropt.in.ua/image/cache/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Дитяча камера, що друкує фото" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/59864/index.html">Дитяча камера, що друкує фото</a></h3>
-    <span class="price">1 029 грн</span>
-    <button type="button" class="btn add" data-add="59864" aria-label="Додати в кошик: Дитяча камера, що друкує фото"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="59856" data-cat="dity" data-price="459" data-text="набір для малювання, 82 предмети різні матеріали для малювання в одному кейсі з ручкою. легко прибрати й узяти із собою.">
-  <a class="photo" href="p/59856/index.html"><img src="https://dropt.in.ua/image/cache/catalog/dytyachyy-nabir-dlya-malyuvannya-art-set-82-predmety-v-rozhe-19917-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/dytyachyy-nabir-dlya-malyuvannya-art-set-82-predmety-v-rozhe-19917-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/dytyachyy-nabir-dlya-malyuvannya-art-set-82-predmety-v-rozhe-19917-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Набір для малювання, 82 предмети" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/59856/index.html">Набір для малювання, 82 предмети</a></h3>
-    <span class="price">459 грн</span>
-    <button type="button" class="btn add" data-add="59856" aria-label="Додати в кошик: Набір для малювання, 82 предмети"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
-  </div>
-</li>
-<li class="cell" data-sku="59569" data-cat="dity" data-price="239" data-text="наклейка-дошка для крейди чорна плівка, яка клеїться на гладку стіну чи двері й перетворює їх на дошку.">
-  <a class="photo" href="p/59569/index.html"><img src="https://dropt.in.ua/image/cache/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631-300x300.webp" srcset="https://dropt.in.ua/image/cache/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631-300x300.webp 300w, https://dropt.in.ua/image/cache/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631-1000x1000.webp 1000w" sizes="(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px" width="600" height="600" alt="Наклейка-дошка для крейди" loading="lazy"></a>
-  <div class="edge">
-    <h3><a href="p/59569/index.html">Наклейка-дошка для крейди</a></h3>
-    <span class="price">239 грн</span>
-    <button type="button" class="btn add" data-add="59569" aria-label="Додати в кошик: Наклейка-дошка для крейди"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>У кошик</button>
   </div>
 </li>
   </ul>
@@ -267,7 +438,7 @@ addEventListener('pagereveal',e=>{if(!e.viewTransition)return;d.classList.remove
 </section>
 </main>
 <footer class="foot"><div class="wrap">
-  <p><b>D-Store</b><br>Ціни та наявність оновлено 30.12.2026.</p>
+  <p><b>D-Store</b><br>Ціни та наявність оновлено 31.12.2026.</p>
   <p><a href="umovy/index.html">Доставка й повернення</a><br><a href="https://t.me/dante_sites_bots" target="_blank" rel="noopener">Написати в Telegram</a></p>
   <p>Сайт зробив <a href="../index.html">Dante</a></p>
 </div></footer>
@@ -276,7 +447,7 @@ addEventListener('pagereveal',e=>{if(!e.viewTransition)return;d.classList.remove
   <div data-cart-body></div>
 </dialog>
 <p class="toast" role="status" aria-live="polite"></p>
-<script>window.SHOP={"up":"","live":false,"telegram":"dante_sites_bots","items":{"57606":{"t":"Стелаж із кошиком для білизни","p":659,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/koshyk-dlya-bilyzny-u-vannu-z-2-polytsyamy-130kh42kh31-sm-ch-17669-300x300.webp"},"59175":{"t":"Скребок для скла з підігрівом","p":399,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/avtomobilnyy-skrebok-shkrebok-12-v-iz-pidihrivom-elektrychny-19235-300x300.webp"},"59552":{"t":"Щітка-масажер для голови","p":369,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614-300x300.webp"},"59569":{"t":"Наклейка-дошка для крейди","p":239,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631-300x300.webp"},"59579":{"t":"Компресор для шин із ліхтарем","p":1179,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640-300x300.webp"},"59666":{"t":"Арка для розтяжки спини","p":449,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727-300x300.webp"},"59729":{"t":"Шкатулка для прикрас","p":1249,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790-300x300.webp"},"59739":{"t":"Ліхтар на шию, дві лампи","p":599,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800-300x300.webp"},"59752":{"t":"Обертова полиця для спецій","p":689,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813-300x300.webp"},"59829":{"t":"Закрита шафа для взуття","p":879,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890-300x300.webp"},"59840":{"t":"Лежанка-кігтеточка із сизалю","p":699,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901-300x300.webp"},"59845":{"t":"Форми для аерогриля, 6 шт.","p":249,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906-300x300.webp"},"59856":{"t":"Набір для малювання, 82 предмети","p":459,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/dytyachyy-nabir-dlya-malyuvannya-art-set-82-predmety-v-rozhe-19917-300x300.webp"},"59864":{"t":"Дитяча камера, що друкує фото","p":1029,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924-300x300.webp"},"59894":{"t":"Проєктор зоряного неба","p":549,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/nichnyk-proektor-zoryanoho-neba-usb-proektor-na-stinu-z-12-z-19954-300x300.webp"},"59949":{"t":"Годівниця з таймером і датчиком","p":679,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009-300x300.webp"},"59958":{"t":"Овочерізка, набір 28 предметів","p":1249,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/ovocherizka-nabir-28-predmetiv-dlya-salativ-ruchna-bahatofun-20018-300x300.webp"},"59960":{"t":"Роликовий масажер без дроту","p":699,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020-300x300.webp"},"59963":{"t":"Нічник «Панда» на акумуляторі","p":359,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023-300x300.webp"},"59964":{"t":"Нічник «Зайчик» із сенсором","p":349,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024-300x300.webp"},"59982":{"t":"Розкопки динозаврів, 12 яєць","p":479,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042-300x300.webp"},"59987":{"t":"Світильник «Дерево», 60 см","p":649,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047-300x300.webp"},"60025":{"t":"Подушки в авто: поперек і голова","p":499,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072-300x300.webp"},"60049":{"t":"Баночки для спецій на магніті, 6 шт.","p":519,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/mahnitnyy-orhanayzer-dlya-spetsiy-6-sht-nabir-banochok-dlya-20095-300x300.webp"},"60050":{"t":"Розсувна дошка для піци","p":629,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/doshka-dlya-pitsy-z-teflonovym-pokryttyam-ven-pz2-rozsuvna-l-20096-300x300.webp"},"60051":{"t":"Переноска-сидіння в авто","p":549,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097-300x300.webp"},"60052":{"t":"Лежак зі штучного хутра","p":519,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098-300x300.webp"}}}</script>
+<script>window.SHOP={"up":"","live":false,"telegram":"dante_sites_bots","items":{"57606":{"t":"Стелаж із кошиком для білизни","p":659,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/koshyk-dlya-bilyzny-u-vannu-z-2-polytsyamy-130kh42kh31-sm-ch-17669-300x300.webp"},"59059":{"t":"Масажний пістолет","p":1439,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/masazher-inspire-sl-8890-perkusiynyy-masazhnyy-pistolet-iz-1-19119-300x300.webp"},"59175":{"t":"Скребок для скла з підігрівом","p":399,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/avtomobilnyy-skrebok-shkrebok-12-v-iz-pidihrivom-elektrychny-19235-300x300.webp"},"59202":{"t":"Гейзерна кавоварка, 270 мл","p":479,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/heyzerna-kavovarka-unique-un-1902-270-ml-kavnyk-heyzernoho-t-19262-300x300.webp"},"59510":{"t":"Кавомолка на акумуляторі","p":739,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/kavomolka-akumulyatorna-chorna-z-usb-zaryadkoyu-kompaktna-be-19572-300x300.webp"},"59543":{"t":"Велика колонка з підсвіткою","p":1179,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/portatyvna-bluetooth-kolonka-ms-3630-z-dvoma-dynamikamy-4-dy-19605-300x300.webp"},"59552":{"t":"Щітка-масажер для голови","p":369,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614-300x300.webp"},"59569":{"t":"Наклейка-дошка для крейди","p":239,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631-300x300.webp"},"59579":{"t":"Компресор для шин із ліхтарем","p":1179,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640-300x300.webp"},"59614":{"t":"Імпульсний масажер для шиї","p":299,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/masazher-dlya-shyyi-pr-a09-akumulyatornyy-impulsnyy-lehkyy-p-19675-300x300.webp"},"59666":{"t":"Арка для розтяжки спини","p":449,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727-300x300.webp"},"59686":{"t":"Bluetooth-колонка в стилі ретро","p":659,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/portatyvna-bluetooth-kolonka-killburn-w4-z-fm-radio-ta-tws-k-19747-300x300.webp"},"59729":{"t":"Шкатулка для прикрас","p":1249,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790-300x300.webp"},"59739":{"t":"Ліхтар на шию, дві лампи","p":599,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800-300x300.webp"},"59741":{"t":"Аварійне укриття з термоплівки","p":529,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/avariynyy-nabir-3-v-1-ven-2014-ukryttya-tent-spalnyy-mishok-19802-300x300.webp"},"59752":{"t":"Обертова полиця для спецій","p":689,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813-300x300.webp"},"59808":{"t":"Набір для віскі в дерев’яній коробці","p":609,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/nabir-sklyanok-z-kaminnyam-dlya-viski-v-derevyaniy-korobtsi-19869-300x300.webp"},"59817":{"t":"Рукавички з підігрівом","p":709,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/bezpali-rukavychky-z-pidihrivom-i-dyspleyem-mitenky-z-usb-za-19878-300x300.webp"},"59829":{"t":"Закрита шафа для взуття","p":879,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890-300x300.webp"},"59840":{"t":"Лежанка-кігтеточка із сизалю","p":699,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901-300x300.webp"},"59845":{"t":"Форми для аерогриля, 6 шт.","p":249,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906-300x300.webp"},"59856":{"t":"Набір для малювання, 82 предмети","p":459,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/dytyachyy-nabir-dlya-malyuvannya-art-set-82-predmety-v-rozhe-19917-300x300.webp"},"59864":{"t":"Дитяча камера, що друкує фото","p":1029,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924-300x300.webp"},"59866":{"t":"Механічна клавіатура в стилі ретро","p":2339,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/retro-mekhanichna-klaviatura-eweadn-v20-drotova-klaviatura-z-19926-300x300.webp"},"59878":{"t":"Газова конфорка на балон","p":3489,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/hazova-konforka-na-balon-21-sm-dlya-kempinhu-turystychnyy-pa-19938-300x300.webp"},"59880":{"t":"Ліхтар із сонячною панеллю","p":1109,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/sonyachnyy-likhtar-z-power-bank-ast-8017-stantsiya-osvitlenn-19940-300x300.webp"},"59888":{"t":"Зарядка для акумулятора авто","p":629,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/zaryadnyy-prystriy-dlya-avtomobilnoho-akumulyatora-12-v-expe-19948-300x300.webp"},"59894":{"t":"Проєктор зоряного неба","p":549,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/nichnyk-proektor-zoryanoho-neba-usb-proektor-na-stinu-z-12-z-19954-300x300.webp"},"59915":{"t":"Кишеньковий компресор для шин","p":789,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/bezdrotovyy-kompresor-dlya-shyn-z-akumulyatorom-3300-ma-hod-19975-300x300.webp"},"59939":{"t":"Кишеньковий 4G-роутер","p":1029,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/portatyvnyy-4g-lte-wi-fi-router-z-sim-kartkoyu-26x-723-mobil-19999-300x300.webp"},"59946":{"t":"Вулична камера із сонячною панеллю","p":2509,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/vulychka-4g-kamera-vq06-4g-iz-sonyachnoyu-panellyu-kamera-vi-20006-300x300.webp"},"59949":{"t":"Годівниця з таймером і датчиком","p":679,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009-300x300.webp"},"59958":{"t":"Овочерізка, набір 28 предметів","p":1249,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/ovocherizka-nabir-28-predmetiv-dlya-salativ-ruchna-bahatofun-20018-300x300.webp"},"59960":{"t":"Роликовий масажер без дроту","p":699,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020-300x300.webp"},"59963":{"t":"Нічник «Панда» на акумуляторі","p":359,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023-300x300.webp"},"59964":{"t":"Нічник «Зайчик» із сенсором","p":349,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024-300x300.webp"},"59978":{"t":"Акумуляторна ланцюгова пила","p":4269,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/akumulyatorna-lantsyuhova-pyla-0303-synya-12-dyuymiv-pyla-dl-20038-300x300.webp"},"59980":{"t":"Гайковерт і тріскачковий ключ","p":4409,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/akumulyatornyy-haykovert-z-triskachkovym-klyuchem-duku-0827-20040-300x300.webp"},"59982":{"t":"Розкопки динозаврів, 12 яєць","p":479,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042-300x300.webp"},"59987":{"t":"Світильник «Дерево», 60 см","p":649,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047-300x300.webp"},"59991":{"t":"Викрутки, біти й плоскогубці","p":349,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/nabir-vykrutok-14-v-1-z-bitamy-ta-ploskohubtsyamy-ruchnyy-in-20051-300x300.webp"},"59995":{"t":"Болгарка, гайковерт і шуруповерт","p":4089,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/nabir-and1613-3-v-1-bolharka-haykovert-shurupovert-48-v-akum-20055-300x300.webp"},"60025":{"t":"Подушки в авто: поперек і голова","p":499,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072-300x300.webp"},"60044":{"t":"Електрична міні-викрутка","p":1139,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/akumulyatorna-mini-vykrutka-dlya-remontu-elektroniky-elektry-20090-300x300.webp"},"60049":{"t":"Баночки для спецій на магніті, 6 шт.","p":519,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/mahnitnyy-orhanayzer-dlya-spetsiy-6-sht-nabir-banochok-dlya-20095-300x300.webp"},"60050":{"t":"Розсувна дошка для піци","p":629,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/doshka-dlya-pitsy-z-teflonovym-pokryttyam-ven-pz2-rozsuvna-l-20096-300x300.webp"},"60051":{"t":"Переноска-сидіння в авто","p":549,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097-300x300.webp"},"60052":{"t":"Лежак зі штучного хутра","p":519,"a":true,"i":"https://dropt.in.ua/image/cache/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098-300x300.webp"}}}</script>
 <script src="assets/shop.js" defer></script>
 <script type="module" src="assets/scene.js"></script>
 </body>

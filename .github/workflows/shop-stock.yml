@@ -10,20 +10,19 @@ concurrency: shop-stock
 jobs:
   update:
     runs-on: ubuntu-latest
-    env:
-      DROPT_XML_URL: ${{ secrets.DROPT_XML_URL }}
-      GH_TOKEN: ${{ github.token }}
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-        if: env.DROPT_XML_URL != ''
-      - uses: actions/setup-node@v4
-        if: env.DROPT_XML_URL != ''
+      # Версії зафіксовано за комітом, щоб підмінений тег не отримав доступ до репозиторію
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-      - name: Оновити з XML
-        if: env.DROPT_XML_URL != ''
+      - name: Оновити з XML постачальника
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           node shop/tools/import.mjs
+          node --test shop/tools/test.mjs
           node shop/tools/build.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
