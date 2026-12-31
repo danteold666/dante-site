@@ -39,7 +39,7 @@
     const ls = all(), ready = lines().length > 0;
     if (!ls.length) { body.replaceChildren(el('div', { className: 'empty' }, el('img', { src: body.dataset.empty, alt: '', width: 260, height: 214 }), el('p', { textContent: 'Кошик порожній. Оберіть щось із каталогу.' }), el('a', { className: 'btn', href: up + 'katalog/index.html', textContent: 'До каталогу' }))); return; }
     list.replaceChildren(...ls.map(l => {
-      const change = d => () => { load(); cart[l.k] = Math.min(20, (cart[l.k] || 0) + d); if (cart[l.k] < 1) delete cart[l.k]; draw(); ($(`[data-q="${l.k}${d}"]`, body) ?? $('.close', dlg)).focus(); };
+      const change = d => () => { load(); if (d > 0 && (cart[l.k] || 0) >= 20) return say('Більше 20 шт. одного товару не додати'); cart[l.k] = Math.min(20, (cart[l.k] || 0) + d); if (cart[l.k] < 1) delete cart[l.k]; draw(); ($(`[data-q="${l.k}${d}"]`, body) ?? $('.close', dlg)).focus(); };
       const step = (d, props) => { const b = el('button', { type: 'button', onclick: change(d), ...props }); b.dataset.q = l.k + d; return b; };
       return el('div', { className: 'row' },
         el('img', { src: l.i, alt: '', width: 72, height: 72 }), el('span', { textContent: l.t }), el('b', { textContent: l.a ? money(l.p * l.n) : '' }),
@@ -92,13 +92,14 @@
     form.onsubmit = e => {
       e.preventDefault();
       load(); save(); if (!lines().length) return; // кошик могли спорожнити в іншій вкладці
+      if (lines().length > 30) { const f = $('[data-fail]'); f.textContent = 'В одному замовленні може бути до 30 різних товарів. Приберіть кілька з кошика або напишіть нам у Telegram.'; f.hidden = false; return; }
       const bad = Object.keys(CHECK).filter(n => !check(n)); if (bad.length) return form.elements[bad[0]].focus();
       live ? send() : finish();
     };
   }
   let sending = false, order = '';
-  const newId = () => { const d = new Date(), two = n => String(n).padStart(2, '0'); return `D-${two(d.getDate())}${two(d.getMonth() + 1)}-${[...crypto.getRandomValues(new Uint8Array(4))].map(x => 'ABCDEFGHKLMNPRSTUVWXYZ23456789'[x % 30]).join('')}`; };
-  const WHY = { price: 'Ціна щойно змінилася. Оновіть сторінку, перевірте суму й замовте ще раз.', stock: 'Один із товарів щойно закінчився. Оновіть сторінку й перевірте кошик.', bad: 'Перевірте, чи правильно заповнена форма.' };
+  const newId = () => { const d = new Date(), two = n => String(n).padStart(2, '0'); return `D-${two(d.getDate())}${two(d.getMonth() + 1)}-${[...crypto.getRandomValues(new Uint8Array(8))].map(x => 'ABCDEFGHKLMNPRSTUVWXYZ23456789'[x % 30]).join('')}`; };
+  const WHY = { price: 'Ціна щойно змінилася. Оновіть сторінку, перевірте суму й замовте ще раз.', stock: 'Один із товарів щойно закінчився. Оновіть сторінку й перевірте кошик.', bad: 'Перевірте, чи правильно заповнена форма.', busy: 'Забагато спроб за короткий час. Зачекайте кілька хвилин або напишіть нам у Telegram.', changed: 'Це замовлення вже прийнято з іншим кошиком. Оновіть сторінку, перевірте кошик і замовте ще раз.' };
   // Замовлення йде в таблицю магазину, а бот одразу повідомляє продавця. Номер не змінюється між спробами, тому двічі воно не запишеться
   async function send() {
     if (sending) return;
@@ -108,10 +109,11 @@
     try {
       r = await (await fetch(orders, { method: 'POST', signal: AbortSignal.timeout(30000), body: JSON.stringify({
         id: order, last: val('last'), first: val('first'), phone: phone(val('phone')), post: form.elements.post.value, city: val('city'), branch: val('branch'), note: val('note'),
-        from: plain(memo.get(sessionStorage, 'from')), consent: form.elements.agree.checked, site: val('site'), items: sent.map(l => ({ k: l.k, n: l.n })), total: sum }) })).json();
+        from: plain(memo.get(sessionStorage, 'from')), consent: form.elements.agree.checked, site: val('site'), ms: Math.round(performance.now()), items: sent.map(l => ({ k: l.k, n: l.n })), total: sum }) })).json();
     } catch { r = {}; }
     sending = false; btn.disabled = false; btn.textContent = old;
     if (r.ok) return thanks(order, sent, sum);
+    if (r.error === 'changed') order = ''; // старий номер уже зайнятий іншим кошиком
     if (WHY[r.error]) { fail.textContent = WHY[r.error]; fail.hidden = false; return; }
     finish(); // зв'язку немає: покупець може надіслати те саме замовлення повідомленням
   }
@@ -155,7 +157,7 @@
 
   document.addEventListener('click', e => {
     const add = e.target.closest('[data-add]');
-    if (add) { const k = add.dataset.add; load(); cart[k] = Math.min(20, (cart[k] || 0) + 1); save(); if ('go' in add.dataset) { draw(); dlg.showModal(); } else { say(`У кошику: ${items[k].t}`); fly(add); } }
+    if (add) { const k = add.dataset.add; load(); if ((cart[k] || 0) >= 20) return say('Більше 20 шт. одного товару не додати'); cart[k] = Math.min(20, (cart[k] || 0) + 1); save(); if ('go' in add.dataset) { draw(); dlg.showModal(); } else { say(`У кошику: ${items[k].t}`); fly(add); } }
     if (e.target.closest('[data-open-cart]')) { draw(); dlg.showModal(); }
     if (e.target.closest('dialog.cart [data-open-bot]')) dlg.close();
     if (e.target.closest('[data-close-cart]') || (e.target === dlg && e.clientX < dlg.getBoundingClientRect().left)) dlg.close();
@@ -188,9 +190,10 @@
   }
   // Сторінку починаємо завантажувати, щойно палець торкнувся посилання: перехід відбувається без паузи
   const warm = new Set();
-  const heat = e => { const a = e.target.closest?.('a[href]'), h = a && a.origin === location.origin && !a.hash ? a.href : ''; if (h && h !== location.href && !warm.has(h)) { warm.add(h); fetch(h).catch(() => {});
+  const heat = e => { if (document.documentElement.classList.contains('lite')) return; const a = e.target.closest?.('a[href]'), h = a && a.origin === location.origin && !a.hash ? a.href : ''; if (h && h !== location.href && !warm.has(h)) { warm.add(h); fetch(h).catch(() => {});
     const pic = a.closest('.cell')?.querySelector('.photo img'); if (pic) Object.assign(new Image(), { sizes: '(max-width:860px) 100vw, 600px', srcset: pic.srcset }); } };
-  addEventListener('pointerdown', heat, { passive: true }); addEventListener('mouseover', heat, { passive: true });
+  let hover; // мишею лише після короткої паузи над посиланням, щоб не вантажити все, над чим пробіг курсор
+  addEventListener('pointerdown', heat, { passive: true }); addEventListener('mouseover', e => { clearTimeout(hover); hover = setTimeout(() => heat(e), 120); }, { passive: true });
 
   function fly(btn) {
     const cartBtn = $('.cart-btn'), img = btn.closest('.cell')?.querySelector('.photo img') ?? btn.closest('.bot li')?.querySelector('img');
@@ -225,6 +228,8 @@
 
   // Каталог: товари лежать у групах, пошук і порядок діють у кожній з них
   const find = $('.find'), groups = $$('[data-group]').map(g => ({ g, ul: $('.goods', g), cells: $$('.cell', g) }));
+  // «Усі» з порядком за ціною: товари всіх розділів в одному списку
+  const flat = el('ul', { className: 'goods flat', hidden: true }); groups[0]?.g.before(flat);
   let cat = '';
   function choose(c) { cat = c; $$('[data-cat-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.catBtn === c));
     const b = $('[data-cat-btn][aria-pressed=true]'), row = b.parentNode;
@@ -235,13 +240,16 @@
   }
   function filter() {
     const words = find.q.value.toLowerCase().replace(/['ʼ`]/g, '’').split(/\s+/).filter(Boolean), dir = { up: 1, down: -1 }[find.sort.value];
+    const mix = dir && !cat;
     let n = 0;
     for (const { g, ul, cells } of groups) {
       let m = 0;
       for (const c of cells) { c.hidden = !((!cat || g.dataset.group === cat) && words.every(w => c.dataset.text.includes(w))); m += !c.hidden; }
-      ul.append(...(dir ? [...cells].sort((a, b) => dir * (a.dataset.price - b.dataset.price)) : cells));
-      g.hidden = !m; n += m;
+      if (!mix) ul.append(...(dir ? [...cells].sort((a, b) => dir * (a.dataset.price - b.dataset.price)) : cells));
+      g.hidden = mix || !m; n += m;
     }
+    if (mix) flat.append(...groups.flatMap(x => x.cells).sort((a, b) => dir * (a.dataset.price - b.dataset.price)));
+    flat.hidden = !mix || !n;
     $('[data-found]').textContent = n ? `Показано товарів: ${n}` : 'Нічого не знайшлося'; memo.set(sessionStorage, 'find', JSON.stringify([find.q.value, find.sort.value]));
     $('.none').hidden = n > 0;
   }

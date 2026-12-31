@@ -22,7 +22,7 @@ h1{font-size:clamp(1.9rem,4.4vw,3.2rem);text-wrap:balance}
 h2{font-size:clamp(1.6rem,3.4vw,2.4rem);text-wrap:balance}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:12px 22px;font-weight:600;color:#fff;text-decoration:none;background:var(--press) 0 0/150% 100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 24px rgba(60,90,255,.4);transition:transform .15s,box-shadow .2s,background-position .5s}
-.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 34px rgba(90,100,255,.6)}
+@media(hover:hover){.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 34px rgba(90,100,255,.6)}}
 .btn:active{transform:translateY(1px) scale(.98)}
 .big-btn{font-size:1.2rem;padding:17px 36px}
 .ico{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -92,6 +92,8 @@ h2{font-size:clamp(1.6rem,3.4vw,2.4rem);text-wrap:balance}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 input,select,textarea{background:#0b1230;border:1px solid #7384c9;border-radius:14px;padding:12px 14px;width:100%;font-size:1rem;font-weight:400}
 .cats{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 30px}
+/* Розділи поза екраном браузер не малює, поки до них не догорнули */
+.group{content-visibility:auto;contain-intrinsic-size:auto 1400px}
 .cats button{display:flex;align-items:center;gap:8px;min-height:52px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 20px 5px 8px;font-weight:500;transition:background .2s,border-color .2s}
 .cats button:first-child{padding-left:20px}
 .cats img{width:40px;height:40px;object-fit:contain}
@@ -100,10 +102,10 @@ input,select,textarea{background:#0b1230;border:1px solid #7384c9;border-radius:
 .none{padding:28px 0;font-size:1.1rem}.none button{background:none;border:0;text-decoration:underline;font-weight:600}
 .goods{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .cell{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:8px 8px 16px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s,border-color .2s,box-shadow .3s}
-.cell:hover{border-color:#6f86e0;box-shadow:0 20px 44px rgba(20,50,160,.5)}
+@media(hover:hover){.cell:hover{border-color:#6f86e0;box-shadow:0 20px 44px rgba(20,50,160,.5)}}
 .photo{display:block;aspect-ratio:1;border-radius:17px;overflow:hidden;background:var(--panel2);position:relative}
 .photo img{width:100%;height:100%;object-fit:cover;transition:scale .5s}
-.cell:hover .photo img{scale:1.05}
+@media(hover:hover){.cell:hover .photo img{scale:1.05}}
 .edge{flex:1;display:grid;grid-template-columns:1fr auto;gap:12px 8px;align-items:center;align-content:space-between;padding:14px 8px 0}
 .edge h3{overflow-wrap:anywhere;grid-column:1/-1;align-self:start;font-size:1.05rem;font-weight:500;line-height:1.35}
 .edge h3 a{text-decoration:none}.edge h3 a:hover{text-decoration:underline}
@@ -141,7 +143,7 @@ input,select,textarea{background:#0b1230;border:1px solid #7384c9;border-radius:
 .thumbs button:hover{transform:translateY(-3px)}
 .thumbs button[aria-pressed=true]{border-color:var(--lamp)}
 .info{padding-top:12px}
-.info h1{font-size:clamp(1.8rem,3.2vw,2.6rem);margin:10px 0 14px}
+.info h1{font-size:clamp(1.8rem,3.2vw,2.6rem);margin:10px 0 14px;overflow-wrap:break-word}
 .text{font-size:1.12rem;max-width:34em}
 .info .price{font-size:2.4rem;margin:22px 0 18px}
 dl{margin:34px 0 20px}
@@ -164,7 +166,7 @@ html:has(dialog.cart[open]){overflow:hidden;scrollbar-gutter:stable}
 .cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .close,.link{min-height:44px;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:10px 0;font-weight:500}
 .empty{text-align:center}.empty img{width:260px;margin:24px auto}.empty .btn{margin-top:20px}
-.row{display:grid;grid-template-columns:72px 1fr auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
 .row img{grid-row:span 2;width:72px;height:72px;object-fit:cover;border-radius:14px}
 .row b{font-weight:600}.row b,.sum .price{white-space:nowrap}
 .qty{display:flex;align-items:center;gap:12px}
@@ -330,6 +332,14 @@ legend i{font-style:normal;display:grid;place-items:center;width:38px;height:38p
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(90,130,255,.55)}70%,100%{box-shadow:0 0 0 18px rgba(90,130,255,0)}}
 @media(hover:hover){.ball{transition:box-shadow .3s}.ball:hover{box-shadow:0 0 38px rgba(110,150,255,.55),0 0 0 1px rgba(150,190,255,.35)}}
 .ball:focus-visible{box-shadow:0 0 38px rgba(110,150,255,.55)}
+/* Вузькі телефони й телефони в альбомному положенні */
+@media(max-width:900px){.cats{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px 10px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}.cats button{flex:none}}
+@media(max-width:760px) and (min-width:641px){.top{gap:10px 14px;padding-left:16px}.top nav{gap:16px}}
+@media(max-width:640px){.add{padding-inline:8px;gap:5px}}
+@media(max-width:400px){.lead img{width:84px}}
+@media(max-width:380px){.info h1{font-size:1.55rem}.info .big-btn{width:100%;padding-inline:20px}}
+@media(max-width:360px){.logo img{width:96px}.top{padding-left:12px}.cart-btn{padding-inline:12px;gap:6px}}
+@media(max-height:500px) and (min-width:641px){.item{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  @view-transition{navigation:none}
