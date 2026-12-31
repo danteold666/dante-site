@@ -50,7 +50,8 @@ ${hide ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href=
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(image)}">
 <meta name="theme-color" content="#0a1130">
-<link rel="icon" type="image/webp" href="${up}assets/3d/box.webp">
+<link rel="icon" type="image/svg+xml" href="${up}assets/icon.svg">
+<link rel="apple-touch-icon" href="${up}assets/icon-180.png">
 <link rel="preload" href="${up}assets/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/shop.css">
 <script>${head}</script>
@@ -144,7 +145,7 @@ write('index.html', page({
   body: `<section class="hero">
   <div class="stage" data-scene="assets/scene.js" data-model="assets/3d/d-store.glb" data-small="assets/3d/d-store-s.glb"><div class="word"><img src="assets/3d/word.webp" width="1000" height="220" alt=""></div>
   <h1>Корисні речі для дому, авто й відпочинку</h1>
-  <ul class="balls">${cats.map(c => `<li><a class="ball" href="katalog/index.html?cat=${esc(c.id)}" data-pick="${esc(c.id)}"><img src="assets/3d/${esc(c.id)}.webp" alt="" width="420" height="420"><span>${esc(c.title)}</span></a></li>`).join('')}</ul></div>
+  <ul class="balls">${cats.map(c => `<li><a class="ball${c.model === false ? ' flat' : ''}" href="katalog/index.html?cat=${esc(c.id)}" data-pick="${esc(c.id)}"><img src="assets/3d/${esc(c.id)}.webp" alt="" width="420" height="420"><span>${esc(c.title)}</span></a></li>`).join('')}</ul></div>
   <button type="button" class="skip-intro" data-skip>Пропустити</button>
 </section>
 <section class="wrap hot" aria-labelledby="hot"><div class="kt"><h2 id="hot">Гарячі пропозиції</h2><a class="more" href="katalog/index.html">Увесь каталог</a></div>

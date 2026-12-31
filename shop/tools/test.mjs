@@ -71,7 +71,9 @@ test('помічник: умови, пошук, межі ціни й чесна 
   assert.equal(ask('можна оплатити карткою?').id, 'pay');
   assert.equal(ask('де моє замовлення').id, 'track');
   assert.equal(first('скільки коштує пила'), '59978');
-  assert.equal(first('болгарка'), '59995');
+  // Болгарок у каталозі кілька: перший результат має бути саме болгаркою
+  assert.match(cur[first('болгарка')].title, /болгарк/i);
+  assert.ok(ask('потрібно для ремонту').items.every(g => g.c === 'remont'));
   assert.ok(ask('щось для кота').items.every(g => g.c === 'tvaryny'));
   assert.ok(ask('подарунок татові до 700').items.every(g => g.p <= 700));
   assert.deepEqual([limits('від 1 000 до 2000'), limits('до 1 тис'), limits('щось за 500 грн')], [{ min: 1000, max: 2000 }, { min: 0, max: 1000 }, { min: 0, max: 500 }]);

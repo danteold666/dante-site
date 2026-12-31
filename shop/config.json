@@ -18,6 +18,11 @@
       "title": "Інструменти"
     },
     {
+      "id": "remont",
+      "title": "Ремонт",
+      "model": false
+    },
+    {
       "id": "avto",
       "title": "Авто"
     },
