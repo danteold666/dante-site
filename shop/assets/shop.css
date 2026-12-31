@@ -78,9 +78,9 @@ h2{font-size:clamp(1.6rem,3.4vw,2.4rem);text-wrap:balance}
 .group h2 img{width:64px;height:64px;object-fit:contain}
 .one .group h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .title{display:flex;align-items:center;gap:20px}
-.orb{position:relative;flex:none;width:112px;height:112px;border-radius:50%;background:radial-gradient(36% 20% at 32% 14%,rgba(255,255,255,.8),transparent),radial-gradient(circle,rgba(60,110,240,.14) 55%,rgba(130,180,255,.6) 100%);animation:orb .8s .15s cubic-bezier(.2,1.5,.4,1) both}
+.orb{position:relative;flex:none;width:112px;height:112px;border-radius:50%;background:radial-gradient(36% 20% at 32% 14%,rgba(255,255,255,.8),transparent),radial-gradient(circle,rgba(60,110,240,.14) 55%,rgba(130,180,255,.6) 100%);animation:orb .6s .1s cubic-bezier(.2,.8,.3,1) both}
 .orb img{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain;animation:float 4.5s ease-in-out infinite}
-@keyframes orb{from{scale:.2;opacity:0}}
+@keyframes orb{from{scale:.8;opacity:0}}
 .kt{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
 .find{display:flex;gap:14px;flex-wrap:wrap}
 .find label{display:grid;gap:5px;font-size:.95rem;font-weight:500}
@@ -233,30 +233,37 @@ legend i{font-style:normal;display:grid;place-items:center;width:38px;height:38p
 .bot form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 .bot form input{border-radius:99px;padding-inline:18px;min-height:50px}.bot form .btn{padding:0;width:50px;flex:none}
 
-/* Перехід між сторінками: стара сторінка відвертається, нова підходить, фото товару перелітає */
+/* Перехід між сторінками: стара м'яко розчиняється, нова проступає на її місці, фото товару перелітає */
 @view-transition{navigation:auto}
 ::view-transition{background:radial-gradient(60% 50% at 80% 0,#1b3f96,transparent),#070c20}
 ::view-transition-group(photo){z-index:2}
 ::view-transition-group(top),::view-transition-group(bot),::view-transition-group(tabs){z-index:3}
 ::view-transition-group(tab){z-index:4;animation-duration:.45s;animation-timing-function:cubic-bezier(.3,1.3,.5,1)}
-::view-transition-old(root){animation:turn-out .42s cubic-bezier(.5,0,.8,.4) both}
-::view-transition-new(root){animation:turn-in .55s .12s cubic-bezier(.15,.9,.3,1) both}
-@keyframes turn-out{to{transform:perspective(1500px) translate3d(-26%,0,-420px) rotateY(48deg);opacity:0}}
-@keyframes turn-in{from{transform:perspective(1500px) translate3d(30%,0,-420px) rotateY(-48deg);opacity:0}}
-/* Назад: ті самі рухи у зворотний бік */
-.rev::view-transition-old(root){animation-name:turn-out-back}.rev::view-transition-new(root){animation-name:turn-in-back}
-@keyframes turn-out-back{to{transform:perspective(1500px) translate3d(26%,0,-420px) rotateY(-48deg);opacity:0}}
-@keyframes turn-in-back{from{transform:perspective(1500px) translate3d(-30%,0,-420px) rotateY(48deg);opacity:0}}
-/* Куля → каталог: сторінка розкривається колом із місця кулі */
-.dive::view-transition-old(root){animation:dive-out .6s cubic-bezier(.4,0,.7,.4) both;transform-origin:var(--x) var(--y)}
-.dive::view-transition-new(root){animation:dive-in .75s cubic-bezier(.45,0,.2,1) both}
-@keyframes dive-out{to{transform:scale(1.7);opacity:.2}}
-@keyframes dive-in{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
+::view-transition-old(root){animation:far .32s cubic-bezier(.4,0,.6,1) both}
+::view-transition-new(root){animation:near .5s .08s cubic-bezier(.2,.7,.2,1) both}
+@keyframes far{to{opacity:0;scale:1.03}}
+@keyframes near{from{opacity:0;scale:.97}}
+.rev::view-transition-old(root){animation-name:far-back}.rev::view-transition-new(root){animation-name:near-back}
+@keyframes far-back{to{opacity:0;scale:.97}}
+@keyframes near-back{from{opacity:0;scale:1.03}}
+/* Куля → каталог: куля росте на своєму місці, а каталог видно всередині неї. Ніщо не зсувається вбік */
+.lens{position:fixed;left:0;top:0;width:0;height:100lvh;visibility:hidden}
+.lens.on{left:calc(var(--x) - var(--r));top:calc(var(--y) - var(--r));width:calc(var(--r)*2);height:calc(var(--r)*2);visibility:visible;border-radius:50%;view-transition-name:lens;background:radial-gradient(34% 18% at 32% 13%,rgba(255,255,255,.7),transparent),radial-gradient(circle closest-side,transparent 78%,rgba(120,175,255,.35) 92%,rgba(214,190,255,.95) 99%,transparent)}
+.dive::view-transition-old(root){animation:dim .85s linear both}
+.dive::view-transition-new(root){animation:open .85s cubic-bezier(.5,0,.25,1) both,near-in .32s ease-out both}
+.dive::view-transition-group(lens){z-index:2}
+.dive::view-transition-new(lens){animation:grow .85s cubic-bezier(.5,0,.25,1) both,melt .85s linear both;mix-blend-mode:normal}
+@keyframes dim{to{opacity:.35}}
+@keyframes open{from{clip-path:circle(var(--r) at var(--x) var(--cy))}to{clip-path:circle(var(--big) at var(--x) var(--cy))}}
+@keyframes near-in{from{opacity:0}}
+/* outline-offset тримає обидві анімації в одному потоці, інакше обідок випереджає сторінку */
+@keyframes grow{from{outline-offset:0}to{scale:var(--k);outline-offset:1px}}
+@keyframes melt{0%,55%{opacity:1}100%{opacity:0}}
 /* Розділ чи порядок у каталозі */
 .sift::view-transition-old(root){animation:fade .18s both reverse}.sift::view-transition-new(root){animation:fade .3s both}
-.sift::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,1.15,.5,1)}
+.sift::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,1,.4,1)}
 @keyframes fade{from{opacity:0}}
-::view-transition-group(photo){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,1.25,.5,1)}
+::view-transition-group(photo){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.9,.3,1)}
 /* Старе фото лишається під новим, поки те завантажується */
 ::view-transition-old(photo){animation:none;opacity:1}
 ::view-transition-new(photo){animation-name:fade;mix-blend-mode:normal}

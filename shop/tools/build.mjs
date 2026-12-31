@@ -99,7 +99,9 @@ function headScript(home) {
 addEventListener('pagereveal',e=>{let o;try{o=JSON.parse(sessionStorage.dive);sessionStorage.removeItem('dive')}catch(x){}
 if(!e.viewTransition)return;d.classList.remove('intro');let k='';
 const rank=u=>/\\/p\\//.test(u)?2:/\\/katalog\\//.test(u)?1:/\\/umovy\\//.test(u)?3:/\\/zamovlennia\\//.test(u)?4:0;
-try{const f=navigation.activation.from.url;if(o){k='dive';d.style.setProperty('--x',o[0]+'%');d.style.setProperty('--y',o[1]+'%')}else if(rank(location.href)<rank(f))k='rev'}catch(x){}
+try{const f=navigation.activation.from.url;if(o&&Date.now()-o[3]<8000&&rank(location.href)===1){k='dive';const m=document.body.appendChild(document.createElement('i'));m.className='lens';
+const off=/Android/.test(navigator.userAgent)?Math.max(0,m.offsetHeight-innerHeight):0,R=Math.hypot(Math.max(o[0],innerWidth-o[0]),Math.max(o[1],innerHeight-o[1]))+off+20;m.classList.add('on');
+for(const [n,v] of [['x',o[0]],['y',o[1]],['cy',o[1]+off],['r',o[2]],['big',R]])d.style.setProperty('--'+n,v+'px');d.style.setProperty('--k',R/o[2]);e.viewTransition.finished.finally(()=>m.remove())}else if(rank(location.href)<rank(f))k='rev'}catch(x){}
 if(k){d.classList.add(k);e.viewTransition.finished.finally(()=>d.classList.remove(k))}let s;try{s=navigation.activation.from.url.match(/\\/p\\/(\\w+)\\//)}catch(x){}const c=s&&!document.querySelector('.big')&&document.querySelector('.cell[data-sku="'+s[1]+'"] .photo');if(c){c.style.viewTransitionName='photo';e.viewTransition.finished.then(()=>c.style.viewTransitionName='')}})})()`;
 }
 
