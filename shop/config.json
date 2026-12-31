@@ -10,6 +10,7 @@
     "minMargin": 150,
     "feedMarkupPercent": 0
   },
+  "hot": ["59880", "59915", "59059", "59987", "59175", "59510", "59840", "59817"],
   "categories": [
     {
       "id": "instrumenty",

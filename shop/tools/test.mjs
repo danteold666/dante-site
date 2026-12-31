@@ -52,9 +52,26 @@ test('відомі фото лишаються зі старими адреса�
 });
 test('кожен файл магазину на сторінках має версію за вмістом', async () => {
   const fs = await import('node:fs'), { createHash } = await import('node:crypto'), { root } = await import('./lib.mjs');
-  for (const page of ['index.html', 'umovy/index.html']) {
+  for (const page of ['index.html', 'katalog/index.html', 'umovy/index.html', 'zamovlennia/index.html']) {
     const links = [...fs.readFileSync(root + page, 'utf8').matchAll(/"(?:\.\.\/)*(assets\/(?!fonts\/)[^"?]+)(?:\?v=(\w+))?"/g)];
     assert.ok(links.length > 4);
     for (const [, file, v] of links) assert.equal(v, createHash('sha256').update(fs.readFileSync(root + file)).digest('hex').slice(0, 10), file);
   }
+});
+
+test('помічник: умови, пошук, межі ціни й чесна відмова', async () => {
+  const { answer, limits } = await import('../assets/bot.mjs'), { readJson } = await import('./lib.mjs');
+  const cur = readJson('data/curated.json');
+  const goods = readJson('data/stock.json').items.map(i => ({ k: i.sku, p: i.price, a: true, t: cur[i.sku].title, d: cur[i.sku].text, s: cur[i.sku].specs, c: cur[i.sku].cat }));
+  const ask = q => answer(q, { goods }), first = q => ask(q).items?.[0]?.k;
+  assert.equal(ask('скільки коштує доставка').id, 'delivery');
+  assert.equal(ask('можна оплатити карткою?').id, 'pay');
+  assert.equal(ask('де моє замовлення').id, 'track');
+  assert.equal(first('скільки коштує пила'), '59978');
+  assert.equal(first('болгарка'), '59995');
+  assert.ok(ask('щось для кота').items.every(g => g.c === 'tvaryny'));
+  assert.ok(ask('подарунок татові до 700').items.every(g => g.p <= 700));
+  assert.deepEqual([limits('від 1 000 до 2000'), limits('до 1 тис'), limits('щось за 500 грн')], [{ min: 1000, max: 2000 }, { min: 0, max: 1000 }, { min: 0, max: 500 }]);
+  assert.ok(ask('телевізор').human && !ask('телевізор').items);
+  assert.equal(answer('болгарка', { goods: goods.map(g => ({ ...g, a: false })) }).items, undefined);
 });

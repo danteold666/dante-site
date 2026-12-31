@@ -147,6 +147,14 @@ tor(p,ST,(0,-.49,.3),.21,.05,(90,0,0),32,10);ball(p,SCR,(0,-.46,.3),(.2,.08,.2))
 for a in(0,120,240):
     q=empty('fin%d'%a);o=prism(p,RD,[(.36,-.35),(.44,.05),(.86,-.72),(.84,-1.05),(.36,-.82)],-.05,.05,.03);o.rotation_euler=(0,0,R(a+30));bpy.data.objects.remove(q)
 cyl(p,K,(0,0,-.94),.3,.2,(180,0,0),.02,32,.22);ball(p,GLOW,(0,0,-1.2),(.17,.17,.34));ball(p,mat('flame2','ff6a1f',.4,em=2),(0,0,-1.12),(.22,.22,.24))
+# бот-помічник (лише картинка)
+p=empty('bot')
+box(p,W,(0,0,.35),(1.7,1.15,1.25),.42,seg=8);box(p,K,(0,-.5,.36),(1.32,.26,.86),.24,seg=6)
+for s in(-1,1):
+    ball(p,SCR,(s*.3,-.63,.42),(.13,.05,.19),s=20);cyl(p,BL,(s*.9,0,.35),.27,.2,(0,90,0),.06);ball(p,W,(s*.92,-.1,-.75),(.17,.17,.3),(0,s*-22,0))
+tor(p,SCR,(0,-.62,.17),.13,.028,(90,0,0),24,8);box(p,K,(0,-.63,.25),(.34,.06,.15),.01)
+cyl(p,ST,(0,0,1.1),.045,.34,bev=0,v=14);ball(p,GLOW,(0,0,1.34),(.14,.14,.14),s=20)
+ball(p,W,(0,0,-.72),(.62,.5,.5));box(p,BL,(0,-.46,-.7),(.44,.12,.26),.06);cyl(p,K,(0,0,-.29),.3,.12,bev=.03)
 # parcel
 p=empty('box');L=1.5;H=1.15;T=.06
 box(p,CR,(0,0,-H/2+T/2),(2*L,2*L*.72,T),.01)
@@ -206,6 +214,6 @@ for e in [o for o in S.objects if o.type=='EMPTY' and o.name!='word']:
     ch=[c for c in e.children if c.type=='MESH'];bpy.context.view_layer.objects.active=ch[0]
     bpy.ops.object.join();j=bpy.context.object;bpy.ops.object.transform_apply(location=True,rotation=True,scale=True);j.name=e.name+'_m'
 bpy.ops.wm.save_as_mainfile(filepath='/tmp/d-store/d-store.blend')
-# коробка потрібна лише для картинки порожнього кошика
-for o in [x for x in S.objects if x.name=='box' or x.name[:2] in('Fn','Fp') or x.name.startswith('box_')]:bpy.data.objects.remove(o)
+# коробка й бот потрібні лише для картинок
+for o in [x for x in S.objects if x.name in('box','bot') or x.name[:2] in('Fn','Fp') or x.name.startswith(('box_','bot_'))]:bpy.data.objects.remove(o)
 bpy.ops.export_scene.gltf(filepath='/tmp/d-store/raw.glb',export_apply=True,export_yup=True,export_texcoords=False,export_vertex_color='MATERIAL',export_animations=False)

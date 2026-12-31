@@ -18,7 +18,7 @@
   }
   load();
 
-  const dlg = $('dialog.cart'), body = $('[data-cart-body]'), badge = $('[data-count]'), toast = $('.toast');
+  const form = $('[data-checkout]'), dlg = $('dialog.cart'), body = $('[data-cart-body]'), badge = $('[data-count]'), toast = $('.toast');
   let timer;
   const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('on'), 2500); };
   const all = () => Object.entries(cart).map(([k, n]) => ({ k, n, ...items[k] }));
@@ -28,25 +28,15 @@
     memo.set(localStorage, 'dstore-cart', JSON.stringify(cart));
     const n = lines().reduce((s, l) => s + l.n, 0);
     badge.textContent = n; badge.hidden = !n;
+    if (form) summary();
   };
 
-  const list = el('div'), form = el('form', { className: 'order', noValidate: true });
-  form.innerHTML = `
-    <h2>Куди доставити</h2>
-    <label>Ім’я та прізвище<input name="name" autocomplete="name" maxlength="80" required></label>
-    <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="067 123 45 67" maxlength="24" required></label>
-    <label>Пошта<select name="post"><option>Нова пошта, відділення</option><option>Нова пошта, поштомат</option><option>Укрпошта</option></select></label>
-    <label>Місто або село<input name="city" autocomplete="address-level2" maxlength="80" required></label>
-    <label><span data-branch>Номер відділення</span><input name="branch" maxlength="60" required></label>
-    <label>Коментар, якщо потрібно<textarea name="note" rows="2" maxlength="300"></textarea></label>
-    <button class="btn">${live ? 'Перейти до Telegram' : 'Показати замовлення'}</button>
-    <p class="small">${live ? 'Відкриється Telegram із готовим повідомленням. Оплата при отриманні.' : 'Магазин ще не відкрито: ви побачите приклад замовлення, він нікуди не надсилається.'}</p>`;
-  form.post.onchange = () => { $('[data-branch]', form).textContent = { 1: 'Номер поштомата', 2: 'Індекс' }[form.post.selectedIndex] ?? 'Номер відділення'; };
+  const list = el('div');
 
   function draw() {
     save();
     const ls = all(), ready = lines().length > 0;
-    if (!ls.length) { body.replaceChildren(el('div', { className: 'empty' }, el('img', { src: body.dataset.empty, alt: '', width: 260, height: 214 }), el('p', { textContent: 'Кошик порожній. Оберіть щось із каталогу.' }), el('button', { type: 'button', className: 'btn', textContent: 'До товарів', onclick: () => dlg.close() }))); return; }
+    if (!ls.length) { body.replaceChildren(el('div', { className: 'empty' }, el('img', { src: body.dataset.empty, alt: '', width: 260, height: 214 }), el('p', { textContent: 'Кошик порожній. Оберіть щось із каталогу.' }), el('a', { className: 'btn', href: up + 'katalog/index.html', textContent: 'До каталогу' }))); return; }
     list.replaceChildren(...ls.map(l => {
       const change = d => () => { load(); cart[l.k] = Math.min(20, (cart[l.k] || 0) + d); if (cart[l.k] < 1) delete cart[l.k]; draw(); ($(`[data-q="${l.k}${d}"]`, body) ?? $('.close', dlg)).focus(); };
       const step = (d, props) => { const b = el('button', { type: 'button', onclick: change(d), ...props }); b.dataset.q = l.k + d; return b; };
@@ -56,73 +46,124 @@
           step(-1, { textContent: '−', ariaLabel: `Менше: ${l.t}` }), el('span', { textContent: l.n }),
           step(1, { textContent: '+', ariaLabel: `Більше: ${l.t}` })) : el('p', { className: 'small' }, 'Зараз немає в наявності. ', el('button', { type: 'button', className: 'link', textContent: 'Прибрати', ariaLabel: `Прибрати: ${l.t}`, onclick: () => { load(); delete cart[l.k]; draw(); $('.close', dlg).focus(); } })));
     }), el('p', { className: 'sum' }, 'Разом без доставки', el('span', { className: 'price', textContent: money(total()) })));
-    form.hidden = !ready;
-    if (form.parentNode !== body) body.replaceChildren(list, form);
+    const go = el('a', { className: 'btn', href: up + 'zamovlennia/index.html', textContent: 'Оформити замовлення' });
+    if (form) { go.href = '#main'; go.textContent = 'Повернутися до оформлення'; go.onclick = e => { e.preventDefault(); dlg.close(); }; }
+    body.replaceChildren(list, ...(ready ? [go, el('p', { className: 'small', textContent: 'Далі оберете доставку. Оплата при отриманні.' })] : []));
   }
 
+  // Сторінка оформлення: контакти, доставка, оплата й готове повідомлення для Telegram
   const phone = v => { const d = v.replace(/\D/g, '').replace(/^(?:00)?38(?=0)|^8(?=0)/, ''); return /^0[3-9]\d{8}$/.test(d) ? '+38' + d : ''; };
-  function fail(input, text) {
-    const id = 'err-' + input.name;
-    input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id);
-    input.after(el('span', { className: 'err', id, textContent: text }));
+  const POST = {
+    np: { title: 'Нова пошта, відділення', label: 'Номер відділення', hint: 'Наприклад, 12', bad: v => !/\d/.test(v) && 'Вкажіть номер відділення.' },
+    box: { title: 'Нова пошта, поштомат', label: 'Номер поштомата', hint: 'Наприклад, 5432', bad: v => !/\d/.test(v) && 'Вкажіть номер поштомата.' },
+    ukr: { title: 'Укрпошта', label: 'Поштовий індекс', hint: 'Наприклад, 79000', bad: v => !/^\d{5}$/.test(v) && 'Індекс складається з 5 цифр.' },
+  };
+  const CHECK = {
+    name: v => v.split(/\s+/).filter(w => w.length > 1).length < 2 && 'Напишіть ім’я та прізвище: їх перевірять на пошті.',
+    phone: v => !phone(v) && 'Потрібен номер із 10 цифр, наприклад 067 123 45 67.',
+    city: v => v.length < 2 && 'Вкажіть місто або село.',
+    branch: v => POST[form.elements.post.value].bad(v),
+  };
+  const val = n => form.elements[n].value.trim();
+  function check(n) {
+    const input = form.elements[n], text = CHECK[n](val(n)) || '', id = 'err-' + n;
+    $('#' + id)?.remove(); input.removeAttribute('aria-describedby'); input.toggleAttribute('aria-invalid', false);
+    if (text) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); input.after(el('span', { className: 'err', id, textContent: text })); }
+    return !text;
   }
-  form.onsubmit = e => {
-    e.preventDefault();
-    load(); if (!lines().length) return draw(); // кошик могли спорожнити в іншій вкладці
-    $$('.err', form).forEach(x => x.remove()); $$('[aria-invalid]', form).forEach(x => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
-    const v = n => form[n].value.trim();
-    if (v('name').length < 3) fail(form.elements.name, 'Напишіть ім’я та прізвище, як у документі: їх перевірять на пошті.');
-    if (!phone(v('phone'))) fail(form.phone, 'Потрібен номер із 10 цифр, наприклад 067 123 45 67.');
-    if (!v('city')) fail(form.city, 'Вкажіть місто або село.');
-    if (form.post.selectedIndex === 2) { if (!/^\d{5}$/.test(v('branch'))) fail(form.branch, 'Індекс складається з 5 цифр.'); }
-    else if (!/\d/.test(v('branch'))) fail(form.branch, 'Вкажіть номер.');
-    const bad = $('[aria-invalid]', form); if (bad) return bad.focus();
-    const from = memo.get(sessionStorage, 'from');
-    const text = ['Нове замовлення', '', ...lines().map(l => `${l.t} (арт. ${l.k}): ${l.n} шт. × ${money(l.p)}`), `Разом: ${money(total())}, оплата при отриманні`, '',
-      v('name'), phone(v('phone')), `${v('post')}: ${v('city')}, ${v('branch')}`, v('note') && `Коментар: ${v('note')}`, from && `Звідки: ${from}`].filter((x, i, a) => x || (x === '' && a[i - 1])).join('\n').replace(/\n{3,}/g, '\n\n').trim();
-    const area = el('textarea', { readOnly: true, value: text, ariaLabel: 'Текст замовлення' });
-    const kids = [el('h2', { tabIndex: -1, textContent: live ? 'Залишилось надіслати' : 'Так виглядатиме замовлення' }),
-      el('p', { textContent: live ? 'У Telegram натисніть «Надіслати». Якщо чат порожній, скопіюйте текст і вставте його там.' : 'Магазин ще не відкрито, тому нічого не надіслано.' }), area];
+  function summary() {
+    const ls = lines(), box = $('[data-summary]');
+    $('.checkout').classList.toggle('nothing', !ls.length);
+    box.replaceChildren(...ls.map(l => el('div', { className: 'row' }, el('img', { src: l.i, alt: '', width: 72, height: 72 }), el('span', { textContent: l.t }), el('b', { textContent: money(l.p * l.n) }), el('span', { className: 'small', textContent: `${l.n} шт.` }))),
+      el('p', { className: 'sum' }, 'Разом', el('span', { className: 'price', textContent: money(total()) })));
+  }
+  if (form) {
+    const swap = () => { const p = POST[form.elements.post.value]; $('[data-branch]').textContent = p.label; form.elements.branch.placeholder = p.hint; form.elements.branch.inputMode = form.elements.post.value === 'ukr' ? 'numeric' : 'text'; if (form.elements.branch.hasAttribute('aria-invalid')) check('branch'); };
+    form.addEventListener('change', e => { if (e.target.name === 'post') swap(); }); swap();
+    for (const n of Object.keys(CHECK)) {
+      form.elements[n].addEventListener('blur', () => { if (val(n)) check(n); });
+      form.elements[n].addEventListener('input', () => { if (form.elements[n].hasAttribute('aria-invalid')) check(n); });
+    }
+    form.elements.phone.addEventListener('blur', e => { const p = phone(e.target.value); if (p) e.target.value = p.replace(/^\+38(\d{3})(\d{3})(\d\d)(\d\d)$/, '$1 $2 $3 $4'); });
+    form.onsubmit = e => {
+      e.preventDefault();
+      load(); save(); if (!lines().length) return; // кошик могли спорожнити в іншій вкладці
+      const bad = Object.keys(CHECK).filter(n => !check(n)); if (bad.length) return form.elements[bad[0]].focus();
+      finish();
+    };
+  }
+  function finish() {
+    const d = new Date(), two = n => String(n).padStart(2, '0'), id = `D-${two(d.getDate())}${two(d.getMonth() + 1)}-${[...crypto.getRandomValues(new Uint8Array(4))].map(x => 'ABCDEFGHKLMNPRSTUVWXYZ23456789'[x % 29]).join('')}`;
+    const note = val('note'), from = memo.get(sessionStorage, 'from'), post = POST[form.elements.post.value];
+    const text = [`Замовлення ${id}`, '', ...lines().map(l => `${l.t} (арт. ${l.k}): ${l.n} шт. × ${money(l.p)}`), `Разом: ${money(total())}`, 'Оплата при отриманні', '',
+      val('name').replace(/\s+/g, ' '), phone(val('phone')), `${post.title}: ${val('city')}, ${val('branch')}`, ...(note ? [`Коментар: ${note}`] : []), ...(from ? [`Звідки: ${from}`] : [])].join('\n');
+    const area = el('textarea', { readOnly: true, value: text, ariaLabel: 'Текст замовлення' }), link = (textContent, onclick) => el('button', { type: 'button', className: 'link', textContent, onclick });
+    const kids = [el('h1', { tabIndex: -1, textContent: live ? 'Залишилось надіслати' : 'Так виглядатиме замовлення' }),
+      el('p', { textContent: live ? 'У Telegram натисніть «Надіслати». Якщо чат порожній, скопіюйте текст і вставте його там. Ми відповімо й підтвердимо замовлення.' : 'Магазин ще не відкрито, тому нічого не надіслано. Після відкриття це повідомлення з’явиться у вашому Telegram.' }), area];
     if (live) {
       // Задовге посилання Telegram може не прийняти: тоді відкриваємо порожній чат, а текст покупець вставляє сам
       const query = `?text=${encodeURIComponent(text)}`, href = `https://t.me/${telegram}${query.length < 4000 ? query : ''}`;
-      kids.push(el('a', { className: 'btn', href, target: '_blank', rel: 'noopener', textContent: 'Відкрити Telegram' }));
+      kids.push(el('a', { className: 'btn big-btn', href, target: '_blank', rel: 'noopener', textContent: 'Відкрити Telegram' }));
       window.open(href, '_blank', 'noopener');
     }
-    kids.push(el('p', {}, el('button', { type: 'button', className: 'link', textContent: 'Скопіювати текст', onclick: async e => { try { const b = e.currentTarget; await navigator.clipboard.writeText(text); b.textContent = 'Текст скопійовано'; } catch { area.select(); } } })),
-      el('p', {}, el('button', { type: 'button', className: 'link', textContent: 'Змінити замовлення', onclick: () => { draw(); form.elements.name.focus(); } })),
-      el('p', {}, el('button', { type: 'button', className: 'link', textContent: 'Очистити кошик', onclick: () => { cart = {}; draw(); $('.close', dlg).focus(); } })));
-    const done = el('div', { className: 'done' }, ...kids);
-    body.replaceChildren(done); dlg.scrollTop = 0; done.firstChild.focus({ preventScroll: true }); area.style.height = area.scrollHeight + 4 + 'px';
-  };
+    const box = $('.checkout'), done = el('section', { className: 'done panel' }, ...kids, el('p', { className: 'acts' },
+      link('Скопіювати текст', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(text); b.textContent = 'Текст скопійовано'; } catch { area.select(); } }),
+      link('Змінити замовлення', () => { done.remove(); box.hidden = false; form.elements.name.focus(); }),
+      link('Очистити кошик', () => { cart = {}; save(); done.remove(); box.hidden = false; $('.checkout-empty a').focus(); })));
+    box.hidden = true; box.after(done); area.style.height = area.scrollHeight + 4 + 'px'; scrollTo(0, 0); done.firstChild.focus({ preventScroll: true }); burst(done.firstChild, 18);
+  }
 
-  addEventListener('storage', e => { if (e.key && e.key !== 'dstore-cart') return; load(); dlg.open && !$('.done', body) ? draw() : save(); });
+  addEventListener('storage', e => { if (e.key && e.key !== 'dstore-cart') return; load(); dlg.open ? draw() : save(); });
   addEventListener('pageshow', e => { if (e.persisted) { load(); save(); $$('.photo').forEach(p => p.style.viewTransitionName = ''); } });
 
   document.addEventListener('click', e => {
     const add = e.target.closest('[data-add]');
     if (add) { const k = add.dataset.add; load(); cart[k] = Math.min(20, (cart[k] || 0) + 1); save(); if ('go' in add.dataset) { draw(); dlg.showModal(); } else { say(`У кошику: ${items[k].t}`); fly(add); } }
     if (e.target.closest('[data-open-cart]')) { draw(); dlg.showModal(); }
+    if (e.target.closest('dialog.cart [data-open-bot]')) dlg.close();
     if (e.target.closest('[data-close-cart]') || (e.target === dlg && e.clientX < dlg.getBoundingClientRect().left)) dlg.close();
     const th = e.target.closest('[data-full]');
     if (th) { const m = $('[data-main]'); m.removeAttribute('srcset'); m.src = th.dataset.full; $$('[data-full]').forEach(b => b.setAttribute('aria-pressed', b === th)); }
-    const cb = e.target.closest('[data-cat-btn]'); if (cb) choose(cb.dataset.catBtn);
-    // Куля на першому екрані відкриває свою категорію без перезавантаження
-    const ball = e.target.closest('[data-pick]'); if (ball && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); choose(ball.dataset.pick); $('#katalog').scrollIntoView(); $('#kt').focus({ preventScroll: true }); }
+    const cb = e.target.closest('[data-cat-btn]'); if (cb) morph(() => choose(cb.dataset.catBtn));
     // Фото обраного товару перелітає на його сторінку
     const link = e.target.closest('.cell a'); if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey) link.closest('.cell').querySelector('.photo').style.viewTransitionName = $('.big') ? '' : 'photo';
-    if (e.target.closest('[data-reset]')) { find.reset(); choose(''); }
+    if (e.target.closest('[data-reset]')) morph(() => { find.reset(); choose(''); });
   });
 
+  // Бульбашки, що розлітаються від кнопки
+  function burst(from, n = 9) {
+    if (calm || !from.animate) return;
+    const r = from.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    for (let i = 0; i < n; i++) {
+      const s = 8 + Math.random() * 16, a = i / n * 6.283 + Math.random() * .5, d = 46 + Math.random() * 60, dot = el('i', { className: 'dot' });
+      Object.assign(dot.style, { left: x - s / 2 + 'px', top: y - s / 2 + 'px', width: s + 'px', height: s + 'px' }); document.body.append(dot);
+      dot.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(1)`, opacity: 1, offset: .6 }, { transform: `translate(${Math.cos(a) * d * 1.15}px,${Math.sin(a) * d - 26}px) scale(1.25)`, opacity: 0 }], { duration: 650 + Math.random() * 350, easing: 'cubic-bezier(.15,.8,.4,1)' }).finished.finally(() => dot.remove());
+    }
+  }
+  // Зміна розділу чи порядку: картки, що лишилися на екрані, самі переїжджають на нові місця
+  function morph(change) {
+    if (calm || !document.startViewTransition) return change();
+    const root = document.documentElement, used = new Set();
+    const mark = () => { for (const c of $$('.cell:not([hidden])')) { const r = c.getBoundingClientRect(); if (r.width && r.bottom > 0 && r.top < innerHeight) { c.style.viewTransitionName = 'c' + c.dataset.sku; used.add(c); } } };
+    const clear = () => used.forEach(c => { c.style.viewTransitionName = ''; });
+    root.classList.add('sift'); mark();
+    document.startViewTransition(() => { clear(); change(); mark(); }).finished.finally(() => { clear(); root.classList.remove('sift'); });
+  }
+  // Сторінку починаємо завантажувати, щойно палець торкнувся посилання: перехід відбувається без паузи
+  const warm = new Set();
+  const heat = e => { const a = e.target.closest?.('a[href]'), h = a && a.origin === location.origin && !a.hash ? a.href : ''; if (h && h !== location.href && !warm.has(h)) { warm.add(h); fetch(h).catch(() => {});
+    const pic = a.closest('.cell')?.querySelector('.photo img'); if (pic) Object.assign(new Image(), { sizes: '(max-width:860px) 100vw, 600px', srcset: pic.srcset }); } };
+  addEventListener('pointerdown', heat, { passive: true }); addEventListener('mouseover', heat, { passive: true });
+
   function fly(btn) {
-    const cartBtn = $('.cart-btn'), img = btn.closest('.cell')?.querySelector('.photo img');
+    const cartBtn = $('.cart-btn'), img = btn.closest('.cell')?.querySelector('.photo img') ?? btn.closest('.bot li')?.querySelector('img');
     if (calm || !img) return;
     const a = img.getBoundingClientRect(), b = cartBtn.getBoundingClientRect(), c = img.cloneNode();
     c.className = 'fly'; c.alt = ''; Object.assign(c.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
     document.body.append(c);
     const x = b.left + b.width / 2 - a.left - a.width / 2, y = b.top + b.height / 2 - a.top - a.height / 2;
     c.animate([{ transform: 'none' }, { transform: `translate(${x * .35}px,${y * .5 - 60}px) rotate(-14deg) scale(.6)`, offset: .45 }, { transform: `translate(${x}px,${y}px) rotate(20deg) scale(.08)`, opacity: .6 }], { duration: 650, easing: 'cubic-bezier(.4,0,.4,1)' })
-      .finished.finally(() => { c.remove(); cartBtn.classList.remove('bump'); void cartBtn.offsetWidth; cartBtn.classList.add('bump'); });
+      .finished.finally(() => { c.remove(); cartBtn.classList.remove('bump'); void cartBtn.offsetWidth; cartBtn.classList.add('bump'); burst(cartBtn); });
   }
 
   // Картки й фото нахиляються за курсором
@@ -140,28 +181,32 @@
     addEventListener('scroll', upd, { passive: true }); upd();
   }
 
-  const find = $('.find'), cells = $$('#katalog .cell');
+  // Каталог: товари лежать у групах, пошук і порядок діють у кожній з них
+  const find = $('.find'), groups = $$('[data-group]').map(g => ({ g, ul: $('.goods', g), cells: $$('.cell', g) }));
   let cat = '';
   function choose(c) { cat = c; $$('[data-cat-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.catBtn === c));
     const b = $('[data-cat-btn][aria-pressed=true]'), row = b.parentNode;
     row.scrollLeft = b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2;
-    $('#kt').textContent = c ? b.textContent.trim() : 'Усі товари';
+    $('#kt').textContent = c ? b.textContent.trim() : 'Каталог'; $('#katalog').classList.toggle('one', !!c); $('.orb').hidden = !c; if (c) $('.orb img').src = $('img', b).src;
     const u = new URL(location.href); c ? u.searchParams.set('cat', c) : u.searchParams.delete('cat'); history.replaceState(history.state, '', u);
     filter();
   }
   function filter() {
-    const words = find.q.value.toLowerCase().replace(/['ʼ`]/g, '’').split(/\s+/).filter(Boolean);
+    const words = find.q.value.toLowerCase().replace(/['ʼ`]/g, '’').split(/\s+/).filter(Boolean), dir = { up: 1, down: -1 }[find.sort.value];
     let n = 0;
-    for (const c of cells) { c.hidden = !((!cat || c.dataset.cat === cat) && words.every(w => c.dataset.text.includes(w))); n += !c.hidden; }
-    const dir = { up: 1, down: -1 }[find.sort.value];
-    $('.goods').append(...(dir ? [...cells].sort((a, b) => dir * (a.dataset.price - b.dataset.price)) : cells));
+    for (const { g, ul, cells } of groups) {
+      let m = 0;
+      for (const c of cells) { c.hidden = !((!cat || g.dataset.group === cat) && words.every(w => c.dataset.text.includes(w))); m += !c.hidden; }
+      ul.append(...(dir ? [...cells].sort((a, b) => dir * (a.dataset.price - b.dataset.price)) : cells));
+      g.hidden = !m; n += m;
+    }
     $('[data-found]').textContent = n ? `Показано товарів: ${n}` : 'Нічого не знайшлося'; memo.set(sessionStorage, 'find', JSON.stringify([find.q.value, find.sort.value]));
-    $('.none').hidden = n > 0; $('.goods').hidden = !n;
+    $('.none').hidden = n > 0;
   }
   if (find) {
     // Після «Назад» пошук і порядок лишаються такими, як були
     if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') try { [find.q.value, find.sort.value] = JSON.parse(memo.get(sessionStorage, 'find')) ?? ['', '']; } catch {}
     addEventListener('pageshow', () => setTimeout(filter));
-    find.oninput = filter; find.onsubmit = e => e.preventDefault(); if ($$('[data-cat-btn]').some(b => b.dataset.catBtn === q.get('cat'))) choose(q.get('cat')); }
+    find.q.oninput = filter; find.sort.onchange = () => morph(filter); find.onsubmit = e => e.preventDefault(); if ($$('[data-cat-btn]').some(b => b.dataset.catBtn === q.get('cat'))) choose(q.get('cat')); }
   save();
 })();

@@ -57,7 +57,7 @@ async function start() {
     el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { b.over = true; b.spin = 1.2; } });
     el.addEventListener('pointerleave', () => { b.over = false; });
     el.addEventListener('focus', () => { b.over = el.matches(':focus-visible'); }); el.addEventListener('blur', () => { b.over = false; });
-    el.addEventListener('click', () => { b.spin = 6.28; });
+    el.addEventListener('click', e => { b.spin = 6.28; if (!calm && shown && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); plunge(b); } });
     return [b];
   });
 
@@ -118,6 +118,22 @@ async function start() {
     }
   }
 
+  // Занурення: обрана куля летить на глядача, решта розлітається, а каталог розкривається колом із її місця
+  let dive = null;
+  const away = (b, a, k) => { if (!k || dive.b === b) return 0; const x = b.x - dive.b.x, y = b.y - dive.b.y; return (a === 'x' ? x : y) / (Math.hypot(x, y) || 1) * k * 7; };
+  function plunge(b) {
+    if (dive) return;
+    dive = { b, t }; b.spin = -.7;
+    setTimeout(() => {
+      const r = b.el.getBoundingClientRect(), pc = (v, all) => Math.round(clamp(v / all) * 100);
+      try { sessionStorage.dive = JSON.stringify([pc(r.left + r.width / 2, innerWidth), pc(r.top + r.height / 2, innerHeight)]); } catch {}
+      location.href = b.el.href;
+    }, 430);
+    setTimeout(surface, 4000); // сторінка не відкрилася: повертаємо кулі
+  }
+  function surface() { dive = null; }
+  addEventListener('pageshow', e => { if (e.persisted) { surface(); try { sessionStorage.removeItem('dive'); } catch {} wake(); } });
+
   function frame() {
     clock.update(); const dt = Math.min(clock.getDelta(), .05); if (!calm) t += dt;
     ex += (mx - ex) * Math.min(1, dt * 4); ey += (my - ey) * Math.min(1, dt * 4);
@@ -131,12 +147,13 @@ async function start() {
     });
     // Кулі спливають знизу й трохи пружинять
     if (dt) physics(dt);
+    const sink = dive ? clamp((t - dive.t) / .55) ** 2 : 0, scroll = calm ? 0 : clamp(scrollY / (H || 1));
     for (const b of balls) {
       const q = clamp((t - at.balls - (b.i % 5) * .07 - Math.floor(b.i / 5) * .12) / 1.1), e = outCubic(q), k = b.i * 1.7;
       b.hover += ((b.over ? 1 : 0) - b.hover) * Math.min(1, dt * 9); b.spin *= Math.exp(-dt * 2.4);
-      const dx = Math.sin(t * .6 + k) * .035 + (1 - e) * Math.sin(k) * .8 + b.ox, dy = Math.sin(t * .85 + k) * .055 - (1 - e) * (intro ? 7 : .6) + b.oy;
-      const wob = Math.sin(t * 2.1 + k) * .008 + Math.sin(q * 14) * (1 - q) * .09 + clamp((Math.abs(b.vx) - Math.abs(b.vy)) * .035, -.09, .09), s = b.r * (calm ? 1 : Math.max(.001, outBack(clamp(q * 1.15)))) * (1 + b.hover * .055);
-      b.g.position.set(b.x + dx, b.y + dy, b.hover * .3); b.g.scale.set(s * (1 + wob), s * (1 - wob), s);
+      const dx = Math.sin(t * .6 + k) * .035 + (1 - e) * Math.sin(k) * .8 + b.ox + away(b, 'x', sink), dy = scroll * (.25 + b.i % 3 * .45) + away(b, 'y', sink) + Math.sin(t * .85 + k) * .055 - (1 - e) * (intro ? 7 : .6) + b.oy;
+      const wob = Math.sin(t * 2.1 + k) * .008 + Math.sin(q * 14) * (1 - q) * .09 + clamp((Math.abs(b.vx) - Math.abs(b.vy)) * .035, -.09, .09), s = b.r * (calm ? 1 : Math.max(.001, outBack(clamp(q * 1.15)))) * (1 + b.hover * .055) * (dive?.b === b ? 1 + sink * 2.4 : 1);
+      b.g.position.set(b.x + dx, b.y + dy, b.hover * .3 + (dive?.b === b ? sink * 4 : 0)); b.g.scale.set(s * (1 + wob), s * (1 - wob), s);
       b.toy.position.y = .16; b.toy.scale.setScalar(b.fit * (W < 700 ? .77 : .82) * (1 + b.hover * .06));
       b.toy.rotation.set(.16 + ey * .18 + Math.sin(t * .7 + k) * .04, b.turn + ex * .4 + Math.sin(t * .5 + k) * .16 + b.spin, 0);
       b.skin.material.uniforms.t.value = t + k; b.skin.material.uniforms.on.value = b.hover;
