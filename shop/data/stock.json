@@ -1,150 +1,6 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "items": [
-  {
-   "sku": "59987",
-   "price": 649,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047.webp",
-    "https://dropt.in.ua/image/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047_2.webp",
-    "https://dropt.in.ua/image/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047_3.webp",
-    "https://dropt.in.ua/image/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047_4.webp",
-    "https://dropt.in.ua/image/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047_5.webp"
-   ]
-  },
-  {
-   "sku": "59964",
-   "price": 349,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024.webp",
-    "https://dropt.in.ua/image/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024_2.webp",
-    "https://dropt.in.ua/image/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024_3.webp",
-    "https://dropt.in.ua/image/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024_4.webp",
-    "https://dropt.in.ua/image/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024_5.webp"
-   ]
-  },
-  {
-   "sku": "59963",
-   "price": 359,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023.webp",
-    "https://dropt.in.ua/image/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023_2.webp",
-    "https://dropt.in.ua/image/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023_3.webp",
-    "https://dropt.in.ua/image/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023_4.webp",
-    "https://dropt.in.ua/image/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023_5.webp"
-   ]
-  },
-  {
-   "sku": "59894",
-   "price": 549,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/nichnyk-proektor-zoryanoho-neba-usb-proektor-na-stinu-z-12-z-19954.webp",
-    "https://dropt.in.ua/image/catalog/nichnyk-proektor-zoryanoho-neba-usb-proektor-na-stinu-z-12-z-19954_2.webp",
-    "https://dropt.in.ua/image/catalog/nichnyk-proektor-zoryanoho-neba-usb-proektor-na-stinu-z-12-z-19954_3.webp",
-    "https://dropt.in.ua/image/catalog/nichnyk-proektor-zoryanoho-neba-usb-proektor-na-stinu-z-12-z-19954_4.webp",
-    "https://dropt.in.ua/image/catalog/nichnyk-proektor-zoryanoho-neba-usb-proektor-na-stinu-z-12-z-19954_5.webp"
-   ]
-  },
-  {
-   "sku": "59739",
-   "price": 599,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800.webp",
-    "https://dropt.in.ua/image/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800_2.webp",
-    "https://dropt.in.ua/image/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800_3.webp",
-    "https://dropt.in.ua/image/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800_4.webp",
-    "https://dropt.in.ua/image/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800_5.webp"
-   ]
-  },
-  {
-   "sku": "59958",
-   "price": 1249,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/ovocherizka-nabir-28-predmetiv-dlya-salativ-ruchna-bahatofun-20018.webp",
-    "https://dropt.in.ua/image/catalog/ovocherizka-nabir-28-predmetiv-dlya-salativ-ruchna-bahatofun-20018_2.webp",
-    "https://dropt.in.ua/image/catalog/ovocherizka-nabir-28-predmetiv-dlya-salativ-ruchna-bahatofun-20018_3.webp",
-    "https://dropt.in.ua/image/catalog/ovocherizka-nabir-28-predmetiv-dlya-salativ-ruchna-bahatofun-20018_4.webp",
-    "https://dropt.in.ua/image/catalog/ovocherizka-nabir-28-predmetiv-dlya-salativ-ruchna-bahatofun-20018_5.webp"
-   ]
-  },
-  {
-   "sku": "60049",
-   "price": 519,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/mahnitnyy-orhanayzer-dlya-spetsiy-6-sht-nabir-banochok-dlya-20095.webp",
-    "https://dropt.in.ua/image/catalog/mahnitnyy-orhanayzer-dlya-spetsiy-6-sht-nabir-banochok-dlya-20095_2.webp",
-    "https://dropt.in.ua/image/catalog/mahnitnyy-orhanayzer-dlya-spetsiy-6-sht-nabir-banochok-dlya-20095_3.webp",
-    "https://dropt.in.ua/image/catalog/mahnitnyy-orhanayzer-dlya-spetsiy-6-sht-nabir-banochok-dlya-20095_4.webp",
-    "https://dropt.in.ua/image/catalog/mahnitnyy-orhanayzer-dlya-spetsiy-6-sht-nabir-banochok-dlya-20095_5.webp"
-   ]
-  },
-  {
-   "sku": "59752",
-   "price": 689,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813.webp",
-    "https://dropt.in.ua/image/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813_2.webp",
-    "https://dropt.in.ua/image/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813_3.webp",
-    "https://dropt.in.ua/image/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813_4.webp",
-    "https://dropt.in.ua/image/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813_5.webp"
-   ]
-  },
-  {
-   "sku": "59845",
-   "price": 249,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906.webp",
-    "https://dropt.in.ua/image/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906_2.webp",
-    "https://dropt.in.ua/image/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906_3.webp",
-    "https://dropt.in.ua/image/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906_4.webp",
-    "https://dropt.in.ua/image/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906_5.webp"
-   ]
-  },
-  {
-   "sku": "60050",
-   "price": 629,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/doshka-dlya-pitsy-z-teflonovym-pokryttyam-ven-pz2-rozsuvna-l-20096.webp",
-    "https://dropt.in.ua/image/catalog/doshka-dlya-pitsy-z-teflonovym-pokryttyam-ven-pz2-rozsuvna-l-20096_2.webp",
-    "https://dropt.in.ua/image/catalog/doshka-dlya-pitsy-z-teflonovym-pokryttyam-ven-pz2-rozsuvna-l-20096_3.webp",
-    "https://dropt.in.ua/image/catalog/doshka-dlya-pitsy-z-teflonovym-pokryttyam-ven-pz2-rozsuvna-l-20096_4.webp",
-    "https://dropt.in.ua/image/catalog/doshka-dlya-pitsy-z-teflonovym-pokryttyam-ven-pz2-rozsuvna-l-20096_5.webp"
-   ]
-  },
-  {
-   "sku": "59829",
-   "price": 879,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890.webp",
-    "https://dropt.in.ua/image/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890_2.webp",
-    "https://dropt.in.ua/image/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890_3.webp",
-    "https://dropt.in.ua/image/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890_4.webp",
-    "https://dropt.in.ua/image/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890_5.webp"
-   ]
-  },
-  {
-   "sku": "59729",
-   "price": 1249,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790.webp",
-    "https://dropt.in.ua/image/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790_2.webp",
-    "https://dropt.in.ua/image/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790_3.webp",
-    "https://dropt.in.ua/image/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790_4.webp",
-    "https://dropt.in.ua/image/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790_5.webp"
-   ]
-  },
   {
    "sku": "57606",
    "price": 659,
@@ -156,111 +12,15 @@
    ]
   },
   {
-   "sku": "59960",
-   "price": 699,
+   "sku": "59059",
+   "price": 1439,
    "available": true,
    "images": [
-    "https://dropt.in.ua/image/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020.webp",
-    "https://dropt.in.ua/image/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020_2.webp",
-    "https://dropt.in.ua/image/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020_3.webp",
-    "https://dropt.in.ua/image/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020_4.webp",
-    "https://dropt.in.ua/image/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020_5.webp"
-   ]
-  },
-  {
-   "sku": "59666",
-   "price": 449,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727.webp",
-    "https://dropt.in.ua/image/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727_2.webp",
-    "https://dropt.in.ua/image/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727_3.webp",
-    "https://dropt.in.ua/image/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727_4.webp",
-    "https://dropt.in.ua/image/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727_5.webp"
-   ]
-  },
-  {
-   "sku": "59552",
-   "price": 369,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614.webp",
-    "https://dropt.in.ua/image/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614_2.webp",
-    "https://dropt.in.ua/image/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614_3.webp",
-    "https://dropt.in.ua/image/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614_4.webp",
-    "https://dropt.in.ua/image/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614_5.webp"
-   ]
-  },
-  {
-   "sku": "60052",
-   "price": 519,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098.webp",
-    "https://dropt.in.ua/image/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098_2.webp",
-    "https://dropt.in.ua/image/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098_3.webp",
-    "https://dropt.in.ua/image/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098_4.webp",
-    "https://dropt.in.ua/image/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098_5.webp"
-   ]
-  },
-  {
-   "sku": "60051",
-   "price": 549,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097.webp",
-    "https://dropt.in.ua/image/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097_2.webp",
-    "https://dropt.in.ua/image/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097_3.webp",
-    "https://dropt.in.ua/image/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097_4.webp",
-    "https://dropt.in.ua/image/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097_5.webp"
-   ]
-  },
-  {
-   "sku": "59949",
-   "price": 679,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009.webp",
-    "https://dropt.in.ua/image/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009_2.webp",
-    "https://dropt.in.ua/image/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009_3.webp",
-    "https://dropt.in.ua/image/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009_4.webp",
-    "https://dropt.in.ua/image/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009_5.webp"
-   ]
-  },
-  {
-   "sku": "59840",
-   "price": 699,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901.webp",
-    "https://dropt.in.ua/image/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901_2.webp",
-    "https://dropt.in.ua/image/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901_3.webp",
-    "https://dropt.in.ua/image/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901_4.webp",
-    "https://dropt.in.ua/image/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901_5.webp"
-   ]
-  },
-  {
-   "sku": "60025",
-   "price": 499,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072.webp",
-    "https://dropt.in.ua/image/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072_2.webp",
-    "https://dropt.in.ua/image/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072_3.webp",
-    "https://dropt.in.ua/image/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072_4.webp",
-    "https://dropt.in.ua/image/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072_5.webp"
-   ]
-  },
-  {
-   "sku": "59579",
-   "price": 1179,
-   "available": true,
-   "images": [
-    "https://dropt.in.ua/image/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640.webp",
-    "https://dropt.in.ua/image/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640_2.webp",
-    "https://dropt.in.ua/image/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640_3.webp",
-    "https://dropt.in.ua/image/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640_4.webp",
-    "https://dropt.in.ua/image/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640_5.webp"
+    "https://dropt.in.ua/image/catalog/masazher-inspire-sl-8890-perkusiynyy-masazhnyy-pistolet-iz-1-19119.webp",
+    "https://dropt.in.ua/image/catalog/masazher-inspire-sl-8890-perkusiynyy-masazhnyy-pistolet-iz-1-19119_2.webp",
+    "https://dropt.in.ua/image/catalog/masazher-inspire-sl-8890-perkusiynyy-masazhnyy-pistolet-iz-1-19119_3.webp",
+    "https://dropt.in.ua/image/catalog/masazher-inspire-sl-8890-perkusiynyy-masazhnyy-pistolet-iz-1-19119_4.webp",
+    "https://dropt.in.ua/image/catalog/masazher-inspire-sl-8890-perkusiynyy-masazhnyy-pistolet-iz-1-19119_5.webp"
    ]
   },
   {
@@ -276,27 +36,219 @@
    ]
   },
   {
-   "sku": "59982",
+   "sku": "59202",
    "price": 479,
    "available": true,
    "images": [
-    "https://dropt.in.ua/image/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042.webp",
-    "https://dropt.in.ua/image/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042_2.webp",
-    "https://dropt.in.ua/image/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042_3.webp",
-    "https://dropt.in.ua/image/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042_4.webp",
-    "https://dropt.in.ua/image/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042_5.webp"
+    "https://dropt.in.ua/image/catalog/heyzerna-kavovarka-unique-un-1902-270-ml-kavnyk-heyzernoho-t-19262.webp",
+    "https://dropt.in.ua/image/catalog/heyzerna-kavovarka-unique-un-1902-270-ml-kavnyk-heyzernoho-t-19262_2.webp",
+    "https://dropt.in.ua/image/catalog/heyzerna-kavovarka-unique-un-1902-270-ml-kavnyk-heyzernoho-t-19262_3.webp",
+    "https://dropt.in.ua/image/catalog/heyzerna-kavovarka-unique-un-1902-270-ml-kavnyk-heyzernoho-t-19262_4.webp",
+    "https://dropt.in.ua/image/catalog/heyzerna-kavovarka-unique-un-1902-270-ml-kavnyk-heyzernoho-t-19262_5.webp"
    ]
   },
   {
-   "sku": "59864",
-   "price": 1029,
+   "sku": "59510",
+   "price": 739,
    "available": true,
    "images": [
-    "https://dropt.in.ua/image/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924.webp",
-    "https://dropt.in.ua/image/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924_2.webp",
-    "https://dropt.in.ua/image/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924_3.webp",
-    "https://dropt.in.ua/image/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924_4.webp",
-    "https://dropt.in.ua/image/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924_5.webp"
+    "https://dropt.in.ua/image/catalog/kavomolka-akumulyatorna-chorna-z-usb-zaryadkoyu-kompaktna-be-19572.webp",
+    "https://dropt.in.ua/image/catalog/kavomolka-akumulyatorna-chorna-z-usb-zaryadkoyu-kompaktna-be-19572_2.webp",
+    "https://dropt.in.ua/image/catalog/kavomolka-akumulyatorna-chorna-z-usb-zaryadkoyu-kompaktna-be-19572_3.webp",
+    "https://dropt.in.ua/image/catalog/kavomolka-akumulyatorna-chorna-z-usb-zaryadkoyu-kompaktna-be-19572_4.webp",
+    "https://dropt.in.ua/image/catalog/kavomolka-akumulyatorna-chorna-z-usb-zaryadkoyu-kompaktna-be-19572_5.webp"
+   ]
+  },
+  {
+   "sku": "59543",
+   "price": 1179,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/portatyvna-bluetooth-kolonka-ms-3630-z-dvoma-dynamikamy-4-dy-19605.webp",
+    "https://dropt.in.ua/image/catalog/portatyvna-bluetooth-kolonka-ms-3630-z-dvoma-dynamikamy-4-dy-19605_2.webp",
+    "https://dropt.in.ua/image/catalog/portatyvna-bluetooth-kolonka-ms-3630-z-dvoma-dynamikamy-4-dy-19605_3.webp",
+    "https://dropt.in.ua/image/catalog/portatyvna-bluetooth-kolonka-ms-3630-z-dvoma-dynamikamy-4-dy-19605_4.webp",
+    "https://dropt.in.ua/image/catalog/portatyvna-bluetooth-kolonka-ms-3630-z-dvoma-dynamikamy-4-dy-19605_5.webp"
+   ]
+  },
+  {
+   "sku": "59552",
+   "price": 369,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614.webp",
+    "https://dropt.in.ua/image/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614_2.webp",
+    "https://dropt.in.ua/image/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614_3.webp",
+    "https://dropt.in.ua/image/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614_4.webp",
+    "https://dropt.in.ua/image/catalog/shchitka-masazher-dlya-shkiry-holovy-z-led-pidsvichuvannyam-19614_5.webp"
+   ]
+  },
+  {
+   "sku": "59569",
+   "price": 239,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631.webp",
+    "https://dropt.in.ua/image/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631_2.webp",
+    "https://dropt.in.ua/image/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631_3.webp",
+    "https://dropt.in.ua/image/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631_4.webp",
+    "https://dropt.in.ua/image/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631_5.webp"
+   ]
+  },
+  {
+   "sku": "59579",
+   "price": 1179,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640.webp",
+    "https://dropt.in.ua/image/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640_2.webp",
+    "https://dropt.in.ua/image/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640_3.webp",
+    "https://dropt.in.ua/image/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640_4.webp",
+    "https://dropt.in.ua/image/catalog/portatyvnyy-avtomobilnyy-kompresor-150-psi-z-led-likhtarem-k-19640_5.webp"
+   ]
+  },
+  {
+   "sku": "59614",
+   "price": 299,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/masazher-dlya-shyyi-pr-a09-akumulyatornyy-impulsnyy-lehkyy-p-19675.webp",
+    "https://dropt.in.ua/image/catalog/masazher-dlya-shyyi-pr-a09-akumulyatornyy-impulsnyy-lehkyy-p-19675_2.webp",
+    "https://dropt.in.ua/image/catalog/masazher-dlya-shyyi-pr-a09-akumulyatornyy-impulsnyy-lehkyy-p-19675_3.webp",
+    "https://dropt.in.ua/image/catalog/masazher-dlya-shyyi-pr-a09-akumulyatornyy-impulsnyy-lehkyy-p-19675_4.webp",
+    "https://dropt.in.ua/image/catalog/masazher-dlya-shyyi-pr-a09-akumulyatornyy-impulsnyy-lehkyy-p-19675_5.webp"
+   ]
+  },
+  {
+   "sku": "59666",
+   "price": 449,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727.webp",
+    "https://dropt.in.ua/image/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727_2.webp",
+    "https://dropt.in.ua/image/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727_3.webp",
+    "https://dropt.in.ua/image/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727_4.webp",
+    "https://dropt.in.ua/image/catalog/arkove-masazher-roztyazhka-dlya-spyny-z-ruchnoyu-hrusheyu-ve-19727_5.webp"
+   ]
+  },
+  {
+   "sku": "59686",
+   "price": 659,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/portatyvna-bluetooth-kolonka-killburn-w4-z-fm-radio-ta-tws-k-19747.webp",
+    "https://dropt.in.ua/image/catalog/portatyvna-bluetooth-kolonka-killburn-w4-z-fm-radio-ta-tws-k-19747_2.webp",
+    "https://dropt.in.ua/image/catalog/portatyvna-bluetooth-kolonka-killburn-w4-z-fm-radio-ta-tws-k-19747_3.webp",
+    "https://dropt.in.ua/image/catalog/portatyvna-bluetooth-kolonka-killburn-w4-z-fm-radio-ta-tws-k-19747_4.webp",
+    "https://dropt.in.ua/image/catalog/portatyvna-bluetooth-kolonka-killburn-w4-z-fm-radio-ta-tws-k-19747_5.webp"
+   ]
+  },
+  {
+   "sku": "59729",
+   "price": 1249,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790.webp",
+    "https://dropt.in.ua/image/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790_2.webp",
+    "https://dropt.in.ua/image/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790_3.webp",
+    "https://dropt.in.ua/image/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790_4.webp",
+    "https://dropt.in.ua/image/catalog/shkatulka-dlya-prykras-bila-z-prozoroyu-kryshkoyu-ta-dvoma-s-19790_5.webp"
+   ]
+  },
+  {
+   "sku": "59739",
+   "price": 599,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800.webp",
+    "https://dropt.in.ua/image/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800_2.webp",
+    "https://dropt.in.ua/image/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800_3.webp",
+    "https://dropt.in.ua/image/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800_4.webp",
+    "https://dropt.in.ua/image/catalog/hnuchkyy-led-likhtar-na-shyyu-z-dvoma-svitylnykamy-nalobnyy-19800_5.webp"
+   ]
+  },
+  {
+   "sku": "59741",
+   "price": 529,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/avariynyy-nabir-3-v-1-ven-2014-ukryttya-tent-spalnyy-mishok-19802.webp",
+    "https://dropt.in.ua/image/catalog/avariynyy-nabir-3-v-1-ven-2014-ukryttya-tent-spalnyy-mishok-19802_2.webp",
+    "https://dropt.in.ua/image/catalog/avariynyy-nabir-3-v-1-ven-2014-ukryttya-tent-spalnyy-mishok-19802_3.webp",
+    "https://dropt.in.ua/image/catalog/avariynyy-nabir-3-v-1-ven-2014-ukryttya-tent-spalnyy-mishok-19802_4.webp",
+    "https://dropt.in.ua/image/catalog/avariynyy-nabir-3-v-1-ven-2014-ukryttya-tent-spalnyy-mishok-19802_5.webp"
+   ]
+  },
+  {
+   "sku": "59752",
+   "price": 689,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813.webp",
+    "https://dropt.in.ua/image/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813_2.webp",
+    "https://dropt.in.ua/image/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813_3.webp",
+    "https://dropt.in.ua/image/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813_4.webp",
+    "https://dropt.in.ua/image/catalog/obertovyy-orhanayzer-dlya-spetsiy-ta-plyashok-kukhonna-pidst-19813_5.webp"
+   ]
+  },
+  {
+   "sku": "59808",
+   "price": 609,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/nabir-sklyanok-z-kaminnyam-dlya-viski-v-derevyaniy-korobtsi-19869.webp",
+    "https://dropt.in.ua/image/catalog/nabir-sklyanok-z-kaminnyam-dlya-viski-v-derevyaniy-korobtsi-19869_2.webp",
+    "https://dropt.in.ua/image/catalog/nabir-sklyanok-z-kaminnyam-dlya-viski-v-derevyaniy-korobtsi-19869_3.webp",
+    "https://dropt.in.ua/image/catalog/nabir-sklyanok-z-kaminnyam-dlya-viski-v-derevyaniy-korobtsi-19869_4.webp",
+    "https://dropt.in.ua/image/catalog/nabir-sklyanok-z-kaminnyam-dlya-viski-v-derevyaniy-korobtsi-19869_5.webp"
+   ]
+  },
+  {
+   "sku": "59817",
+   "price": 709,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/bezpali-rukavychky-z-pidihrivom-i-dyspleyem-mitenky-z-usb-za-19878.webp",
+    "https://dropt.in.ua/image/catalog/bezpali-rukavychky-z-pidihrivom-i-dyspleyem-mitenky-z-usb-za-19878_2.webp",
+    "https://dropt.in.ua/image/catalog/bezpali-rukavychky-z-pidihrivom-i-dyspleyem-mitenky-z-usb-za-19878_3.webp",
+    "https://dropt.in.ua/image/catalog/bezpali-rukavychky-z-pidihrivom-i-dyspleyem-mitenky-z-usb-za-19878_4.webp",
+    "https://dropt.in.ua/image/catalog/bezpali-rukavychky-z-pidihrivom-i-dyspleyem-mitenky-z-usb-za-19878_5.webp"
+   ]
+  },
+  {
+   "sku": "59829",
+   "price": 879,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890.webp",
+    "https://dropt.in.ua/image/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890_2.webp",
+    "https://dropt.in.ua/image/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890_3.webp",
+    "https://dropt.in.ua/image/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890_4.webp",
+    "https://dropt.in.ua/image/catalog/shafa-dlya-vzuttya-zakryta-na-10-par-pidlohova-shafa-z-dvert-19890_5.webp"
+   ]
+  },
+  {
+   "sku": "59840",
+   "price": 699,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901.webp",
+    "https://dropt.in.ua/image/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901_2.webp",
+    "https://dropt.in.ua/image/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901_3.webp",
+    "https://dropt.in.ua/image/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901_4.webp",
+    "https://dropt.in.ua/image/catalog/lezhanka-kohtetochka-dlya-kotiv-iz-syzalyu-bezheva-ovalna-60-19901_5.webp"
+   ]
+  },
+  {
+   "sku": "59845",
+   "price": 249,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906.webp",
+    "https://dropt.in.ua/image/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906_2.webp",
+    "https://dropt.in.ua/image/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906_3.webp",
+    "https://dropt.in.ua/image/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906_4.webp",
+    "https://dropt.in.ua/image/catalog/sylikonovi-formy-dlya-aerohrylya-kar423-6-sht-chervoni-nabir-19906_5.webp"
    ]
   },
   {
@@ -312,15 +264,315 @@
    ]
   },
   {
-   "sku": "59569",
-   "price": 239,
+   "sku": "59864",
+   "price": 1029,
    "available": true,
    "images": [
-    "https://dropt.in.ua/image/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631.webp",
-    "https://dropt.in.ua/image/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631_2.webp",
-    "https://dropt.in.ua/image/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631_3.webp",
-    "https://dropt.in.ua/image/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631_4.webp",
-    "https://dropt.in.ua/image/catalog/samokleyucha-melyana-doshka-na-stinu-dlya-malyuvannya-hnuchk-19631_5.webp"
+    "https://dropt.in.ua/image/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924.webp",
+    "https://dropt.in.ua/image/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924_2.webp",
+    "https://dropt.in.ua/image/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924_3.webp",
+    "https://dropt.in.ua/image/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924_4.webp",
+    "https://dropt.in.ua/image/catalog/dytyacha-kamera-myttyevoho-druku-dlya-foto-ven-1342-dytyachy-19924_5.webp"
+   ]
+  },
+  {
+   "sku": "59866",
+   "price": 2339,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/retro-mekhanichna-klaviatura-eweadn-v20-drotova-klaviatura-z-19926.webp",
+    "https://dropt.in.ua/image/catalog/retro-mekhanichna-klaviatura-eweadn-v20-drotova-klaviatura-z-19926_2.webp",
+    "https://dropt.in.ua/image/catalog/retro-mekhanichna-klaviatura-eweadn-v20-drotova-klaviatura-z-19926_3.webp",
+    "https://dropt.in.ua/image/catalog/retro-mekhanichna-klaviatura-eweadn-v20-drotova-klaviatura-z-19926_4.webp",
+    "https://dropt.in.ua/image/catalog/retro-mekhanichna-klaviatura-eweadn-v20-drotova-klaviatura-z-19926_5.webp"
+   ]
+  },
+  {
+   "sku": "59878",
+   "price": 3489,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/hazova-konforka-na-balon-21-sm-dlya-kempinhu-turystychnyy-pa-19938.webp",
+    "https://dropt.in.ua/image/catalog/hazova-konforka-na-balon-21-sm-dlya-kempinhu-turystychnyy-pa-19938_2.webp",
+    "https://dropt.in.ua/image/catalog/hazova-konforka-na-balon-21-sm-dlya-kempinhu-turystychnyy-pa-19938_3.webp",
+    "https://dropt.in.ua/image/catalog/hazova-konforka-na-balon-21-sm-dlya-kempinhu-turystychnyy-pa-19938_4.webp",
+    "https://dropt.in.ua/image/catalog/hazova-konforka-na-balon-21-sm-dlya-kempinhu-turystychnyy-pa-19938_5.webp"
+   ]
+  },
+  {
+   "sku": "59880",
+   "price": 1109,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/sonyachnyy-likhtar-z-power-bank-ast-8017-stantsiya-osvitlenn-19940.webp",
+    "https://dropt.in.ua/image/catalog/sonyachnyy-likhtar-z-power-bank-ast-8017-stantsiya-osvitlenn-19940_2.webp",
+    "https://dropt.in.ua/image/catalog/sonyachnyy-likhtar-z-power-bank-ast-8017-stantsiya-osvitlenn-19940_3.webp",
+    "https://dropt.in.ua/image/catalog/sonyachnyy-likhtar-z-power-bank-ast-8017-stantsiya-osvitlenn-19940_4.webp",
+    "https://dropt.in.ua/image/catalog/sonyachnyy-likhtar-z-power-bank-ast-8017-stantsiya-osvitlenn-19940_5.webp"
+   ]
+  },
+  {
+   "sku": "59888",
+   "price": 629,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/zaryadnyy-prystriy-dlya-avtomobilnoho-akumulyatora-12-v-expe-19948.webp",
+    "https://dropt.in.ua/image/catalog/zaryadnyy-prystriy-dlya-avtomobilnoho-akumulyatora-12-v-expe-19948_2.webp",
+    "https://dropt.in.ua/image/catalog/zaryadnyy-prystriy-dlya-avtomobilnoho-akumulyatora-12-v-expe-19948_3.webp",
+    "https://dropt.in.ua/image/catalog/zaryadnyy-prystriy-dlya-avtomobilnoho-akumulyatora-12-v-expe-19948_4.webp",
+    "https://dropt.in.ua/image/catalog/zaryadnyy-prystriy-dlya-avtomobilnoho-akumulyatora-12-v-expe-19948_5.webp"
+   ]
+  },
+  {
+   "sku": "59894",
+   "price": 549,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/nichnyk-proektor-zoryanoho-neba-usb-proektor-na-stinu-z-12-z-19954.webp",
+    "https://dropt.in.ua/image/catalog/nichnyk-proektor-zoryanoho-neba-usb-proektor-na-stinu-z-12-z-19954_2.webp",
+    "https://dropt.in.ua/image/catalog/nichnyk-proektor-zoryanoho-neba-usb-proektor-na-stinu-z-12-z-19954_3.webp",
+    "https://dropt.in.ua/image/catalog/nichnyk-proektor-zoryanoho-neba-usb-proektor-na-stinu-z-12-z-19954_4.webp",
+    "https://dropt.in.ua/image/catalog/nichnyk-proektor-zoryanoho-neba-usb-proektor-na-stinu-z-12-z-19954_5.webp"
+   ]
+  },
+  {
+   "sku": "59915",
+   "price": 789,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/bezdrotovyy-kompresor-dlya-shyn-z-akumulyatorom-3300-ma-hod-19975.webp",
+    "https://dropt.in.ua/image/catalog/bezdrotovyy-kompresor-dlya-shyn-z-akumulyatorom-3300-ma-hod-19975_2.webp",
+    "https://dropt.in.ua/image/catalog/bezdrotovyy-kompresor-dlya-shyn-z-akumulyatorom-3300-ma-hod-19975_3.webp",
+    "https://dropt.in.ua/image/catalog/bezdrotovyy-kompresor-dlya-shyn-z-akumulyatorom-3300-ma-hod-19975_4.webp",
+    "https://dropt.in.ua/image/catalog/bezdrotovyy-kompresor-dlya-shyn-z-akumulyatorom-3300-ma-hod-19975_5.webp"
+   ]
+  },
+  {
+   "sku": "59939",
+   "price": 1029,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/portatyvnyy-4g-lte-wi-fi-router-z-sim-kartkoyu-26x-723-mobil-19999.webp",
+    "https://dropt.in.ua/image/catalog/portatyvnyy-4g-lte-wi-fi-router-z-sim-kartkoyu-26x-723-mobil-19999_2.webp",
+    "https://dropt.in.ua/image/catalog/portatyvnyy-4g-lte-wi-fi-router-z-sim-kartkoyu-26x-723-mobil-19999_3.webp",
+    "https://dropt.in.ua/image/catalog/portatyvnyy-4g-lte-wi-fi-router-z-sim-kartkoyu-26x-723-mobil-19999_4.webp",
+    "https://dropt.in.ua/image/catalog/portatyvnyy-4g-lte-wi-fi-router-z-sim-kartkoyu-26x-723-mobil-19999_5.webp"
+   ]
+  },
+  {
+   "sku": "59946",
+   "price": 2509,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/vulychka-4g-kamera-vq06-4g-iz-sonyachnoyu-panellyu-kamera-vi-20006.webp",
+    "https://dropt.in.ua/image/catalog/vulychka-4g-kamera-vq06-4g-iz-sonyachnoyu-panellyu-kamera-vi-20006_2.webp",
+    "https://dropt.in.ua/image/catalog/vulychka-4g-kamera-vq06-4g-iz-sonyachnoyu-panellyu-kamera-vi-20006_3.webp",
+    "https://dropt.in.ua/image/catalog/vulychka-4g-kamera-vq06-4g-iz-sonyachnoyu-panellyu-kamera-vi-20006_4.webp",
+    "https://dropt.in.ua/image/catalog/vulychka-4g-kamera-vq06-4g-iz-sonyachnoyu-panellyu-kamera-vi-20006_5.webp"
+   ]
+  },
+  {
+   "sku": "59949",
+   "price": 679,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009.webp",
+    "https://dropt.in.ua/image/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009_2.webp",
+    "https://dropt.in.ua/image/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009_3.webp",
+    "https://dropt.in.ua/image/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009_4.webp",
+    "https://dropt.in.ua/image/catalog/avtomatychna-hodivnytsya-dlya-kotiv-i-sobak-and-1-52-z-tayme-20009_5.webp"
+   ]
+  },
+  {
+   "sku": "59958",
+   "price": 1249,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/ovocherizka-nabir-28-predmetiv-dlya-salativ-ruchna-bahatofun-20018.webp",
+    "https://dropt.in.ua/image/catalog/ovocherizka-nabir-28-predmetiv-dlya-salativ-ruchna-bahatofun-20018_2.webp",
+    "https://dropt.in.ua/image/catalog/ovocherizka-nabir-28-predmetiv-dlya-salativ-ruchna-bahatofun-20018_3.webp",
+    "https://dropt.in.ua/image/catalog/ovocherizka-nabir-28-predmetiv-dlya-salativ-ruchna-bahatofun-20018_4.webp",
+    "https://dropt.in.ua/image/catalog/ovocherizka-nabir-28-predmetiv-dlya-salativ-ruchna-bahatofun-20018_5.webp"
+   ]
+  },
+  {
+   "sku": "59960",
+   "price": 699,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020.webp",
+    "https://dropt.in.ua/image/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020_2.webp",
+    "https://dropt.in.ua/image/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020_3.webp",
+    "https://dropt.in.ua/image/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020_4.webp",
+    "https://dropt.in.ua/image/catalog/rolykovyy-masazher-dlya-nih-ta-spyny-bezdrotovyy-lsf-680-ruc-20020_5.webp"
+   ]
+  },
+  {
+   "sku": "59963",
+   "price": 359,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023.webp",
+    "https://dropt.in.ua/image/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023_2.webp",
+    "https://dropt.in.ua/image/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023_3.webp",
+    "https://dropt.in.ua/image/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023_4.webp",
+    "https://dropt.in.ua/image/catalog/dytyachyy-sylikonovyy-nichnyk-panda-el-2013-usb-myakyy-led-s-20023_5.webp"
+   ]
+  },
+  {
+   "sku": "59964",
+   "price": 349,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024.webp",
+    "https://dropt.in.ua/image/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024_2.webp",
+    "https://dropt.in.ua/image/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024_3.webp",
+    "https://dropt.in.ua/image/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024_4.webp",
+    "https://dropt.in.ua/image/catalog/sylikonovyy-nichnyk-zaychyk-el-543-35-iz-sensornym-keruvanny-20024_5.webp"
+   ]
+  },
+  {
+   "sku": "59978",
+   "price": 4269,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/akumulyatorna-lantsyuhova-pyla-0303-synya-12-dyuymiv-pyla-dl-20038.webp",
+    "https://dropt.in.ua/image/catalog/akumulyatorna-lantsyuhova-pyla-0303-synya-12-dyuymiv-pyla-dl-20038_2.webp",
+    "https://dropt.in.ua/image/catalog/akumulyatorna-lantsyuhova-pyla-0303-synya-12-dyuymiv-pyla-dl-20038_3.webp",
+    "https://dropt.in.ua/image/catalog/akumulyatorna-lantsyuhova-pyla-0303-synya-12-dyuymiv-pyla-dl-20038_4.webp",
+    "https://dropt.in.ua/image/catalog/akumulyatorna-lantsyuhova-pyla-0303-synya-12-dyuymiv-pyla-dl-20038_5.webp"
+   ]
+  },
+  {
+   "sku": "59980",
+   "price": 4409,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/akumulyatornyy-haykovert-z-triskachkovym-klyuchem-duku-0827-20040.webp",
+    "https://dropt.in.ua/image/catalog/akumulyatornyy-haykovert-z-triskachkovym-klyuchem-duku-0827-20040_2.webp",
+    "https://dropt.in.ua/image/catalog/akumulyatornyy-haykovert-z-triskachkovym-klyuchem-duku-0827-20040_3.webp",
+    "https://dropt.in.ua/image/catalog/akumulyatornyy-haykovert-z-triskachkovym-klyuchem-duku-0827-20040_4.webp",
+    "https://dropt.in.ua/image/catalog/akumulyatornyy-haykovert-z-triskachkovym-klyuchem-duku-0827-20040_5.webp"
+   ]
+  },
+  {
+   "sku": "59982",
+   "price": 479,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042.webp",
+    "https://dropt.in.ua/image/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042_2.webp",
+    "https://dropt.in.ua/image/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042_3.webp",
+    "https://dropt.in.ua/image/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042_4.webp",
+    "https://dropt.in.ua/image/catalog/nabir-dlya-rozkopok-dynozavriv-dino-eggs-12-yayets-dytyachyy-20042_5.webp"
+   ]
+  },
+  {
+   "sku": "59987",
+   "price": 649,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047.webp",
+    "https://dropt.in.ua/image/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047_2.webp",
+    "https://dropt.in.ua/image/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047_3.webp",
+    "https://dropt.in.ua/image/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047_4.webp",
+    "https://dropt.in.ua/image/catalog/nastilne-led-derevo-bereza-60-sm-z-teplym-svitlom-26x-426-de-20047_5.webp"
+   ]
+  },
+  {
+   "sku": "59991",
+   "price": 349,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/nabir-vykrutok-14-v-1-z-bitamy-ta-ploskohubtsyamy-ruchnyy-in-20051.webp",
+    "https://dropt.in.ua/image/catalog/nabir-vykrutok-14-v-1-z-bitamy-ta-ploskohubtsyamy-ruchnyy-in-20051_2.webp",
+    "https://dropt.in.ua/image/catalog/nabir-vykrutok-14-v-1-z-bitamy-ta-ploskohubtsyamy-ruchnyy-in-20051_3.webp",
+    "https://dropt.in.ua/image/catalog/nabir-vykrutok-14-v-1-z-bitamy-ta-ploskohubtsyamy-ruchnyy-in-20051_4.webp",
+    "https://dropt.in.ua/image/catalog/nabir-vykrutok-14-v-1-z-bitamy-ta-ploskohubtsyamy-ruchnyy-in-20051_5.webp"
+   ]
+  },
+  {
+   "sku": "59995",
+   "price": 4089,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/nabir-and1613-3-v-1-bolharka-haykovert-shurupovert-48-v-akum-20055.webp",
+    "https://dropt.in.ua/image/catalog/nabir-and1613-3-v-1-bolharka-haykovert-shurupovert-48-v-akum-20055_2.webp",
+    "https://dropt.in.ua/image/catalog/nabir-and1613-3-v-1-bolharka-haykovert-shurupovert-48-v-akum-20055_3.webp",
+    "https://dropt.in.ua/image/catalog/nabir-and1613-3-v-1-bolharka-haykovert-shurupovert-48-v-akum-20055_4.webp",
+    "https://dropt.in.ua/image/catalog/nabir-and1613-3-v-1-bolharka-haykovert-shurupovert-48-v-akum-20055_5.webp"
+   ]
+  },
+  {
+   "sku": "60025",
+   "price": 499,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072.webp",
+    "https://dropt.in.ua/image/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072_2.webp",
+    "https://dropt.in.ua/image/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072_3.webp",
+    "https://dropt.in.ua/image/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072_4.webp",
+    "https://dropt.in.ua/image/catalog/podushka-dlya-poperekku-ta-pidholivnyk-v-avtomobil-ven-1266-20072_5.webp"
+   ]
+  },
+  {
+   "sku": "60044",
+   "price": 1139,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/akumulyatorna-mini-vykrutka-dlya-remontu-elektroniky-elektry-20090.webp",
+    "https://dropt.in.ua/image/catalog/akumulyatorna-mini-vykrutka-dlya-remontu-elektroniky-elektry-20090_2.webp",
+    "https://dropt.in.ua/image/catalog/akumulyatorna-mini-vykrutka-dlya-remontu-elektroniky-elektry-20090_3.webp",
+    "https://dropt.in.ua/image/catalog/akumulyatorna-mini-vykrutka-dlya-remontu-elektroniky-elektry-20090_4.webp",
+    "https://dropt.in.ua/image/catalog/akumulyatorna-mini-vykrutka-dlya-remontu-elektroniky-elektry-20090_5.webp"
+   ]
+  },
+  {
+   "sku": "60049",
+   "price": 519,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/mahnitnyy-orhanayzer-dlya-spetsiy-6-sht-nabir-banochok-dlya-20095.webp",
+    "https://dropt.in.ua/image/catalog/mahnitnyy-orhanayzer-dlya-spetsiy-6-sht-nabir-banochok-dlya-20095_2.webp",
+    "https://dropt.in.ua/image/catalog/mahnitnyy-orhanayzer-dlya-spetsiy-6-sht-nabir-banochok-dlya-20095_3.webp",
+    "https://dropt.in.ua/image/catalog/mahnitnyy-orhanayzer-dlya-spetsiy-6-sht-nabir-banochok-dlya-20095_4.webp",
+    "https://dropt.in.ua/image/catalog/mahnitnyy-orhanayzer-dlya-spetsiy-6-sht-nabir-banochok-dlya-20095_5.webp"
+   ]
+  },
+  {
+   "sku": "60050",
+   "price": 629,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/doshka-dlya-pitsy-z-teflonovym-pokryttyam-ven-pz2-rozsuvna-l-20096.webp",
+    "https://dropt.in.ua/image/catalog/doshka-dlya-pitsy-z-teflonovym-pokryttyam-ven-pz2-rozsuvna-l-20096_2.webp",
+    "https://dropt.in.ua/image/catalog/doshka-dlya-pitsy-z-teflonovym-pokryttyam-ven-pz2-rozsuvna-l-20096_3.webp",
+    "https://dropt.in.ua/image/catalog/doshka-dlya-pitsy-z-teflonovym-pokryttyam-ven-pz2-rozsuvna-l-20096_4.webp",
+    "https://dropt.in.ua/image/catalog/doshka-dlya-pitsy-z-teflonovym-pokryttyam-ven-pz2-rozsuvna-l-20096_5.webp"
+   ]
+  },
+  {
+   "sku": "60051",
+   "price": 549,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097.webp",
+    "https://dropt.in.ua/image/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097_2.webp",
+    "https://dropt.in.ua/image/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097_3.webp",
+    "https://dropt.in.ua/image/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097_4.webp",
+    "https://dropt.in.ua/image/catalog/myaka-perenoska-dlya-kotiv-i-sobak-v-avtomobil-iz-sitchastym-20097_5.webp"
+   ]
+  },
+  {
+   "sku": "60052",
+   "price": 519,
+   "available": true,
+   "images": [
+    "https://dropt.in.ua/image/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098.webp",
+    "https://dropt.in.ua/image/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098_2.webp",
+    "https://dropt.in.ua/image/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098_3.webp",
+    "https://dropt.in.ua/image/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098_4.webp",
+    "https://dropt.in.ua/image/catalog/lezhak-dlya-kotiv-i-sobak-3530-sm-myaka-kruhla-pidstylka-zi-20098_5.webp"
    ]
   }
  ]

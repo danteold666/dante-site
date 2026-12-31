@@ -1,5 +1,5 @@
 // Оновлює ціни, наявність і фото з XML (YML) постачальника.
-//   node shop/tools/import.mjs шлях-або-https-посилання   (або змінна DROPT_XML_URL)
+//   node shop/tools/import.mjs [файл.xml]   без файлу бере feedUrl із config.json
 // Закупівельні ціни у файли магазину не потрапляють.
 import fs from 'node:fs';
 import { root, readJson, retail } from './lib.mjs';
@@ -18,9 +18,16 @@ export function parseFeed(xml) {
     if (!sku || !(price > 0)) continue;
     const qty = all('quantity_in_stock')[0] ?? all('stock_quantity')[0];
     const available = !/\bavailable="(false|0|)"/.test(attrs) && (qty === undefined || Number(qty) > 0);
-    out.set(sku, { price, available, images: all('picture').filter(u => /^https:\/\/[^\s"'<>]+$/.test(u)) });
+    out.set(sku, { price, available, images: all('picture').filter(u => /^https:\/\/dropt\.in\.ua\/image\/[^\s"'<>\\]+$/.test(u)) });
   }
   return out;
+}
+
+// У XML ті самі фото лежать за іншою адресою (.jpg у cache/prom). Старі адреси мають готові зменшені копії, тому лишаємо їх, поки фото не змінилося
+const stem = u => u.replace('/image/cache/prom/', '/image/').replace(/\.\w+$/, '');
+export function photos(fresh, old = []) {
+  const known = new Map(old.map(u => [stem(u), u]));
+  return (fresh.length ? fresh.map(u => known.get(stem(u)) ?? u) : old).slice(0, 5);
 }
 
 export function merge(stock, feed, curated, pricing) {
@@ -32,16 +39,20 @@ export function merge(stock, feed, curated, pricing) {
     const f = feed.get(sku), o = old.get(sku);
     if (!f) return o ? [{ ...o, available: false }] : [];
     const drop = f.price / (1 + pricing.feedMarkupPercent / 100);
-    return [{ sku, price: curated[sku].price ?? retail(drop, pricing), available: f.available, images: (f.images.length ? f.images : o?.images ?? []).slice(0, 5) }];
+    const own = curated[sku].price, auto = retail(drop, pricing);
+    const price = own >= drop + 100 ? own : auto; // ручна ціна діє, лише поки лишає хоч якийсь прибуток
+    // Ціна раптом упала більш ніж удвічі: схоже на помилку у файлі, тому товар ховаємо від продажу, а не продаємо задешево
+    const odd = o && price < o.price / 2;
+    if (odd) console.warn(`Перевірте ${sku}: було ${o.price} грн, у файлі виходить ${price} грн.`);
+    return [{ sku, price: odd ? o.price : price, available: f.available && !odd, images: photos(f.images, o?.images) }];
   });
 }
 
 if (process.argv[1]?.endsWith('import.mjs')) {
-  const src = process.argv[2] || process.env.DROPT_XML_URL;
-  if (!src) { console.error('Вкажіть XML-файл або DROPT_XML_URL.'); process.exit(1); }
+  const src = process.argv[2] || readJson('config.json').feedUrl;
   let xml;
   if (/^https:/.test(src)) {
-    const r = await fetch(src).catch(() => { throw new Error('Не вдалося завантажити XML.'); });
+    const r = await fetch(src, { signal: AbortSignal.timeout(180000) }).catch(() => { throw new Error('Не вдалося завантажити XML.'); });
     if (!r.ok) throw new Error(`XML не завантажено: HTTP ${r.status}`);
     xml = await r.text();
   } else xml = fs.readFileSync(src, 'utf8');

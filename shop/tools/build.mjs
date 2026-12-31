@@ -1,11 +1,15 @@
 // Збирає сторінки магазину з data/*.json і config.json:  node shop/tools/build.mjs
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { root, readJson } from './lib.mjs';
 
 const cfg = readJson('config.json');
 const curated = readJson('data/curated.json');
 const stock = readJson('data/stock.json');
-const items = stock.items.filter(i => curated[i.sku] && i.images.length).map(i => ({ ...i, ...curated[i.sku] }));
+const all = stock.items.filter(i => curated[i.sku] && i.images.length).map(i => ({ ...i, ...curated[i.sku] }));
+// Перемішуємо категорії по колу, щоб у каталозі поруч стояли різні речі
+const shelf = cfg.categories.map(c => all.filter(i => i.cat === c.id));
+const items = Array.from({ length: Math.max(...shelf.map(s => s.length)) }, (_, n) => shelf.flatMap(s => s[n] ?? [])).flat();
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const money = n => n.toLocaleString('uk-UA').replace(/\s/g, '\u00a0') + '\u00a0грн';
@@ -16,11 +20,20 @@ const img = (u, alt, sizes, attrs = 'loading="lazy"') =>
   `<img src="${esc(sized(u, 300))}" srcset="${esc(sized(u, 300))} 300w, ${esc(sized(u, 1000))} 1000w" sizes="${sizes}" width="600" height="600" alt="${esc(alt)}" ${attrs}>`;
 
 function page({ title, description, path, image, up, body, home = false }) {
-  const url = cfg.baseUrl + path;
+  const url = cfg.baseUrl + path, head = headScript(home);
+  const data = `window.SHOP=${JSON.stringify({
+    up, live: cfg.live, telegram: cfg.telegram,
+    items: Object.fromEntries(items.map(i => [i.sku, { t: i.title, p: i.price, a: i.available, i: sized(i.images[0], 300) }])),
+  }).replace(/</g, '\\u003c')}`;
+  // Браузер виконає лише ці два вбудовані скрипти та файли магазину; чужий код, стилі й рамки заборонено
+  const sha = s => `'sha256-${createHash('sha256').update(s).digest('base64')}'`;
+  const csp = `default-src 'none'; script-src 'self' 'wasm-unsafe-eval' ${sha(head)} ${sha(data)}; style-src 'self'; img-src 'self' https://dropt.in.ua; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'`;
   return `<!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${csp}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -31,18 +44,18 @@ function page({ title, description, path, image, up, body, home = false }) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(image)}">
-<meta name="theme-color" content="#7fb4ff">
+<meta name="theme-color" content="#0a1130">
 <link rel="icon" type="image/webp" href="${up}assets/3d/box.webp">
-<link rel="preload" href="${up}assets/fonts/montserrat-alternates-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${up}assets/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/shop.css">
-<script>${headScript(home)}</script>
+<script>${head}</script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 <a class="skip" href="#main">До товарів</a>
-${cfg.live ? '' : '<p class="notice">Магазин готується до відкриття. Кошик можна спробувати, але замовлення ще не приймаємо.</p>'}
+${cfg.live ? '' : '<p class="notice">Скоро відкриття. Замовлення ще не приймаємо.</p>'}
 <header class="top wrap">
-  <a class="logo" href="${home ? '#main' : up + 'index.html'}"><img src="${up}assets/3d/word.webp" width="900" height="210" alt="${esc(cfg.name)}"></a>
+  <a class="logo" href="${home ? '#main' : up + 'index.html'}"><img src="${up}assets/3d/word.webp" width="1000" height="220" alt="${esc(cfg.name)}"></a>
   <nav aria-label="Головне меню"><a href="${home ? '' : up + 'index.html'}#katalog">Товари</a><a href="${up}umovy/index.html">Доставка й повернення</a></nav>
   <button class="btn cart-btn" type="button" data-open-cart>${bag}Кошик <b data-count hidden>0</b></button>
 </header>
@@ -59,10 +72,7 @@ ${body}
   <div data-cart-body></div>
 </dialog>
 <p class="toast" role="status" aria-live="polite"></p>
-<script>window.SHOP=${JSON.stringify({
-    up, live: cfg.live, telegram: cfg.telegram,
-    items: Object.fromEntries(items.map(i => [i.sku, { t: i.title, p: i.price, a: i.available, i: sized(i.images[0], 300) }])),
-  }).replace(/</g, '\\u003c')}</script>
+<script>${data}</script>
 <script src="${up}assets/shop.js" defer></script>${home ? '\n<script type="module" src="assets/scene.js"></script>' : ''}
 </body>
 </html>
@@ -73,7 +83,7 @@ const bag = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5
 
 // Виконується до першого показу сторінки: відкриття один раз за візит і фото, що перелітає між сторінками
 function headScript(home) {
-  return `(()=>{const d=document.documentElement;d.classList.add('js');${home ? `try{if(!sessionStorage.dstore&&!location.hash&&!location.search.includes('cat=')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.dstore=1;d.classList.add('intro');setTimeout(()=>d.classList.remove('intro'),4500)}}catch(e){}` : ''}
+  return `(()=>{const d=document.documentElement;d.classList.add('js');${home ? `try{if(!sessionStorage.dstore&&!location.hash&&!location.search.includes('cat=')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.dstore=1;d.classList.add('intro');setTimeout(()=>d.classList.remove('intro'),4000)}}catch(e){}` : ''}
 addEventListener('pagereveal',e=>{if(!e.viewTransition)return;d.classList.remove('intro');let s;try{s=navigation.activation.from.url.match(/\\/p\\/(\\w+)\\//)}catch(x){}const c=s&&!document.querySelector('.big')&&document.querySelector('.cell[data-sku="'+s[1]+'"] .photo');if(c){c.style.viewTransitionName='photo';e.viewTransition.finished.then(()=>c.style.viewTransitionName='')}})})()`;
 }
 
@@ -92,22 +102,23 @@ const cats = cfg.categories.filter(c => items.some(i => i.cat === c.id));
 fs.rmSync(root + 'p', { recursive: true, force: true });
 
 write('index.html', page({
-  title: `${cfg.name}: корисні речі для дому, дітей, тварин і авто`,
-  description: 'Світильники, речі для кухні, іграшки, товари для котів і собак. Оплата при отриманні, доставка по Україні.',
+  title: `${cfg.name}: корисні речі для дому, авто й відпочинку`,
+  description: 'Інструменти, речі для авто й туризму, електроніка, світло, товари для кухні, дому, тварин і дітей. Оплата при отриманні, доставка по Україні.',
   path: '', image: new URL('../media/og-shop.jpg', cfg.baseUrl).href, up: '', home: true,
   body: `<section class="hero">
-  <div class="stage"><img class="poster" src="assets/3d/poster.webp" srcset="assets/3d/poster-m.webp 780w, assets/3d/poster.webp 1600w" sizes="100vw" alt="" width="1600" height="800"><span class="tip" hidden></span></div>
+  <div class="stage"><div class="word"><img src="assets/3d/word.webp" width="1000" height="220" alt=""></div>
+  <ul class="balls">${cats.map(c => `<li><a class="ball" href="?cat=${esc(c.id)}#katalog" data-pick="${esc(c.id)}"><img src="assets/3d/${esc(c.id)}.webp" alt="" width="420" height="420"><span>${esc(c.title)}</span></a></li>`).join('')}</ul></div>
   <button type="button" class="skip-intro" data-skip>Пропустити</button>
-  <div class="wrap say"><h1>Знахідки для дому, дітей, тварин і авто</h1>
+  <div class="wrap say"><h1>Корисні речі для дому, авто й відпочинку</h1>
   <p>Оберіть річ, замовте за хвилину й заплатіть, коли заберете посилку.</p>
   <a class="btn big-btn" href="#katalog">Обрати товар</a></div>
 </section>
 <div class="tape" aria-hidden="true"><div>${('<span>Оплата при отриманні</span><i></i><span>Нова пошта й Укрпошта</span><i></i><span>14 днів на повернення</span><i></i>').repeat(6)}</div></div>
 <section class="wrap" id="katalog" aria-labelledby="kt">
-  <div class="kt"><h2 id="kt">Усі товари</h2>
+  <div class="kt"><h2 id="kt" tabindex="-1">Усі товари</h2>
   <form class="find" role="search"><label>Пошук<input type="search" name="q" autocomplete="off"></label>
   <label>Порядок<select name="sort"><option value="">Наш вибір</option><option value="up">Спочатку дешевші</option><option value="down">Спочатку дорожчі</option></select></label></form></div>
-  <div class="cats" role="group" aria-label="Категорії"><button type="button" data-cat-btn="" data-pick="" aria-pressed="true"><img src="assets/3d/box.webp" alt="" width="280" height="230">Усі</button>${cats.map(c => `<button type="button" data-cat-btn="${esc(c.id)}" data-pick="${esc(c.id)}" aria-pressed="false"><img src="assets/3d/${esc(c.id)}.webp" alt="" width="280" height="280">${esc(c.title)}</button>`).join('')}</div>
+  <div class="cats" role="group" aria-label="Категорії"><button type="button" data-cat-btn="" aria-pressed="true">Усі</button>${cats.map(c => `<button type="button" data-cat-btn="${esc(c.id)}" aria-pressed="false"><img src="assets/3d/${esc(c.id)}.webp" alt="" width="420" height="420" loading="lazy">${esc(c.title)}</button>`).join('')}</div>
   <p class="none" hidden>Нічого не знайшлося. Спробуйте коротше слово або <button type="button" data-reset>покажіть усі товари</button>.</p>
   <ul class="goods">
 ${items.map(i => card(i, '')).join('\n')}

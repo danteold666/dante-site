@@ -40,65 +40,113 @@ def cyl(p,m,loc,r,h,rot=(0,0,0),bev=.03,v=32,r2=None):
 def tor(p,m,loc,r,t,rot=(0,0,0),a=36,b=12):
     bpy.ops.mesh.primitive_torus_add(major_radius=r,minor_radius=t,major_segments=a,minor_segments=b,location=loc,rotation=[R(x) for x in rot])
     return fin(p,m)
-W=mat('white','ffffff',.3);INK=mat('ink','1a1446',.3);PK=mat('pink','ff5fa2');BL=mat('blue','2f7bff');TL=mat('teal','19c8c4');YL=mat('yellow','ffc42e');OR=mat('orange','ff8a3c');VI=mat('violet','8a55f7');GR=mat('green','5ccf6d')
-GL=mat('glow','c9b6ff',.4,em=.9);MT=mat('metal','dfe6f5',.18,.9);CR=mat('carton','f0b36c',.7,coat=0);CI=mat('cartonin','d8934a',.8,coat=0);CREAM=mat('cream','ffe3bd',.6)
+W=mat('white','eef2f8',.3);K=mat('graphite','23272f',.42);K2=mat('rubber','121419',.75,coat=0);ST=mat('steel','c9d2de',.22,1,coat=0);BR=mat('brass','d9a441',.25,1,coat=0)
+OR=mat('orange','f0761c');BL=mat('blue','2f6fe8');RD=mat('red','d5302f');TL=mat('teal','139a9c');WD=mat('walnut','7a4a2b',.5,coat=.3);WL=mat('walnutlight','a56a3f',.5,coat=.3)
+GLOW=mat('glow','ffb84a',.4,em=2.2);SCR=mat('screen','4fd8ff',.3,em=1.2);FUR=mat('fur','8b93a3',.75,coat=0);FURL=mat('furlight','dfe3ea',.75,coat=0);EYE=mat('eye','f2a81d',.15)
+CR=mat('carton','c99055',.7,coat=0);CI=mat('cartonin','a8703a',.8,coat=0);PK=mat('tapeblue','2f7bff')
 # Z up, facing -Y. ~ 2 units tall each
-# bunny lamp
-p=empty('svitlo')
-ball(p,GL,(0,0,-.5),(.62,.55,.55));ball(p,GL,(0,0,.32),(.6,.54,.52))
-for s in (-1,1):
-    ball(p,GL,(s*.24,0,1.05),(.15,.12,.48),(0,s*9,0));ball(p,PK,(s*.245,-.075,1.05),(.08,.07,.34),(0,s*9,0))
-    ball(p,INK,(s*.2,-.5,.38),(.055,.04,.075),s=12);ball(p,PK,(s*.36,-.42,.22),(.09,.04,.06),s=12)
-    ball(p,GL,(s*.42,-.32,-.92),(.24,.28,.16))
-ball(p,PK,(0,-.54,.26),(.05,.04,.035),s=12)
-tor(p,OR,(0,0,-.1),.42,.12)
-box(p,OR,(.22,-.46,-.38),(.2,.12,.46),.05,(8,-8,0))
-# saucepan
-p=empty('kukhnya')
-cyl(p,TL,(0,0,-.2),.85,.95,bev=.12,v=48);cyl(p,MT,(0,0,.33),.9,.12,bev=.05,v=48)
-ball(p,TL,(0,0,.38),(.82,.82,.26));ball(p,YL,(0,0,.74),(.17,.17,.15))
-for s in (-1,1): tor(p,YL,(s*.92,0,.02),.2,.075,(90,0,0),24,10)
-# kids camera (cat)
-p=empty('dity')
-box(p,BL,(0,0,0),(1.8,.72,1.25),.26,seg=6)
-for s in (-1,1): cyl(p,BL,(s*.58,0,.72),.3,.42,(0,s*12,0),bev=.08,v=4,r2=.06)
-cyl(p,W,(-.12,-.38,-.05),.46,.22,(90,0,0),.05,40);cyl(p,INK,(-.12,-.5,-.05),.34,.12,(90,0,0),.04,40);ball(p,VI,(-.12,-.52,-.05),(.2,.1,.2));ball(p,W,(-.2,-.62,.04),(.05,.03,.05),s=12)
-ball(p,YL,(.6,-.36,.32),(.12,.07,.12),s=16);cyl(p,PK,(.45,0,.66),.17,.16,bev=.04)
-box(p,W,(.05,-.12,-.82),(1.0,.05,.62),.02,(-6,0,0));box(p,GR,(.05,-.165,-.86),(.8,.04,.38),.01,(-6,0,0));ball(p,YL,(.28,-.2,-.76),(.09,.02,.09),s=12)
-# cat
-p=empty('tvaryny')
-ball(p,OR,(0,.1,-.42),(.62,.62,.68));ball(p,OR,(0,-.05,.45),(.62,.52,.5));ball(p,CREAM,(0,-.4,-.4),(.36,.2,.44));ball(p,CREAM,(0,-.47,.3),(.27,.14,.17))
-for s in (-1,1):
-    cyl(p,OR,(s*.38,0,.93),.24,.42,(0,s*16,0),.05,4,.03);cyl(p,PK,(s*.375,-.08,.9),.14,.28,(0,s*16,0),.02,4,.02)
-    ball(p,INK,(s*.23,-.5,.52),(.075,.045,.1),s=16);ball(p,W,(s*.23-.02,-.545,.56),(.024,.015,.03),s=8);ball(p,CREAM,(s*.3,-.42,-1.0),(.2,.26,.14))
-ball(p,PK,(0,-.61,.37),(.06,.04,.045),s=12)
-tor(p,BL,(0,0,.02),.42,.075);ball(p,YL,(0,-.45,-.06),(.11,.1,.11),s=16)
-cu=bpy.data.curves.new('tail','CURVE');cu.dimensions='3D';cu.bevel_depth=.13;cu.bevel_resolution=4;cu.use_fill_caps=True;sp=cu.splines.new('BEZIER');sp.bezier_points.add(2)
-for b,c in zip(sp.bezier_points,[(.3,.5,-.85),(1.0,.35,-.7),(.95,.3,.15)]): b.co=c;b.handle_left_type=b.handle_right_type='AUTO'
-o=bpy.data.objects.new('tail',cu);S.collection.objects.link(o);o.data.materials.append(OR);o.parent=p;ball(p,CREAM,(.95,.3,.17),(.135,.135,.135),s=16)
-# cabinet
-p=empty('poryadok')
-box(p,VI,(0,0,0),(1.4,.9,2.1),.1)
-for i,(c) in enumerate((PK,YL,TL)):
-    z=.62-i*.62;yy=-.47-(.22 if i==1 else 0)
-    box(p,c,(0,yy,z),(1.18,.5 if i==1 else .16,.5),.06);ball(p,W,(0,yy-(.27 if i==1 else .1),z),(.08,.08,.08),s=16)
-for sx in(-1,1):
-    for sy in(-1,1):cyl(p,YL,(sx*.5,sy*.28,-1.14),.09,.24,bev=.02,v=16)
-# car
+def prism(p,m,pts,y0,y1,bev=.04):
+    me=bpy.data.meshes.new('pr');n=len(pts);me.from_pydata([(x,y0,z) for x,z in pts]+[(x,y1,z) for x,z in pts],[],[list(range(n)),list(range(2*n-1,n-1,-1))]+[[i,i+n,(i+1)%n+n,(i+1)%n] for i in range(n)])
+    me.update();o=bpy.data.objects.new('pr',me);S.collection.objects.link(o);bpy.context.view_layer.objects.active=o
+    bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.normals_make_consistent(inside=False);bpy.ops.object.mode_set(mode='OBJECT')
+    return fin(p,m,bev=bev)
+# акумуляторний шуруповерт
+p=empty('instrumenty')
+cyl(p,BL,(.2,0,.5),.36,1.05,(0,90,0),.09);cyl(p,K,(.78,0,.5),.3,.24,(0,90,0),.05);cyl(p,K,(-.42,0,.5),.33,.22,(0,90,0),.05);cyl(p,OR,(-.56,0,.5),.31,.12,(0,90,0),.03)
+cyl(p,K,(-.76,0,.5),.27,.36,(0,-90,0),.04,32,.15);cyl(p,ST,(-1.12,0,.5),.055,.5,(0,90,0),.01,6);cyl(p,ST,(-1.38,0,.5),.055,.1,(0,-90,0),0,6,.01)
+prism(p,K,[(.02,.3),(.6,.3),(.78,-.62),(.3,-.62)],-.19,.19,.09);prism(p,BL,[(.5,.3),(.72,.3),(.88,-.6),(.68,-.6)],-.13,.13,.05)
+box(p,OR,(.04,0,.06),(.12,.16,.26),.04,(0,14,0));box(p,K,(.46,0,-.84),(1.02,.62,.44),.08);box(p,BL,(.46,0,-.66),(.9,.56,.14),.04);box(p,OR,(.46,-.32,-.88),(.42,.03,.12),.01)
+for i in range(4):box(p,K2,(.1+i*.16,-.335,.5),(.07,.06,.3),.02)
+# колесо
 p=empty('avto')
-box(p,PK,(0,0,-.2),(2.3,1.1,.55),.2,seg=6);box(p,PK,(-.1,0,.25),(1.25,.95,.62),.22,seg=6)
-box(p,INK,(-.1,-.03,.28),(1.02,.96,.36),.12);box(p,INK,(-.1,0,.28),(1.29,.74,.36),.12);box(p,PK,(-.12,0,.27),(.12,1.0,.45),.02)
+o=tor(p,K2,(0,0,0),.86,.27,(90,0,0),64,20);o.scale=(1,1,1.25)
+cyl(p,ST,(0,.02,0),.7,.42,(90,0,0),.03,48);cyl(p,K,(0,-.1,0),.62,.3,(90,0,0),.02,48)
+tor(p,ST,(0,-.24,0),.66,.05,(90,0,0),56,10)
+for i in range(5):
+    a=i*72
+    for d in(-9,9):
+        t=R(a+d);box(p,ST,(math.sin(t)*.36,-.29,math.cos(t)*.36),(.1,.09,.62),.03,(0,a+d*.2,0))
+cyl(p,ST,(0,-.3,0),.17,.14,(90,0,0),.04,32);cyl(p,RD,(0,-.38,0),.09,.04,(90,0,0),.01,24)
+for i in range(5):t=R(i*72+36);cyl(p,K,(math.sin(t)*.115,-.375,math.cos(t)*.115),.018,.03,(90,0,0),0,6)
+for i in range(40):t=R(i*9);box(p,K2,(math.sin(t)*1.115,0,math.cos(t)*1.115),(.09,.5,.05),.015,(0,i*9,0),1)
+# намет
+p=empty('turyzm')
+L=1.25
+for s in(-1,1):prism(p,OR,[(0,.86),(0,.78),(s*1.12,-.72),(s*1.2,-.72)],-L*.62,L*.85,.015)
+prism(p,OR,[(0,.8),(-1.1,-.72),(1.1,-.72)],L*.8,L*.83,.0);prism(p,GLOW,[(0,.55),(-.75,-.68),(.75,-.68)],.3,.33,0)
+for s in(-1,1):prism(p,WL if 0 else OR,[(s*.03,.74),(s*1.1,-.72),(s*.52,-.72),(s*.4,-.2)],-L*.58,-L*.55,.012)
+box(p,K,(0,.1,-.76),(2.35,2.0,.07),.03);box(p,TL,(.05,-.2,-.66),(.62,1.0,.13),.06);cyl(p,BL,(.05,.2,-.55),.12,.5,(0,90,0),.05,20)
+for s in(-1,1):cyl(p,ST,(s*1.28,-.74,-.72),.03,.22,(0,s*20,0),0,8)
+cyl(p,ST,(0,.14,.86),.035,1.9,(90,0,0),.01,12)
+# колонка
+p=empty('elektronika')
+box(p,K,(0,0,0),(1.5,1.0,2.15),.16,seg=6);box(p,K2,(0,-.47,0),(1.32,.1,1.96),.08)
+for z,r in((-.36,.5),(.55,.28)):
+    tor(p,BR,(0,-.53,z),r,.045,(90,0,0),48,10);cyl(p,K,(0,-.5,z),r*.97,.08,(90,0,0),.0,40);tor(p,K2,(0,-.55,z),r*.78,.06,(90,0,0),40,10);ball(p,BR,(0,-.5,z),(r*.38,.13,r*.38))
+box(p,SCR,(0,-.53,.93),(.5,.03,.06),.01)
+for s in(-1,1):box(p,BR,(s*.58,0,1.16),(.08,.18,.22),.03)
+cyl(p,WD,(0,0,1.28),.075,1.25,(0,90,0),.03,20)
+# лампа Едісона
+p=empty('svitlo')
+GLS=mat('bulb','ffd48a',.08,em=.55)
+ball(p,GLS,(0,0,.3),(.74,.74,.76),s=40);cyl(p,GLS,(0,0,-.42),.36,.56,bev=0,v=40,r2=.6)
+cyl(p,BR,(0,0,-.78),.37,.3,bev=.04);
+for i in range(4):tor(p,BR,(0,0,-.72-i*.1),.36-.01*i,.045,(3,0,0),32,8)
+cyl(p,K,(0,0,-1.12),.3,.16,(180,0,0),.02,32,.14)
+cu=bpy.data.curves.new('fil','CURVE');cu.dimensions='3D';cu.bevel_depth=.035;cu.bevel_resolution=3;sp=cu.splines.new('POLY');P=[(-.34+.085*i,-.70,(.52 if i%2 else -.02)) for i in range(9)];sp.points.add(len(P)-1)
+for a_,b_ in zip(sp.points,P):a_.co=(b_[0],-math.sqrt(max(0,.76**2-b_[0]**2-(b_[2]-.3)**2))-.0,b_[2],1)
+o=bpy.data.objects.new('fil',cu);S.collection.objects.link(o);o.data.materials.append(mat('filament','fff6dd',.3,em=6));o.parent=p
+# гейзерна кавоварка
+p=empty('kukhnya')
+def oct_(m,z,r1,r2,h):
+    bpy.ops.mesh.primitive_cone_add(vertices=8,radius1=r1,radius2=r2,depth=h,location=(0,0,z),rotation=(0,0,R(22.5)));return fin(p,m,bev=.03,smooth=False)
+oct_(ST,-.68,.72,.52,.82);cyl(p,ST,(0,0,-.2),.55,.16,bev=.04,v=40);oct_(ST,.32,.5,.7,.88);oct_(ST,.83,.72,.62,.12);oct_(ST,.96,.6,.2,.18);cyl(p,K,(0,0,1.14),.1,.22,bev=.05,v=20)
+prism(p,ST,[(-.56,.74),(-.98,.72),(-.55,.2)],-.13,.13,.02)
+prism(p,K,[(.6,.78),(1.2,.72),(1.22,.5),(1.08,-.32),(.92,-.32),(.98,.48),(.62,.55)],-.1,.1,.05)
+# комод
+p=empty('poryadok')
+box(p,WD,(0,0,.02),(1.75,.95,1.75),.05)
+for i in range(3):
+    z=.58-i*.55;d=.3 if i==1 else .06
+    box(p,WL,(0,-.47-d/2+.03,z),(1.56,d+.02,.48),.03)
+    if i==1:box(p,K2,(0,-.63,z+.236),(1.4,.24,.012),0)
+    for s in(-1,1):cyl(p,BR,(s*.42,-.49-d,z),.055,.1,(90,0,0),.02,20)
 for sx in(-1,1):
-    for sy in(-1,1):
-        cyl(p,INK,(sx*.68,sy*.5,-.45),.32,.24,(90,0,0),.07,32);cyl(p,W,(sx*.68,sy*.6,-.45),.17,.08,(90,0,0),.03,24)
-    ball(p,YL,(1.13,sx*.34,-.15),(.06,.13,.11),s=16);ball(p,OR,(-1.13,sx*.36,-.13),(.05,.11,.08),s=16)
-box(p,YL,(-.1,0,.64),(.9,.7,.07),.03);box(p,TL,(-.2,0,.79),(.55,.5,.26),.05);box(p,W,(-.2,0,.79),(.1,.52,.28),.02)
-# massager
+    for sy in(-1,1):cyl(p,BR,(sx*.7,sy*.33,-1.02),.05,.36,(180,0,0),.01,16,.035)
+cyl(p,TL,(-.45,0,1.05),.17,.32,bev=.06,v=28,r2=.12)
+for a in(-28,0,26):ball(p,mat('leaf','3f8f5a',.6,coat=.2),(-.45+a*.007,0,1.42-abs(a)*.003),(.07,.03,.27),(0,a,0),16)
+box(p,BL,(.38,0,.945),(.62,.45,.09),.02);box(p,W,(.36,0,1.025),(.56,.42,.07),.02)
+# кіт
+p=empty('tvaryny')
+ball(p,FUR,(0,.12,-.42),(.56,.56,.72));ball(p,FUR,(0,-.08,.5),(.5,.45,.43));ball(p,FURL,(0,-.33,-.25),(.3,.2,.46));ball(p,FURL,(0,-.44,.36),(.22,.13,.13))
+for s in(-1,1):
+    cyl(p,FUR,(s*.3,-.02,.93),.2,.42,(0,s*12,0),.03,4,.02);cyl(p,mat('ear','c9a3a0',.8,coat=0),(s*.295,-.09,.91),.12,.28,(0,s*12,0),.01,4,.015)
+    ball(p,EYE,(s*.19,-.455,.55),(.085,.05,.075),(0,s*-12,0),18);ball(p,K2,(s*.19,-.5,.55),(.022,.02,.062),s=12)
+    ball(p,FUR,(s*.24,-.42,-.62),(.13,.13,.46),s=18);ball(p,FURL,(s*.24,-.5,-1.03),(.15,.2,.11),s=18)
+    for j in range(3):cyl(p,W,(s*.38,-.5,.36+(j-1)*.05),.007,.42,(0,90+s*(j-1)*12,s*-14),0,5)
+ball(p,mat('nose','b9707a',.4),(0,-.56,.42),(.045,.03,.032),s=12)
+tor(p,RD,(0,-.02,.13),.36,.05,(8,0,0));cyl(p,BR,(0,-.44,.0),.085,.03,(90,0,0),.01,20)
+cu=bpy.data.curves.new('tail','CURVE');cu.dimensions='3D';cu.bevel_depth=.1;cu.bevel_resolution=4;cu.use_fill_caps=True;sp=cu.splines.new('BEZIER');sp.bezier_points.add(2)
+for b,c in zip(sp.bezier_points,[(.3,.45,-.98),(.95,.2,-.85),(.72,-.35,-1.0)]):b.co=c;b.handle_left_type=b.handle_right_type='AUTO'
+o=bpy.data.objects.new('tail',cu);S.collection.objects.link(o);o.data.materials.append(FUR);o.parent=p;ball(p,FURL,(.72,-.35,-1.0),(.105,.105,.105),s=16)
+# роликовий масажер
 p=empty('krasa')
-tor(p,INK,(0,0,.1),.78,.17,(90,0,0),48,14);cyl(p,INK,(0,0,-.52),.36,1.5,(0,90,0),.1)
-for i in range(6):
-    x=-.55+i*.22;tor(p,BL if i%2 else TL,(x,0,-.52),.37,.085,(0,90,0),28,10)
-ball(p,PK,(0,-.16,.88),(.13,.08,.13),s=16)
+tor(p,K,(0,0,.1),.78,.17,(90,0,0),48,14);tor(p,ST,(0,-.13,.1),.78,.06,(90,0,0),48,8);cyl(p,K,(0,0,-.52),.36,1.5,(0,90,0),.1)
+for i in range(6):x=-.55+i*.22;tor(p,BL if i%2 else SCR,(x,0,-.52),.37,.08,(0,90,0),28,10)
+cyl(p,ST,(0,-.18,.88),.1,.06,(90,0,0),.02,24)
+# ракета
+p=empty('dity')
+bpy.ops.mesh.primitive_uv_sphere_add(segments=40,ring_count=24,radius=1,location=(0,0,.12));o=bpy.context.object
+for v in o.data.vertices:
+    z=v.co.z;k=.5 if z<0 else .5*(1-z**2.2)**.5/max(1e-4,(1-z*z)**.5) if z<.999 else .5
+    v.co.x*=k;v.co.y*=k;v.co.z=max(z*1.18,-.95)
+fin(p,W);prev=o
+bpy.ops.mesh.primitive_cone_add(vertices=40,radius1=.355,radius2=.02,depth=.56,location=(0,0,1.13));fin(p,RD,bev=.03)
+tor(p,ST,(0,0,.86),.355,.035,(0,0,0),40,8);tor(p,RD,(0,0,-.45),.44,.05,(0,0,0),40,8)
+tor(p,ST,(0,-.49,.3),.21,.05,(90,0,0),32,10);ball(p,SCR,(0,-.46,.3),(.2,.08,.2))
+for a in(0,120,240):
+    q=empty('fin%d'%a);o=prism(p,RD,[(.36,-.35),(.44,.05),(.86,-.72),(.84,-1.05),(.36,-.82)],-.05,.05,.03);o.rotation_euler=(0,0,R(a+30));bpy.data.objects.remove(q)
+cyl(p,K,(0,0,-.94),.3,.2,(180,0,0),.02,32,.22);ball(p,GLOW,(0,0,-1.2),(.17,.17,.34));ball(p,mat('flame2','ff6a1f',.4,em=2),(0,0,-1.12),(.22,.22,.24))
 # parcel
 p=empty('box');L=1.5;H=1.15;T=.06
 box(p,CR,(0,0,-H/2+T/2),(2*L,2*L*.72,T),.01)
@@ -113,9 +161,9 @@ for s in(-1,1):
         if ax=='y':box(f,PK,(0,-s*dim[1]/2,.024),(.42,dim[1],.012),0)
 box(p,PK,(0,-D-.008,.32),(.42,.016,H*.45),0)
 box(p,W,(.85,-D-.01,-.1),(.9,.02,.55),.01)
-for i in range(3): box(p,INK,(.78-.0*i,-D-.024,.06-i*.13),(.6-.12*i,.01,.05),0)
+for i in range(3): box(p,K,(.78-.0*i,-D-.024,.06-i*.13),(.6-.12*i,.01,.05),0)
 # wordmark
-font=bpy.data.fonts.load('/tmp/d-store/MontserratAlternates-ExtraBold.ttf');word=empty('word');x=0;objs=[]
+font=bpy.data.fonts.load('/tmp/d-store/Unbounded-750.ttf');word=empty('word');x=0;objs=[]
 kern={'-':.02}
 for i,ch in enumerate('D-Store'):
     c=bpy.data.curves.new('L%d'%i,'FONT');c.body=ch;c.font=font;c.size=2;c.extrude=.2;c.bevel_depth=.075;c.bevel_resolution=4;c.resolution_u=8;c.offset=-.035
@@ -125,7 +173,7 @@ for i,ch in enumerate('D-Store'):
     xs=[v.co.x for v in me.vertices];ys=[v.co.y for v in me.vertices];w=max(xs)-min(xs);cx=(max(xs)+min(xs))/2
     cy=.7
     for v in me.vertices:v.co.x-=cx;v.co.y-=cy
-    n=bpy.data.objects.new('L%d'%i,me);S.collection.objects.link(n);n.rotation_euler=(R(90),0,0);n.location=(x+w/2,0,0);x+=w+.07;n.parent=word;objs.append(n)
+    n=bpy.data.objects.new('L%d'%i,me);S.collection.objects.link(n);n.rotation_euler=(R(90),0,0);n.location=(x+w/2,0,0);x+=w+.1;n.parent=word;objs.append(n)
 stops=[(0,'2b7bff'),(.18,'14c3dc'),(.34,'3ecf7a'),(.5,'ffd02b'),(.64,'ff8a34'),(.8,'ff4f93'),(1,'8a4dff')]
 def grad(t):
     t=min(1,max(0,t))
@@ -158,4 +206,6 @@ for e in [o for o in S.objects if o.type=='EMPTY' and o.name!='word']:
     ch=[c for c in e.children if c.type=='MESH'];bpy.context.view_layer.objects.active=ch[0]
     bpy.ops.object.join();j=bpy.context.object;bpy.ops.object.transform_apply(location=True,rotation=True,scale=True);j.name=e.name+'_m'
 bpy.ops.wm.save_as_mainfile(filepath='/tmp/d-store/d-store.blend')
+# коробка потрібна лише для картинки порожнього кошика
+for o in [x for x in S.objects if x.name=='box' or x.name[:2] in('Fn','Fp') or x.name.startswith('box_')]:bpy.data.objects.remove(o)
 bpy.ops.export_scene.gltf(filepath='/tmp/d-store/raw.glb',export_apply=True,export_yup=True,export_texcoords=False,export_vertex_color='MATERIAL',export_animations=False)

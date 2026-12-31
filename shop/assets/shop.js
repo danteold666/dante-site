@@ -101,7 +101,9 @@
     if (e.target.closest('[data-close-cart]') || (e.target === dlg && e.clientX < dlg.getBoundingClientRect().left)) dlg.close();
     const th = e.target.closest('[data-full]');
     if (th) { const m = $('[data-main]'); m.removeAttribute('srcset'); m.src = th.dataset.full; $$('[data-full]').forEach(b => b.setAttribute('aria-pressed', b === th)); }
-    const cb = e.target.closest('[data-cat-btn]'); if (cb) { choose(cb.dataset.catBtn); if (!e.isTrusted) $('#katalog').scrollIntoView(); }
+    const cb = e.target.closest('[data-cat-btn]'); if (cb) choose(cb.dataset.catBtn);
+    // Куля на першому екрані відкриває свою категорію без перезавантаження
+    const ball = e.target.closest('[data-pick]'); if (ball && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); choose(ball.dataset.pick); $('#katalog').scrollIntoView(); $('#kt').focus({ preventScroll: true }); }
     // Фото обраного товару перелітає на його сторінку
     const link = e.target.closest('.cell a'); if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey) link.closest('.cell').querySelector('.photo').style.viewTransitionName = $('.big') ? '' : 'photo';
     if (e.target.closest('[data-reset]')) { find.reset(); choose(''); }
@@ -123,7 +125,6 @@
     c.addEventListener('pointermove', e => {
       const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       c.style.setProperty('--ry', (x - .5) * 9 + 'deg'); c.style.setProperty('--rx', (.5 - y) * 7 + 'deg');
-      c.style.setProperty('--x', x * 100 + '%'); c.style.setProperty('--y', y * 100 + '%');
     });
     c.addEventListener('pointerleave', () => { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
   }
