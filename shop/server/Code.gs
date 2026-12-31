@@ -24,7 +24,7 @@ function setup() {
 /** Крок 2. Пробне замовлення: рядок у таблиці та повідомлення в Telegram. Рядки потім можна видалити. */
 function testOrder() {
   var stock = stock_(), sku = Object.keys(stock).filter(function (k) { return stock[k].a; })[0];
-  console.log(JSON.stringify(accept_({ id: 'D-TEST-' + Date.now().toString(36).toUpperCase(), last: 'Тест', first: 'Пробний', phone: '+380670000000', post: 'np', city: 'Київ', branch: '1', note: 'Це перевірка, не справжнє замовлення', consent: true, items: [{ k: sku, n: 1 }], total: stock[sku].p })));
+  console.log(JSON.stringify(accept_({ id: 'D-TEST-' + Date.now().toString(36).toUpperCase(), last: 'Тест', first: 'Пробний', phone: '+380670000000', post: 'np', city: 'Київ', branch: '1', note: 'Це перевірка, не справжнє замовлення', consent: true, ms: 5000, items: [{ k: sku, n: 1 }], total: stock[sku].p })));
 }
 
 function doPost(e) {
