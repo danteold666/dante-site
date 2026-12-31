@@ -1,5 +1,5 @@
 (() => {
-  const { up, items, live, telegram } = window.SHOP;
+  const { up, items, live, telegram, orders } = window.SHOP;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const money = n => n.toLocaleString('uk-UA') + '\u00a0грн';
@@ -60,16 +60,18 @@
     ukr: { title: 'Укрпошта', label: 'Поштовий індекс', hint: 'Наприклад, 79000', bad: v => !/^\d{5}$/.test(v) && 'Індекс складається з 5 цифр.' },
   };
   const CHECK = {
-    name: v => v.split(/\s+/).filter(w => w.length > 1).length < 2 && 'Напишіть ім’я та прізвище: їх перевірять на пошті.',
+    last: v => v.length < 2 && 'Напишіть прізвище: його перевірять на пошті.',
+    first: v => v.length < 2 && 'Напишіть ім’я.',
     phone: v => !phone(v) && 'Потрібен номер із 10 цифр, наприклад 067 123 45 67.',
     city: v => v.length < 2 && 'Вкажіть місто або село.',
     branch: v => POST[form.elements.post.value].bad(v),
+    agree: () => !form.elements.agree.checked && 'Без цієї згоди ми не зможемо прийняти замовлення.',
   };
   const val = n => form.elements[n].value.trim();
   function check(n) {
     const input = form.elements[n], text = CHECK[n](val(n)) || '', id = 'err-' + n;
     $('#' + id)?.remove(); input.removeAttribute('aria-describedby'); input.toggleAttribute('aria-invalid', false);
-    if (text) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); input.after(el('span', { className: 'err', id, textContent: text })); }
+    if (text) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); (n === 'agree' ? input.parentNode : input).after(el('span', { className: 'err', id, textContent: text })); }
     return !text;
   }
   function summary() {
@@ -83,7 +85,7 @@
     const swap = () => { const p = POST[form.elements.post.value]; $('[data-branch]').textContent = p.label; form.elements.branch.placeholder = p.hint; form.elements.branch.inputMode = form.elements.post.value === 'ukr' ? 'numeric' : 'text'; if (form.elements.branch.hasAttribute('aria-invalid')) check('branch'); };
     form.addEventListener('change', e => { if (e.target.name === 'post') swap(); }); swap();
     for (const n of Object.keys(CHECK)) {
-      form.elements[n].addEventListener('blur', () => { if (val(n)) check(n); });
+      if (n !== 'agree') form.elements[n].addEventListener('blur', () => { if (val(n)) check(n); });
       form.elements[n].addEventListener('input', () => { if (form.elements[n].hasAttribute('aria-invalid')) check(n); });
     }
     form.elements.phone.addEventListener('blur', e => { const p = phone(e.target.value); if (p) e.target.value = p.replace(/^\+38(\d{3})(\d{3})(\d\d)(\d\d)$/, '$1 $2 $3 $4'); });
@@ -91,29 +93,56 @@
       e.preventDefault();
       load(); save(); if (!lines().length) return; // кошик могли спорожнити в іншій вкладці
       const bad = Object.keys(CHECK).filter(n => !check(n)); if (bad.length) return form.elements[bad[0]].focus();
-      finish();
+      live ? send() : finish();
     };
   }
+  let sending = false, order = '';
+  const newId = () => { const d = new Date(), two = n => String(n).padStart(2, '0'); return `D-${two(d.getDate())}${two(d.getMonth() + 1)}-${[...crypto.getRandomValues(new Uint8Array(4))].map(x => 'ABCDEFGHKLMNPRSTUVWXYZ23456789'[x % 30]).join('')}`; };
+  const WHY = { price: 'Ціна щойно змінилася. Оновіть сторінку, перевірте суму й замовте ще раз.', stock: 'Один із товарів щойно закінчився. Оновіть сторінку й перевірте кошик.', bad: 'Перевірте, чи правильно заповнена форма.' };
+  // Замовлення йде в таблицю магазину, а бот одразу повідомляє продавця. Номер не змінюється між спробами, тому двічі воно не запишеться
+  async function send() {
+    if (sending) return;
+    const btn = $('.big-btn', form), old = btn.textContent, fail = $('[data-fail]'), sum = total(), sent = lines();
+    sending = true; btn.disabled = true; btn.textContent = 'Надсилаємо…'; fail.hidden = true; order ||= newId();
+    let r;
+    try {
+      r = await (await fetch(orders, { method: 'POST', signal: AbortSignal.timeout(30000), body: JSON.stringify({
+        id: order, last: val('last'), first: val('first'), phone: phone(val('phone')), post: form.elements.post.value, city: val('city'), branch: val('branch'), note: val('note'),
+        from: plain(memo.get(sessionStorage, 'from')), consent: form.elements.agree.checked, site: val('site'), items: sent.map(l => ({ k: l.k, n: l.n })), total: sum }) })).json();
+    } catch { r = {}; }
+    sending = false; btn.disabled = false; btn.textContent = old;
+    if (r.ok) return thanks(order, sent, sum);
+    if (WHY[r.error]) { fail.textContent = WHY[r.error]; fail.hidden = false; return; }
+    finish(); // зв'язку немає: покупець може надіслати те саме замовлення повідомленням
+  }
+  function thanks(id, sent, sum) {
+    cart = {}; order = ''; form.elements.note.value = ''; save();
+    const box = $('.checkout'), done = el('section', { className: 'done panel' }, el('h1', { tabIndex: -1, textContent: 'Дякуємо, замовлення прийнято' }),
+      el('p', {}, 'Номер замовлення: ', el('b', { textContent: id }), '. Ми зв’яжемося з вами, щоб підтвердити його.'),
+      ...sent.map(l => el('div', { className: 'row' }, el('img', { src: l.i, alt: '', width: 72, height: 72 }), el('span', { textContent: l.t }), el('b', { textContent: money(l.p * l.n) }), el('span', { className: 'small', textContent: `${l.n} шт.` }))),
+      el('p', { className: 'sum' }, 'До сплати при отриманні', el('span', { className: 'price', textContent: money(sum) })),
+      el('p', { className: 'acts' }, el('a', { className: 'btn', href: up + 'katalog/index.html', textContent: 'До каталогу' }), el('a', { className: 'btn', href: `https://t.me/${telegram}`, target: '_blank', rel: 'noopener', textContent: 'Написати нам' })));
+    box.hidden = true; box.after(done); scrollTo(0, 0); done.firstChild.focus({ preventScroll: true }); burst(done.firstChild, 18);
+  }
   function finish() {
-    const d = new Date(), two = n => String(n).padStart(2, '0'), id = `D-${two(d.getDate())}${two(d.getMonth() + 1)}-${[...crypto.getRandomValues(new Uint8Array(4))].map(x => 'ABCDEFGHKLMNPRSTUVWXYZ23456789'[x % 30]).join('')}`;
+    const id = order || newId();
     const note = val('note'), from = plain(memo.get(sessionStorage, 'from')), post = POST[form.elements.post.value];
     const compose = () => [`Замовлення ${id}`, '', ...lines().map(l => `${l.t} (арт. ${l.k}): ${l.n} шт. × ${money(l.p)}`), `Разом: ${money(total())}`, 'Оплата при отриманні', '',
-      val('name').replace(/\s+/g, ' '), phone(val('phone')), `${post.title}: ${val('city')}, ${val('branch')}`, ...(note ? [`Коментар: ${note}`] : []), ...(from ? [`Звідки: ${from}`] : [])].join('\n');
+      `${val('last')} ${val('first')}`, phone(val('phone')), `${post.title}: ${val('city')}, ${val('branch')}`, ...(note ? [`Коментар: ${note}`] : []), ...(from ? [`Звідки: ${from}`] : [])].join('\n');
     let text = compose();
     const area = el('textarea', { readOnly: true, value: text, ariaLabel: 'Текст замовлення' }), link = (textContent, onclick) => el('button', { type: 'button', className: 'link', textContent, onclick });
-    const kids = [el('h1', { tabIndex: -1, textContent: live ? 'Залишилось надіслати' : 'Так виглядатиме замовлення' }),
-      el('p', { textContent: live ? 'У Telegram натисніть «Надіслати». Якщо чат порожній, скопіюйте текст і вставте його там. Ми відповімо й підтвердимо замовлення.' : 'Магазин ще не відкрито, тому нічого не надіслано. Після відкриття це повідомлення з’явиться у вашому Telegram.' }), area];
+    const kids = [el('h1', { tabIndex: -1, textContent: live ? 'Немає зв’язку з магазином' : 'Так виглядатиме замовлення' }),
+      el('p', { textContent: live ? 'Замовлення не вдалося надіслати автоматично. Відкрийте Telegram і надішліть його повідомленням або поверніться до форми та спробуйте ще раз.' : 'Магазин ще не відкрито, тому нічого не надіслано. Після відкриття замовлення одразу надходитиме нам, і ми зв’яжемося з вами.' }), area];
     const chat = () => { const query = `?text=${encodeURIComponent(text)}`; return `https://t.me/${telegram}${query.length < 4000 ? query : ''}`; };
     const tg = el('a', { className: 'btn big-btn', target: '_blank', rel: 'noopener', textContent: 'Відкрити Telegram' });
     if (live) {
       // Задовге посилання Telegram може не прийняти: тоді відкриваємо порожній чат, а текст покупець вставляє сам
       tg.href = chat();
       kids.push(tg);
-      window.open(tg.href, '_blank', 'noopener');
     }
     const box = $('.checkout'), done = el('section', { className: 'done panel' }, ...kids, el('p', { className: 'acts' },
       link('Скопіювати текст', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(text); b.textContent = 'Текст скопійовано'; } catch { area.select(); } }),
-      link('Змінити замовлення', () => { shut(); form.elements.name.focus(); }),
+      link('Змінити замовлення', () => { shut(); form.elements.last.focus(); }),
       link('Очистити кошик', () => { cart = {}; save(); $('.checkout-empty a').focus(); })));
     const shut = () => { sync = null; done.remove(); box.hidden = false; };
     // Кошик змінили, коли текст уже показано: оновлюємо текст і посилання, а порожнє замовлення закриваємо

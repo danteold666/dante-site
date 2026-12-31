@@ -4,6 +4,7 @@
   "baseUrl": "https://danteold666.github.io/dante-site/shop/",
   "telegram": "dante_sites_bots",
   "feedUrl": "https://dropt.in.ua/index.php?route=export/prom&markup=0",
+  "ordersUrl": null,
   "seller": null,
   "pricing": {
     "multiplier": 1.5,

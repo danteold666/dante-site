@@ -186,8 +186,14 @@ dialog.cart [data-cart-body]>.btn{width:100%;padding-block:16px;font-size:1.1rem
 fieldset{border:0;display:grid;gap:16px;margin-bottom:34px}
 legend{display:flex;align-items:center;gap:12px;font-size:1.3rem;font-weight:600;padding:0;margin-bottom:16px}
 legend i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:1.05rem;background:radial-gradient(40% 26% at 34% 18%,rgba(255,255,255,.8),transparent),linear-gradient(#24377f,#101a45);box-shadow:inset 0 0 0 1.5px #86a6ff}
-.checkout form label:not(.pick){display:grid;gap:5px;font-weight:500;font-size:.98rem}
-.checkout input:not([type=radio]){min-height:52px}
+.checkout form label:not(.pick,.agree){display:grid;gap:5px;font-weight:500;font-size:.98rem}
+.checkout input:not([type=radio],[type=checkbox]){min-height:52px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.checkout form .agree{display:flex;gap:12px;align-items:flex-start;padding:10px 0;margin-bottom:12px;font-weight:400;cursor:pointer}
+.agree input{flex:none;width:26px;height:26px;accent-color:var(--lamp)}
+.agree+.err{display:block;margin:-10px 0 14px}
+[data-fail]{margin-bottom:12px}
+.btn:disabled{opacity:.7;cursor:wait}
 .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.picks.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pick{position:relative;cursor:pointer}
 .pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:inherit}
@@ -201,6 +207,7 @@ legend i{font-style:normal;display:grid;place-items:center;width:38px;height:38p
 .checkout-empty{display:none;grid-column:1/-1}.checkout-empty .btn{margin-top:18px}
 .checkout.nothing form,.checkout.nothing aside{display:none}.checkout.nothing .checkout-empty{display:block}
 .done{width:min(680px,100% - 32px);margin:36px auto 72px}.done h1{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-bottom:12px;outline:0}
+.acts:has(.btn){gap:12px}
 .acts{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:14px}
 
 /* Помічник */
@@ -293,16 +300,19 @@ legend i{font-style:normal;display:grid;place-items:center;width:38px;height:38p
  .tabs>:active{scale:.9}
  .tabs [aria-current]{view-transition-name:tab}
  .tabs .ico{width:26px;height:26px}.tabs [aria-current]{background:var(--press);color:#fff}
- .tabs img{width:46px;height:46px;margin:-18px 0 -2px}
- html:not(.js) .tabs button{display:none}
  .cats{flex-wrap:nowrap;overflow-x:auto;margin:20px -16px 14px;padding:4px 16px 10px;scrollbar-width:none}
  .cats button{flex:none}
  .goods{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.2rem),1fr));gap:18px 14px}
  .cell{border-radius:20px;padding:6px 6px 12px}.photo{border-radius:15px}
  .edge{grid-template-columns:minmax(0,1fr);padding:11px 5px 0}.edge h3{overflow-wrap:anywhere;font-size:.98rem}.edge .price{font-size:1.2rem}.add{width:100%}
+ .pair{grid-template-columns:minmax(0,1fr)}
  .checkout{margin-block:24px 56px;gap:18px}.picks{grid-template-columns:minmax(0,1fr)}.picks.two{grid-template-columns:minmax(0,1fr)}
- .bot-open{display:none}
- .bot-panel{position:fixed;inset:auto 0 0;width:auto;height:min(86dvh,720px);border-radius:26px 26px 0 0;border-width:1px 0 0}
+ .bot{right:14px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 82px);transition:opacity .2s,transform .2s}
+ .bot-open{width:68px;height:68px}
+ body:has(.checkout:not([hidden],.nothing)) .bot:not(.on){display:none}
+ .bot.away:not(.on,:focus-within){opacity:0;transform:translateY(16px) scale(.9);pointer-events:none}
+ .bot.on .bot-open{display:none}
+ .bot-panel{position:fixed;inset:auto 12px calc(max(10px,env(safe-area-inset-bottom)) + 82px);width:auto;height:min(72dvh,600px)}
  .foot{padding-bottom:120px}.toast{bottom:100px;transform:translate(-50%,240px)}.skip-intro{bottom:20px}
  .find{width:100%;flex-wrap:nowrap}.find label{flex:1;min-width:0}
 }
