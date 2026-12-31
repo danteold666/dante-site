@@ -11,6 +11,7 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:4px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
+a,button{-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--lamp);outline-offset:4px}
 .wrap{width:min(1240px,100% - 32px);margin-inline:auto}
@@ -258,7 +259,7 @@ legend i{font-style:normal;display:grid;place-items:center;width:38px;height:38p
 ::view-transition-group(photo){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,1.25,.5,1)}
 /* Старе фото лишається під новим, поки те завантажується */
 ::view-transition-old(photo){animation:none;opacity:1}
-::view-transition-old(photo),::view-transition-new(photo){mix-blend-mode:normal}
+::view-transition-new(photo){animation-name:fade;mix-blend-mode:normal}
 ::view-transition-old(photo),::view-transition-new(photo){height:100%;width:100%;object-fit:cover;border-radius:24px}
 
 @media(max-width:1200px){.edge{grid-template-columns:minmax(0,1fr)}.add{width:100%}}
@@ -279,7 +280,8 @@ legend i{font-style:normal;display:grid;place-items:center;width:38px;height:38p
  .hot .goods{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;margin:16px -16px 0;padding:4px 16px 14px;scrollbar-width:none;gap:14px}
  .hot .cell{flex:0 0 min(66vw,270px);scroll-snap-align:start}
  .tabs{position:fixed;z-index:4;left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:6px;background:#10183c;border:1px solid #4a5fb5;border-radius:26px;box-shadow:0 12px 34px rgba(0,0,0,.6);view-transition-name:tabs}
- .tabs>*{display:grid;justify-items:center;gap:2px;align-content:center;min-height:56px;border:0;background:none;border-radius:20px;text-decoration:none;font-size:.82rem;font-weight:500;line-height:1.2;color:var(--soft)}
+ .tabs>*{display:grid;justify-items:center;gap:2px;align-content:center;min-height:56px;border:0;background:none;border-radius:20px;text-decoration:none;font-size:.82rem;font-weight:500;line-height:1.2;color:var(--soft);transition:scale .15s}
+ .tabs>:active{scale:.9}
  .tabs [aria-current]{view-transition-name:tab}
  .tabs .ico{width:26px;height:26px}.tabs [aria-current]{background:var(--press);color:#fff}
  .tabs img{width:46px;height:46px;margin:-18px 0 -2px}
