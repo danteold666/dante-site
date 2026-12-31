@@ -69,7 +69,7 @@ ${body}
 </div></footer>
 <dialog class="cart" aria-labelledby="cart-title">
   <div class="cart-head"><h2 id="cart-title">Кошик</h2><button type="button" class="close" data-close-cart>Закрити</button></div>
-  <div data-cart-body></div>
+  <div data-cart-body data-empty="${up}assets/3d/box.webp"></div>
 </dialog>
 <p class="toast" role="status" aria-live="polite"></p>
 <script>${data}</script>
@@ -96,7 +96,13 @@ const card = (i, up) => `<li class="cell" data-sku="${esc(i.sku)}" data-cat="${e
   </div>
 </li>`;
 
-const write = (p, s) => { fs.mkdirSync((root + p).replace(/[^/]+$/, ''), { recursive: true }); fs.writeFileSync(root + p, s); };
+// Адреса кожного файлу містить відбиток його вмісту: після оновлення браузер не візьме стару копію до нової сторінки.
+// Шрифти не чіпаємо: CSS просить їх без версії, і вони не змінюються
+const tag = {};
+const mark = f => tag[f] ??= createHash('sha256').update(fs.readFileSync(root + f)).digest('hex').slice(0, 10);
+const fresh = s => s.replace(/((?:href|src|data-model|data-empty)="(?:\.\.\/)*)(assets\/(?!fonts\/)[^"?]+)"/g, (_, a, f) => `${a}${f}?v=${mark(f)}"`);
+
+const write = (p, s) => { fs.mkdirSync((root + p).replace(/[^/]+$/, ''), { recursive: true }); fs.writeFileSync(root + p, fresh(s)); };
 const cats = cfg.categories.filter(c => items.some(i => i.cat === c.id));
 
 fs.rmSync(root + 'p', { recursive: true, force: true });
@@ -106,7 +112,7 @@ write('index.html', page({
   description: 'Інструменти, речі для авто й туризму, електроніка, світло, товари для кухні, дому, тварин і дітей. Оплата при отриманні, доставка по Україні.',
   path: '', image: new URL('../media/og-shop.jpg', cfg.baseUrl).href, up: '', home: true,
   body: `<section class="hero">
-  <div class="stage"><div class="word"><img src="assets/3d/word.webp" width="1000" height="220" alt=""></div>
+  <div class="stage" data-model="assets/3d/d-store.glb"><div class="word"><img src="assets/3d/word.webp" width="1000" height="220" alt=""></div>
   <ul class="balls">${cats.map(c => `<li><a class="ball" href="?cat=${esc(c.id)}#katalog" data-pick="${esc(c.id)}"><img src="assets/3d/${esc(c.id)}.webp" alt="" width="420" height="420"><span>${esc(c.title)}</span></a></li>`).join('')}</ul></div>
   <button type="button" class="skip-intro" data-skip>Пропустити</button>
   <div class="wrap say"><h1>Корисні речі для дому, авто й відпочинку</h1>

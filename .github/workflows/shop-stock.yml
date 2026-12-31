@@ -22,8 +22,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           node shop/tools/import.mjs
-          node --test shop/tools/test.mjs
           node shop/tools/build.mjs
+          node --test shop/tools/test.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add shop

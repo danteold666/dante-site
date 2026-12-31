@@ -44,3 +44,11 @@ test('відомі фото лишаються зі старими адреса�
   assert.deepEqual(photos([b + 'cache/prom/catalog/x_2.jpg', b + 'cache/prom/catalog/new.jpg'], [b + 'catalog/x.webp', b + 'catalog/x_2.webp']),
     [b + 'catalog/x_2.webp', b + 'cache/prom/catalog/new.jpg']);
 });
+test('кожен файл магазину на сторінках має версію за вмістом', async () => {
+  const fs = await import('node:fs'), { createHash } = await import('node:crypto'), { root } = await import('./lib.mjs');
+  for (const page of ['index.html', 'umovy/index.html']) {
+    const links = [...fs.readFileSync(root + page, 'utf8').matchAll(/"(?:\.\.\/)*(assets\/(?!fonts\/)[^"?]+)(?:\?v=(\w+))?"/g)];
+    assert.ok(links.length > 4);
+    for (const [, file, v] of links) assert.equal(v, createHash('sha256').update(fs.readFileSync(root + file)).digest('hex').slice(0, 10), file);
+  }
+});

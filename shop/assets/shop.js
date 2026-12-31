@@ -45,7 +45,7 @@
   function draw() {
     save();
     const ls = lines();
-    if (!ls.length) { body.replaceChildren(el('div', { className: 'empty' }, el('img', { src: up + 'assets/3d/box.webp', alt: '', width: 260, height: 214 }), el('p', { textContent: 'Кошик порожній. Оберіть щось із каталогу.' }), el('button', { type: 'button', className: 'btn', textContent: 'До товарів', onclick: () => dlg.close() }))); return; }
+    if (!ls.length) { body.replaceChildren(el('div', { className: 'empty' }, el('img', { src: body.dataset.empty, alt: '', width: 260, height: 214 }), el('p', { textContent: 'Кошик порожній. Оберіть щось із каталогу.' }), el('button', { type: 'button', className: 'btn', textContent: 'До товарів', onclick: () => dlg.close() }))); return; }
     list.replaceChildren(...ls.map(l => {
       const change = d => () => { load(); cart[l.k] = Math.min(20, (cart[l.k] || 0) + d); if (cart[l.k] < 1) delete cart[l.k]; draw(); ($(`[data-q="${l.k}${d}"]`, body) ?? $('.close', dlg)).focus(); };
       const step = (d, props) => { const b = el('button', { type: 'button', onclick: change(d), ...props }); b.dataset.q = l.k + d; return b; };

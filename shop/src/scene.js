@@ -44,7 +44,7 @@ async function start() {
   const key = new DirectionalLight(0xfff1dc, 1.5), rim = new DirectionalLight(0x5b8cff, 3);
   key.position.set(-4, 6, 9); rim.position.set(6, 3, -5); scene.add(key, rim);
 
-  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL('3d/d-store.glb', import.meta.url).href);
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(stage.dataset.model);
   const shell = new SphereGeometry(1, 48, 32);
   const balls = [...stage.querySelectorAll('.ball')].flatMap((el, i) => {
     const model = gltf.scene.getObjectByName(el.dataset.pick); if (!model) return [];
