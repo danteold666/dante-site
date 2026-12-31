@@ -6,7 +6,10 @@ import { root, readJson } from './lib.mjs';
 const cfg = readJson('config.json');
 const curated = readJson('data/curated.json');
 const stock = readJson('data/stock.json');
-const all = stock.items.filter(i => curated[i.sku] && i.images.length).map(i => ({ ...i, ...curated[i.sku] }));
+// Без даних продавця приймати замовлення не можна
+if (cfg.live && !cfg.seller) throw new Error('live: true, але seller порожній. Заповніть дані продавця у config.json.');
+// Ціна лише зі stock.json: там імпорт уже перевірив, що ручна ціна не нижча за закупівлю
+const all = stock.items.filter(i => curated[i.sku] && i.images.length).map(i => ({ ...curated[i.sku], ...i }));
 // Перемішуємо категорії по колу, щоб у каталозі поруч стояли різні речі
 const shelf = cfg.categories.map(c => all.filter(i => i.cat === c.id));
 const items = Array.from({ length: Math.max(...shelf.map(s => s.length)) }, (_, n) => shelf.flatMap(s => s[n] ?? [])).flat();
@@ -33,7 +36,7 @@ function page({ title, description, path, image, up, body, home = false, sku = n
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="referrer" content="same-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -83,7 +86,7 @@ ${body}
 </div>
 <script>${data}</script>
 <script src="${up}assets/shop.js" defer${path === 'katalog/' ? ' blocking="render"' : ''}></script>
-<script type="module" src="${up}assets/bot.mjs"></script>${home ? '\n<script type="module" src="assets/scene.js"></script>' : ''}
+<script type="module" src="${up}assets/bot.mjs"></script>
 </body>
 </html>
 `;
@@ -95,7 +98,8 @@ const bag = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5
 
 // Виконується до першого показу сторінки: відкриття один раз за візит і фото, що перелітає між сторінками
 function headScript(home) {
-  return `(()=>{const d=document.documentElement;d.classList.add('js');${home ? `if(/[?&]cat=/.test(location.search))location.replace('katalog/index.html'+location.search);` : ''}addEventListener('click',e=>{if(e.target.closest?.('[data-skip]'))d.classList.remove('intro')});${home ? `try{if(!sessionStorage.dstore&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.dstore=1;d.classList.add('intro');setTimeout(()=>d.classList.remove('intro'),4000)}}catch(e){}` : ''}
+  return `(()=>{const d=document.documentElement;d.classList.add('js');try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){d.style.display='none';try{top.location=location.href}catch(x){}}
+const c=navigator.connection||{};if(c.saveData||/2g|3g/.test(c.effectiveType)||navigator.deviceMemory<=2)d.classList.add('lite');${home ? `if(/[?&]cat=/.test(location.search))location.replace('katalog/index.html'+location.search);` : ''}addEventListener('click',e=>{if(e.target.closest?.('[data-skip]'))d.classList.remove('intro')});${home ? `try{if(!sessionStorage.dstore&&!location.hash&&!d.classList.contains('lite')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.dstore=1;d.classList.add('intro');setTimeout(()=>{if(!document.querySelector('.stage.live'))d.classList.remove('intro')},2500);setTimeout(()=>d.classList.remove('intro'),4000)}}catch(e){}` : ''}
 addEventListener('pagereveal',e=>{let o;try{o=JSON.parse(sessionStorage.dive);sessionStorage.removeItem('dive')}catch(x){}
 if(!e.viewTransition)return;d.classList.remove('intro');let k='';
 const rank=u=>/\\/p\\//.test(u)?2:/\\/katalog\\//.test(u)?1:/\\/umovy\\//.test(u)?3:/\\/zamovlennia\\//.test(u)?4:0;
@@ -118,7 +122,7 @@ const card = (i, up) => `<li class="cell" data-sku="${esc(i.sku)}" data-cat="${e
 // Шрифти не чіпаємо: CSS просить їх без версії, і вони не змінюються
 const tag = {};
 const mark = f => tag[f] ??= createHash('sha256').update(fs.readFileSync(root + f)).digest('hex').slice(0, 10);
-const fresh = s => s.replace(/((?:href|src|data-model|data-empty|data-goods)="(?:\.\.\/)*)(assets\/(?!fonts\/)[^"?]+)"/g, (_, a, f) => `${a}${f}?v=${mark(f)}"`);
+const fresh = s => s.replace(/((?:href|src|data-model|data-small|data-scene|data-empty|data-goods)="(?:\.\.\/)*)(assets\/(?!fonts\/)[^"?]+)"/g, (_, a, f) => `${a}${f}?v=${mark(f)}"`);
 
 const write = (p, s) => { fs.mkdirSync((root + p).replace(/[^/]+$/, ''), { recursive: true }); fs.writeFileSync(root + p, fresh(s)); };
 const cats = cfg.categories.filter(c => items.some(i => i.cat === c.id));
@@ -136,7 +140,7 @@ write('index.html', page({
   description: 'Інструменти, речі для авто й туризму, електроніка, світло, товари для кухні, дому, тварин і дітей. Оплата при отриманні, доставка по Україні.',
   path: '', image: new URL('../media/og-shop.jpg', cfg.baseUrl).href, up: '', home: true,
   body: `<section class="hero">
-  <div class="stage" data-model="assets/3d/d-store.glb"><div class="word"><img src="assets/3d/word.webp" width="1000" height="220" alt=""></div>
+  <div class="stage" data-scene="assets/scene.js" data-model="assets/3d/d-store.glb" data-small="assets/3d/d-store-s.glb"><div class="word"><img src="assets/3d/word.webp" width="1000" height="220" alt=""></div>
   <h1>Корисні речі для дому, авто й відпочинку</h1>
   <ul class="balls">${cats.map(c => `<li><a class="ball" href="katalog/index.html?cat=${esc(c.id)}" data-pick="${esc(c.id)}"><img src="assets/3d/${esc(c.id)}.webp" alt="" width="420" height="420"><span>${esc(c.title)}</span></a></li>`).join('')}</ul></div>
   <button type="button" class="skip-intro" data-skip>Пропустити</button>
@@ -180,7 +184,7 @@ for (const i of items) {
     path: `p/${i.sku}/`, image: sized(i.images[0], 1000), up: '../../', sku: i.sku,
     body: `<article class="wrap item">
   <div class="show"><div class="big">${img(i.images[0], i.title, '(max-width:860px) 100vw, 600px', 'fetchpriority="high" data-main')}</div>
-  ${i.images.length > 1 ? `<div class="thumbs">${i.images.map((u, n) => `<button type="button" data-full="${esc(sized(u, 1000))}" aria-pressed="${n === 0}" aria-label="Фото ${n + 1}"><img src="${esc(sized(u, 1000))}" width="90" height="90" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div>
+  ${i.images.length > 1 ? `<div class="thumbs">${i.images.map((u, n) => `<button type="button" data-full="${esc(sized(u, 1000))}" aria-pressed="${n === 0}" aria-label="Фото ${n + 1}"><img src="${esc(sized(u, 300))}" width="90" height="90" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div>
   <div class="info"><p class="back"><a href="../../katalog/index.html?cat=${esc(i.cat)}">${esc(cat?.title ?? 'Усі товари')}</a></p>
   <h1>${esc(i.title)}</h1><p class="text">${esc(i.text)}</p>
   <p class="price">${money(i.price)}</p>
@@ -199,7 +203,7 @@ write('umovy/index.html', page({
 <section class="panel"><h2>Доставка</h2><p>Відправляємо Новою поштою (відділення або поштомат) та Укрпоштою по Україні.</p><p>Вартість рахує пошта за своїм тарифом. Точний термін підтвердимо, коли приймемо замовлення.</p></section>
 <section class="panel"><h2>Оплата</h2><p>Без передоплати: платите, коли забираєте посилку. Щоб спершу оглянути річ, оберіть відділення, а не поштомат.</p><p>Пошта може взяти комісію за переказ грошей, її суму покаже перевізник.</p></section>
 <section class="panel"><h2>Повернення</h2><p>Товар належної якості можна повернути протягом 14 днів, не рахуючи дня покупки, якщо ним не користувалися та збереглися упаковка, ярлики й чек. Доставку назад у такому разі оплачує покупець. Деякі товари за законом не повертаються, якщо вони справні.</p><p>Якщо річ прийшла з браком або не та, напишіть нам і додайте фото.</p></section>
-<section class="panel"><h2>Ваші дані</h2><p>Сайт не зберігає ім’я, телефон чи адресу. Вони потрапляють лише в повідомлення, яке ви самі надсилаєте нам у Telegram. Ми передаємо їх постачальнику та пошті, щоб доставити посилку.</p><p>Кошик і розмова з помічником лишаються у вашому браузері.</p></section>
+<section class="panel"><h2>Ваші дані</h2><p>Сайт не зберігає ім’я, телефон чи адресу. Вони потрапляють лише в повідомлення, яке ви самі надсилаєте нам у Telegram. Ми передаємо їх постачальнику та пошті, щоб доставити посилку.</p><p>Кошик і розмова з помічником лишаються у вашому браузері. Фото товарів завантажуються із сайту постачальника, тож він бачить технічні дані з’єднання, наприклад IP-адресу.</p></section>
 <section class="seller"><h2>Продавець</h2><p>${cfg.seller ? esc(cfg.seller) : 'Дані продавця з’являться тут до відкриття магазину.'}</p></section>
 <p class="end"><a class="btn big-btn" href="../katalog/index.html">Обрати товар</a></p></article>`,
 }));

@@ -8,7 +8,8 @@
   // Звідки прийшов покупець (?utm_source=tiktok): додається до замовлення
   const q = new URLSearchParams(location.search);
   const memo = { get(s, k) { try { return s.getItem(k); } catch { return null; } }, set(s, k, v) { try { s.setItem(k, v); } catch {} } };
-  if (q.get('utm_source')) memo.set(sessionStorage, 'from', [q.get('utm_source'), q.get('utm_campaign')].filter(Boolean).join(' / ').replace(/[^\p{L}\p{N} _./-]+/gu, ' ').slice(0, 60));
+  const plain = s => (s ?? '').replace(/[^\p{L}\p{N} _./-]+/gu, ' ').slice(0, 60); // сховище спільне з іншими сторінками домену, тому чистимо й під час читання
+  if (q.get('utm_source')) memo.set(sessionStorage, 'from', plain([q.get('utm_source'), q.get('utm_campaign')].filter(Boolean).join(' / ')));
 
   // Кошик перечитуємо перед кожною зміною: сайт може бути відкритий у двох вкладках
   let cart = {};
@@ -19,7 +20,7 @@
   load();
 
   const form = $('[data-checkout]'), dlg = $('dialog.cart'), body = $('[data-cart-body]'), badge = $('[data-count]'), toast = $('.toast');
-  let timer;
+  let timer, sync = null; // sync оновлює вже показаний текст замовлення
   const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('on'), 2500); };
   const all = () => Object.entries(cart).map(([k, n]) => ({ k, n, ...items[k] }));
   const lines = () => all().filter(l => l.a); // товар, якого зараз немає, лишається в кошику, але в замовлення не йде
@@ -28,7 +29,7 @@
     memo.set(localStorage, 'dstore-cart', JSON.stringify(cart));
     const n = lines().reduce((s, l) => s + l.n, 0);
     badge.textContent = n; badge.hidden = !n;
-    if (form) summary();
+    if (form) { summary(); sync?.(); }
   };
 
   const list = el('div');
@@ -74,6 +75,7 @@
   function summary() {
     const ls = lines(), box = $('[data-summary]');
     $('.checkout').classList.toggle('nothing', !ls.length);
+    $('.checkout-empty p').textContent = all().length ? 'Товарів із вашого кошика зараз немає в наявності. Оберіть щось інше, і тут з’явиться форма замовлення.' : 'Кошик порожній. Додайте товар, і тут з’явиться форма замовлення.';
     box.replaceChildren(...ls.map(l => el('div', { className: 'row' }, el('img', { src: l.i, alt: '', width: 72, height: 72 }), el('span', { textContent: l.t }), el('b', { textContent: money(l.p * l.n) }), el('span', { className: 'small', textContent: `${l.n} шт.` }))),
       el('p', { className: 'sum' }, 'Разом', el('span', { className: 'price', textContent: money(total()) })));
   }
@@ -93,23 +95,29 @@
     };
   }
   function finish() {
-    const d = new Date(), two = n => String(n).padStart(2, '0'), id = `D-${two(d.getDate())}${two(d.getMonth() + 1)}-${[...crypto.getRandomValues(new Uint8Array(4))].map(x => 'ABCDEFGHKLMNPRSTUVWXYZ23456789'[x % 29]).join('')}`;
-    const note = val('note'), from = memo.get(sessionStorage, 'from'), post = POST[form.elements.post.value];
-    const text = [`Замовлення ${id}`, '', ...lines().map(l => `${l.t} (арт. ${l.k}): ${l.n} шт. × ${money(l.p)}`), `Разом: ${money(total())}`, 'Оплата при отриманні', '',
+    const d = new Date(), two = n => String(n).padStart(2, '0'), id = `D-${two(d.getDate())}${two(d.getMonth() + 1)}-${[...crypto.getRandomValues(new Uint8Array(4))].map(x => 'ABCDEFGHKLMNPRSTUVWXYZ23456789'[x % 30]).join('')}`;
+    const note = val('note'), from = plain(memo.get(sessionStorage, 'from')), post = POST[form.elements.post.value];
+    const compose = () => [`Замовлення ${id}`, '', ...lines().map(l => `${l.t} (арт. ${l.k}): ${l.n} шт. × ${money(l.p)}`), `Разом: ${money(total())}`, 'Оплата при отриманні', '',
       val('name').replace(/\s+/g, ' '), phone(val('phone')), `${post.title}: ${val('city')}, ${val('branch')}`, ...(note ? [`Коментар: ${note}`] : []), ...(from ? [`Звідки: ${from}`] : [])].join('\n');
+    let text = compose();
     const area = el('textarea', { readOnly: true, value: text, ariaLabel: 'Текст замовлення' }), link = (textContent, onclick) => el('button', { type: 'button', className: 'link', textContent, onclick });
     const kids = [el('h1', { tabIndex: -1, textContent: live ? 'Залишилось надіслати' : 'Так виглядатиме замовлення' }),
       el('p', { textContent: live ? 'У Telegram натисніть «Надіслати». Якщо чат порожній, скопіюйте текст і вставте його там. Ми відповімо й підтвердимо замовлення.' : 'Магазин ще не відкрито, тому нічого не надіслано. Після відкриття це повідомлення з’явиться у вашому Telegram.' }), area];
+    const chat = () => { const query = `?text=${encodeURIComponent(text)}`; return `https://t.me/${telegram}${query.length < 4000 ? query : ''}`; };
+    const tg = el('a', { className: 'btn big-btn', target: '_blank', rel: 'noopener', textContent: 'Відкрити Telegram' });
     if (live) {
       // Задовге посилання Telegram може не прийняти: тоді відкриваємо порожній чат, а текст покупець вставляє сам
-      const query = `?text=${encodeURIComponent(text)}`, href = `https://t.me/${telegram}${query.length < 4000 ? query : ''}`;
-      kids.push(el('a', { className: 'btn big-btn', href, target: '_blank', rel: 'noopener', textContent: 'Відкрити Telegram' }));
-      window.open(href, '_blank', 'noopener');
+      tg.href = chat();
+      kids.push(tg);
+      window.open(tg.href, '_blank', 'noopener');
     }
     const box = $('.checkout'), done = el('section', { className: 'done panel' }, ...kids, el('p', { className: 'acts' },
       link('Скопіювати текст', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(text); b.textContent = 'Текст скопійовано'; } catch { area.select(); } }),
-      link('Змінити замовлення', () => { done.remove(); box.hidden = false; form.elements.name.focus(); }),
-      link('Очистити кошик', () => { cart = {}; save(); done.remove(); box.hidden = false; $('.checkout-empty a').focus(); })));
+      link('Змінити замовлення', () => { shut(); form.elements.name.focus(); }),
+      link('Очистити кошик', () => { cart = {}; save(); $('.checkout-empty a').focus(); })));
+    const shut = () => { sync = null; done.remove(); box.hidden = false; };
+    // Кошик змінили, коли текст уже показано: оновлюємо текст і посилання, а порожнє замовлення закриваємо
+    sync = () => { if (!lines().length) return shut(); text = area.value = compose(); if (live) tg.href = chat(); };
     box.hidden = true; box.after(done); area.style.height = area.scrollHeight + 4 + 'px'; scrollTo(0, 0); done.firstChild.focus({ preventScroll: true }); burst(done.firstChild, 18);
   }
 
@@ -174,6 +182,11 @@
     });
     c.addEventListener('pointerleave', () => { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
   }
+  // 3D важить сотні кілобайтів: на слабкому телефоні, повільному зв'язку чи з економією трафіку лишаються кулі з картинками
+  const stage = $('[data-scene]');
+  if (stage && matchMedia('(max-width:640px)').matches) stage.dataset.model = stage.dataset.small; // на телефоні кулі малі, вистачає простішої моделі
+  if (stage && !document.documentElement.classList.contains('lite')) import(new URL(stage.dataset.scene, location.href).href).catch(() => document.documentElement.classList.remove('intro'));
+
   // Лінія кроків заповнюється під час прокрутки
   const steps = $('.steps');
   if (steps && !calm) {

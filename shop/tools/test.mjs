@@ -15,6 +15,8 @@ test('ціна: множник, мінімальна маржа, закінче�
   assert.equal(retail(330.15, pricing), 499);
   assert.equal(retail(83.7, pricing), 239);
   assert.equal(retail(832.35, pricing), 1249);
+  assert.equal(retail(349 * 1.1 / 1.1, pricing), 529);
+  for (let d = 100; d < 3000; d++) for (const m of [5, 7, 10, 15]) assert.equal(retail(d * (1 + m / 100) / (1 + m / 100), pricing), retail(d, pricing));
 });
 test('читає ціну, наявність і лише фото з dropt.in.ua', () => {
   assert.deepEqual(feed.get('A'), { price: 330.15, available: true, images: ['https://dropt.in.ua/image/a.webp'] });
@@ -62,7 +64,8 @@ test('кожен файл магазину на сторінках має вер
 test('помічник: умови, пошук, межі ціни й чесна відмова', async () => {
   const { answer, limits } = await import('../assets/bot.mjs'), { readJson } = await import('./lib.mjs');
   const cur = readJson('data/curated.json');
-  const goods = readJson('data/stock.json').items.map(i => ({ k: i.sku, p: i.price, a: true, t: cur[i.sku].title, d: cur[i.sku].text, s: cur[i.sku].specs, c: cur[i.sku].cat }));
+  // Ціни вигадані: зміна справжніх цін не має зупиняти автооновлення
+  const goods = Object.entries(cur).map(([k, c], n) => ({ k, p: 300 + n % 8 * 100, a: true, t: c.title, d: c.text, s: c.specs, c: c.cat }));
   const ask = q => answer(q, { goods }), first = q => ask(q).items?.[0]?.k;
   assert.equal(ask('скільки коштує доставка').id, 'delivery');
   assert.equal(ask('можна оплатити карткою?').id, 'pay');
@@ -74,4 +77,18 @@ test('помічник: умови, пошук, межі ціни й чесна 
   assert.deepEqual([limits('від 1 000 до 2000'), limits('до 1 тис'), limits('щось за 500 грн')], [{ min: 1000, max: 2000 }, { min: 0, max: 1000 }, { min: 0, max: 500 }]);
   assert.ok(ask('телевізор').human && !ask('телевізор').items);
   assert.equal(answer('болгарка', { goods: goods.map(g => ({ ...g, a: false })) }).items, undefined);
+});
+test('на сторінках ціни лише зі stock.json, а без продавця магазин не відкрити', async () => {
+  const { readJson } = await import('./lib.mjs'), fs = await import('node:fs'), { root } = await import('./lib.mjs');
+  const html = fs.readFileSync(root + 'index.html', 'utf8'), shop = JSON.parse(html.match(/window\.SHOP=(\{.*?\})<\/script>/)[1]);
+  for (const i of readJson('data/stock.json').items) if (shop.items[i.sku]) assert.equal(shop.items[i.sku].p, i.price, i.sku);
+  const cfg = readJson('config.json');
+  assert.ok(!cfg.live || cfg.seller);
+});
+test('помічник: немає товарів у наявності й чужа історія', async () => {
+  const { answer, past } = await import('../assets/bot.mjs');
+  assert.doesNotMatch(answer('що до 500 грн', { goods: [] }).text, /Infinity/);
+  assert.deepEqual(past({ a: 1 }), []);
+  const [m] = past([{ text: 'x', links: [['a', 'javascript:1'], ['b', 'umovy/index.html']], skus: [5, '59978'], cat: '../x' }, { text: 7 }, null]);
+  assert.deepEqual([m.links, m.skus, m.cat], [[['b', 'umovy/index.html']], ['59978'], undefined]);
 });

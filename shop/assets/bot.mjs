@@ -95,6 +95,7 @@ export function answer(q, { goods, live = false, sku = null }) {
   }
   if (best.length) return { text: 'Можливо, підійде щось із цього:', items: order(best).slice(0, 4) };
   if (has(ws, ['подар']) && !priced) return { text: 'Для кого подарунок?', chips: ['Подарунок татові', 'Подарунок мамі', 'Подарунок дитині'] };
+  if ((cheap || priced) && !ok.length) return { text: 'Зараз жодного товару немає в наявності. Напишіть нам, і ми підкажемо, коли з’явиться.', human: true };
   if (cheap || priced) {
     const list = ok.filter(fits).sort((a, b) => (cheap || max === Infinity ? a.p - b.p : b.p - a.p));
     // По одному товару з розділу, щоб вибір був різним
@@ -103,6 +104,16 @@ export function answer(q, { goods, live = false, sku = null }) {
   }
   if (has(ws, ['порад', 'підкаж', 'посовет', 'обрат', 'вибрат', 'цікав'])) return { text: 'Для кого або для чого шукаєте?', chips: ['Подарунок татові', 'Для кухні', 'В авто', 'Для кота'] };
   return { text: 'На це готової відповіді в мене немає. Спробуйте назвати річ простіше, наприклад «колонка», або напишіть нам.', human: true, chips: ['Доставка', 'Оплата', 'Що до 500 грн?'] };
+}
+
+// Сховище браузера спільне з іншими сторінками домену: з історії беремо лише те, що міг записати сам помічник
+export function past(list) {
+  const str = (s, n = 1000) => (typeof s === 'string' && s.length <= n ? s : undefined), arr = (l, ok) => (Array.isArray(l) ? l.filter(ok).slice(0, 8) : undefined);
+  return (Array.isArray(list) ? list : []).filter(m => m && str(m.text)).slice(-20).map(m => ({
+    text: m.text, me: m.me === true, human: m.human === true, cart: m.cart === true, cat: /^[a-z]+$/.test(str(m.cat, 30) ?? '') ? m.cat : undefined,
+    skus: arr(m.skus, k => /^\w{1,20}$/.test(str(k) ?? '')), chips: arr(m.chips, c => str(c, 120)),
+    links: arr(m.links, l => Array.isArray(l) && str(l[0], 60) && /^[a-z]+\/index\.html$/.test(str(l[1], 60) ?? '')),
+  }));
 }
 
 if (typeof document !== 'undefined') start();
@@ -114,14 +125,14 @@ function start() {
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const money = n => n.toLocaleString('uk-UA') + '\u00a0грн';
   let goods, talk = [];
-  try { talk = JSON.parse(sessionStorage.getItem('dstore-bot')) ?? []; } catch {}
+  try { talk = past(JSON.parse(sessionStorage.getItem('dstore-bot'))); } catch {}
   const keep = () => { try { sessionStorage.setItem('dstore-bot', JSON.stringify(talk.slice(-20))); } catch {} };
-  const load = () => goods ??= fetch(box.dataset.goods).then(r => r.json()).then(l => l.map(g => ({ ...g, ...{ t: items[g.k].t, p: items[g.k].p, a: items[g.k].a } })));
+  const load = () => goods ??= fetch(box.dataset.goods).then(r => r.json()).then(l => l.filter(g => Object.hasOwn(items, g.k)).map(g => ({ ...g, ...{ t: items[g.k].t, p: items[g.k].p, a: items[g.k].a } })));
 
   function bubble(m) {
     if (m.me) return el('p', { className: 'me', textContent: m.text });
     const kids = [el('p', { textContent: m.text })];
-    const list = (m.skus ?? []).filter(k => items[k]);
+    const list = (m.skus ?? []).filter(k => Object.hasOwn(items, k));
     if (list.length) kids.push(el('ul', {}, ...list.map(k => {
       const g = items[k], add = el('button', { type: 'button', className: 'btn', textContent: 'У кошик', ariaLabel: `Додати в кошик: ${g.t}` }); add.dataset.add = k;
       return el('li', {}, el('a', { href: `${up}p/${k}/index.html` }, el('img', { src: g.i, alt: '', width: 64, height: 64, loading: 'lazy' }), el('span', {}, g.t, el('b', { textContent: money(g.p) }))), g.a ? add : '');
@@ -148,19 +159,27 @@ function start() {
     put({ text: r.text, skus: r.items?.map(g => g.k), chips: r.chips, cat: r.cat, links: r.links, cart: r.cart, human: r.human });
   }
 
+  // На телефоні помічник займає майже весь екран: решта сторінки не приймає ні фокус, ні дотики
+  const phone = matchMedia('(max-width:640px)');
+  function lock() {
+    const on = phone.matches && !panel.hidden;
+    for (const n of document.body.children) if (n !== box && !n.matches('dialog,.toast,script')) n.inert = on;
+    panel.toggleAttribute('aria-modal', on); if (on) panel.setAttribute('aria-modal', 'true');
+  }
+  phone.addEventListener('change', lock);
   let from = open;
   function show(on) {
     if (on && !log.childElementCount) {
       if (talk.length) { for (const m of talk) log.append(bubble(m)); chips(talk.at(-1).chips); requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; }); }
       else put({ text: sku && items[sku] ? `Вітаю! Розповісти про «${items[sku].t}» чи допомогти з іншим?` : 'Вітаю! Допоможу знайти річ або розповім про доставку й оплату. Що шукаєте?', chips: sku ? ['Розкажи про цей товар', 'Доставка', 'Оплата', 'Повернення'] : ['Подарунок татові', 'Що до 500 грн?', 'Для дачі', 'Доставка', 'Оплата'] });
     }
-    panel.hidden = !on; box.classList.toggle('on', on); open.setAttribute('aria-expanded', on);
+    panel.hidden = !on; box.classList.toggle('on', on); open.setAttribute('aria-expanded', on); lock();
     if (on) { load().catch(() => { goods = null; }); if (matchMedia('(hover: hover)').matches) form.q.focus(); else panel.focus(); } else from.focus();
   }
   open.onclick = () => { from = open; show(panel.hidden); };
   box.querySelector('.bot-close').onclick = () => show(false);
   panel.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); show(false); } });
   form.onsubmit = e => { e.preventDefault(); const q = form.q.value.trim(); if (!q) return; form.q.value = ''; ask(q); };
-  document.addEventListener('click', e => { const b = e.target.closest('[data-open-bot]'); if (b) { from = b; show(true); } });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-open-bot]'); if (b) { from = b; show(true); } else if (phone.matches && !panel.hidden && (e.target === document.body || e.target === document.documentElement)) show(false); });
   box.hidden = false;
 }
