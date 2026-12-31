@@ -42,6 +42,7 @@ function doPost(e) {
 
 function accept_(o) {
   if (!o || typeof o !== 'object' || o.site) throw 'bad'; // поле site людина не бачить, його заповнюють лише боти
+  if (!(Number(o.ms) > 4000)) throw 'bad'; // форму не заповнити швидше, ніж за кілька секунд після відкриття сторінки
   var t = function (v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max); };
   var d = { id: t(o.id, 24), last: t(o.last, 40), first: t(o.first, 40), phone: t(o.phone, 13), post: t(o.post, 3), city: t(o.city, 80), branch: t(o.branch, 60), note: t(o.note, 300), from: t(o.from, 60) };
   if (!/^D-[A-Z0-9-]{6,22}$/.test(d.id) || !d.last || !d.first || !/^\+380[3-9]\d{8}$/.test(d.phone) || !Object.prototype.hasOwnProperty.call(POST, d.post) || !d.city || !d.branch || o.consent !== true) throw 'bad';
@@ -63,8 +64,9 @@ function accept_(o) {
   var row, count, orders = sheet_(ORDERS), now = Utilities.formatDate(new Date(), 'Europe/Kyiv', 'dd.MM.yyyy HH:mm');
   try {
     // Повторне надсилання того самого замовлення (наприклад, зник зв'язок) не створює другого рядка
-    if (find_(orders, d.id)) return { ok: true, id: d.id, total: total };
-    limit_('p' + d.phone, 3, 600); limit_('all', 60, 3600);
+    var had = find_(orders, d.id);
+    if (had) { if (orders.getRange(had, 6).getDisplayValues()[0][0] !== lines.join('\n')) throw 'changed'; return { ok: true, id: d.id, total: total }; }
+    limit_('p' + d.phone, 3, 600); limit_('all', 200, 3600);
     orders.appendRow([d.id, now, d.last, d.first, d.phone, lines.join('\n'), total, POST[d.post], d.city, d.branch, d.note, d.from, 'Так, ' + now, 'Нове', ''].map(cell_));
     row = orders.getLastRow();
     count = buyer_(d, lines, total, now);
@@ -112,7 +114,7 @@ function stock_() {
   var c = CacheService.getScriptCache(), saved = c.get('stock'); if (saved) return JSON.parse(saved);
   var get = function (f) { return JSON.parse(UrlFetchApp.fetch(SHOP + 'data/' + f + '?t=' + Date.now()).getContentText()); };
   var names = get('curated.json'), out = {};
-  get('stock.json').items.forEach(function (i) { if (names[i.sku]) out[i.sku] = { p: i.price, a: i.available, t: names[i.sku].title }; });
+  get('stock.json').items.forEach(function (i) { if (names[i.sku] && i.images && i.images.length) out[i.sku] = { p: i.price, a: i.available, t: names[i.sku].title }; });
   c.put('stock', JSON.stringify(out), 120);
   return out;
 }

@@ -71,7 +71,11 @@ test('помічник: умови, пошук, межі ціни й чесна 
   assert.equal(ask('можна оплатити карткою?').id, 'pay');
   assert.equal(ask('де моє замовлення').id, 'track');
   assert.equal(first('скільки коштує пила'), '59978');
-  assert.equal(first('болгарка'), '59995');
+  // Болгарок у каталозі кілька: перший результат має бути саме болгаркою
+  assert.match(cur[first('болгарка')].title, /болгарк/i);
+  assert.ok(ask('потрібно для ремонту').items.every(g => g.c === 'remont'));
+  assert.notEqual(ask('трекінгова палиця').id, 'track'); assert.ok(!ask('лежак зі штучного хутра').human);
+  assert.deepEqual(limits('до 1,5 тис'), { min: 0, max: 1500 });
   assert.ok(ask('щось для кота').items.every(g => g.c === 'tvaryny'));
   assert.ok(ask('подарунок татові до 700').items.every(g => g.p <= 700));
   assert.deepEqual([limits('від 1 000 до 2000'), limits('до 1 тис'), limits('щось за 500 грн')], [{ min: 1000, max: 2000 }, { min: 0, max: 1000 }, { min: 0, max: 500 }]);
@@ -80,8 +84,9 @@ test('помічник: умови, пошук, межі ціни й чесна 
 });
 test('на сторінках ціни лише зі stock.json, а без продавця магазин не відкрити', async () => {
   const { readJson } = await import('./lib.mjs'), fs = await import('node:fs'), { root } = await import('./lib.mjs');
-  const html = fs.readFileSync(root + 'index.html', 'utf8'), shop = JSON.parse(html.match(/window\.SHOP=(\{.*?\})<\/script>/)[1]);
-  for (const i of readJson('data/stock.json').items) if (shop.items[i.sku]) assert.equal(shop.items[i.sku].p, i.price, i.sku);
+  const shop = { items: JSON.parse(fs.readFileSync(root + 'assets/items.js', 'utf8').match(/window\.SHOP\.items=(\{.*\})/)[1]) };
+  assert.ok(!/"p":/.test(fs.readFileSync(root + 'index.html', 'utf8'))); // ціни лише в одному файлі, який браузер кешує
+  for (const i of readJson('data/stock.json').items) assert.equal(shop.items[i.sku].p, i.price, i.sku);
   const cfg = readJson('config.json');
   assert.ok(!cfg.live || cfg.seller);
 });
@@ -110,12 +115,13 @@ async function server() {
     UrlFetchApp: { fetch: (u, o) => { let text; if (/telegram/.test(u)) { if (net.telegram) sent.push(JSON.parse(o.payload)); text = JSON.stringify({ ok: net.telegram, description: 'x' }); } else text = fs.readFileSync(root + 'data/' + u.match(/data\/([\w.]+)/)[1], 'utf8'); return { getContentText: () => text }; } } });
   vm.runInContext(fs.readFileSync(root + 'server/Code.gs', 'utf8'), ctx);
   const { readJson } = await import('./lib.mjs'), item = readJson('data/stock.json').items.find(i => i.available);
-  const base = { id: 'D-0101-ABCD', last: 'Шевченко', first: 'Олена', phone: '+380671234567', post: 'np', city: 'Київ', branch: '12', consent: true, items: [{ k: item?.sku, n: 2 }], total: item?.price * 2 };
+  const base = { id: 'D-0101-ABCD', last: 'Шевченко', first: 'Олена', phone: '+380671234567', post: 'np', city: 'Київ', branch: '12', consent: true, ms: 60000, items: [{ k: item?.sku, n: 2 }], total: item?.price * 2 };
   return { books, sent, net, item, base, post: o => ctx.doPost({ postData: { contents: JSON.stringify({ ...base, ...o }) } }) };
 }
 test('замовлення: таблиця, база покупців, Telegram і повторне надсилання', async t => {
   const s = await server(); if (!s.item) return t.skip('немає товарів у наявності');
-  assert.equal(s.post({}).ok, true); assert.equal(s.post({}).ok, true); // та сама спроба двічі
+  const first = s.post({}); assert.equal(first.ok, true, first.error); assert.equal(s.post({}).ok, true); // та сама спроба двічі
+  assert.equal(s.post({ items: [{ k: s.item.sku, n: 3 }], total: s.item.price * 3 }).error, 'changed'); // той самий номер з іншим кошиком не підміняє записане
   assert.equal(s.books['Замовлення'].rows.length, 2); assert.equal(s.sent.length, 1);
   assert.match(s.sent[0].text, /Шевченко Олена[^]*Новий покупець/);
   assert.equal(s.post({ id: 'D-0101-EFGH' }).ok, true);
@@ -126,7 +132,7 @@ test('замовлення: таблиця, база покупців, Telegram 
 test('замовлення: чужа ціна, відсутня згода, формули, спам і збій Telegram', async t => {
   const s = await server(); if (!s.item) return t.skip('немає товарів у наявності');
   assert.equal(s.post({ total: 1 }).error, 'price');
-  for (const bad of [{ consent: false }, { phone: '123' }, { items: [] }, { items: [{ k: '__proto__', n: 1 }] }, { items: [{ k: s.item.sku, n: -1 }] }, { site: 'x' }, { post: 'constructor' }]) assert.equal(s.post(bad).error, 'bad');
+  for (const bad of [{ consent: false }, { phone: '123' }, { items: [] }, { items: [{ k: '__proto__', n: 1 }] }, { items: [{ k: s.item.sku, n: -1 }] }, { site: 'x' }, { post: 'constructor' }, { ms: 900 }, { ms: undefined }]) assert.equal(s.post(bad).error, 'bad');
   s.net.telegram = false;
   assert.equal(s.post({ last: '=IMPORTXML("x")' }).ok, true);
   assert.equal(s.books['Замовлення'].raw[1][2][0], "'"); assert.equal(s.books['Замовлення'].rows[1].at(-1), 'НЕ надіслано');

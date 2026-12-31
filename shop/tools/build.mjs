@@ -28,11 +28,10 @@ function page({ title, description, path, image, up, body, home = false, sku = n
   const url = cfg.baseUrl + path, head = headScript(home);
   const data = `window.SHOP=${JSON.stringify({
     up, live: cfg.live, telegram: cfg.telegram, sku, ...(path === 'zamovlennia/' ? { orders: cfg.ordersUrl } : {}),
-    items: Object.fromEntries(items.map(i => [i.sku, { t: i.title, p: i.price, a: i.available, i: sized(i.images[0], 300) }])),
   }).replace(/</g, '\\u003c')}`;
   // Браузер виконає лише ці два вбудовані скрипти та файли магазину; чужий код, стилі й рамки заборонено
   const sha = s => `'sha256-${createHash('sha256').update(s).digest('base64')}'`;
-  const csp = `default-src 'none'; script-src 'self' 'wasm-unsafe-eval' ${sha(head)} ${sha(data)}; style-src 'self'; img-src 'self' https://dropt.in.ua; font-src 'self'; connect-src 'self'${path === 'zamovlennia/' ? ' https://script.google.com https://script.googleusercontent.com' : ''}; base-uri 'none'; form-action 'none'`;
+  const csp = `default-src 'none'; script-src 'self'${home ? " 'wasm-unsafe-eval'" : ''} ${sha(head)} ${sha(data)}; style-src 'self'; img-src 'self' https://dropt.in.ua; font-src 'self'; connect-src 'self'${path === 'zamovlennia/' ? ' https://script.google.com https://script.googleusercontent.com' : ''}; base-uri 'none'; form-action 'none'`;
   return `<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -50,8 +49,11 @@ ${hide ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href=
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(image)}">
 <meta name="theme-color" content="#0a1130">
-<link rel="icon" type="image/webp" href="${up}assets/3d/box.webp">
+<link rel="icon" type="image/svg+xml" href="${up}assets/icon.svg">
+<link rel="apple-touch-icon" href="${up}assets/icon-180.png">
+<link rel="preconnect" href="https://dropt.in.ua">
 <link rel="preload" href="${up}assets/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${up}assets/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/shop.css">
 <script>${head}</script>
 </head>
@@ -87,6 +89,7 @@ ${body}
   <button type="button" class="bot-open" aria-expanded="false" aria-controls="bot-panel" aria-label="Помічник"><img src="${up}assets/3d/bot.webp" alt="" width="320" height="320"></button>
 </div>
 <script>${data}</script>
+<script src="${up}assets/items.js" defer></script>
 <script src="${up}assets/shop.js" defer${path === 'katalog/' ? ' blocking="render"' : ''}></script>
 <script type="module" src="${up}assets/bot.mjs"></script>
 </body>
@@ -111,8 +114,8 @@ for(const [n,v] of [['x',o[0]],['y',o[1]],['cy',o[1]+off],['r',o[2]],['big',R]])
 if(k){d.classList.add(k);e.viewTransition.finished.finally(()=>d.classList.remove(k))}let s;try{s=navigation.activation.from.url.match(/\\/p\\/(\\w+)\\//)}catch(x){}const c=s&&!document.querySelector('.big')&&document.querySelector('.cell[data-sku="'+s[1]+'"] .photo');if(c){c.style.viewTransitionName='photo';e.viewTransition.finished.then(()=>c.style.viewTransitionName='')}})})()`;
 }
 
-const card = (i, up) => `<li class="cell" data-sku="${esc(i.sku)}" data-cat="${esc(i.cat)}" data-price="${i.price}" data-text="${esc((i.title + ' ' + i.text).toLowerCase())}">
-  <a class="photo" href="${up}p/${esc(i.sku)}/index.html">${img(i.images[0], i.title, '(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px')}</a>
+const card = (i, up, first = false) => `<li class="cell" data-sku="${esc(i.sku)}" data-cat="${esc(i.cat)}" data-price="${i.price}" data-text="${esc([i.title, i.text, cfg.categories.find(c => c.id === i.cat)?.title ?? '', i.sku].join(' ').toLowerCase())}">
+  <a class="photo" href="${up}p/${esc(i.sku)}/index.html">${img(i.images[0], i.title, '(max-width:640px) 50vw, (max-width:1000px) 33vw, 290px', first ? 'decoding="async"' : 'loading="lazy" decoding="async"')}</a>
   <div class="edge">
     <h3><a href="${up}p/${esc(i.sku)}/index.html">${esc(i.title)}</a></h3>
     <span class="price">${money(i.price)}</span>
@@ -135,6 +138,7 @@ const hot = [...cfg.hot.map(k => items.find(i => i.sku === k)), ...items].filter
 fs.rmSync(root + 'p', { recursive: true, force: true });
 
 // Описи для помічника: ціни та наявність він бере зі сторінки
+write('assets/items.js', `window.SHOP.items=${JSON.stringify(Object.fromEntries(items.map(i => [i.sku, { t: i.title, p: i.price, a: i.available, i: sized(i.images[0], 300) }]))).replace(/</g, '\\u003c')}\n`);
 write('assets/catalog.json', JSON.stringify(items.map(i => ({ k: i.sku, c: i.cat, d: i.text, s: i.specs }))) + '\n');
 
 write('index.html', page({
@@ -144,7 +148,7 @@ write('index.html', page({
   body: `<section class="hero">
   <div class="stage" data-scene="assets/scene.js" data-model="assets/3d/d-store.glb" data-small="assets/3d/d-store-s.glb"><div class="word"><img src="assets/3d/word.webp" width="1000" height="220" alt=""></div>
   <h1>Корисні речі для дому, авто й відпочинку</h1>
-  <ul class="balls">${cats.map(c => `<li><a class="ball" href="katalog/index.html?cat=${esc(c.id)}" data-pick="${esc(c.id)}"><img src="assets/3d/${esc(c.id)}.webp" alt="" width="420" height="420"><span>${esc(c.title)}</span></a></li>`).join('')}</ul></div>
+  <ul class="balls">${cats.map(c => `<li><a class="ball${c.model === false ? ' flat' : ''}" href="katalog/index.html?cat=${esc(c.id)}" data-pick="${esc(c.id)}"><img src="assets/3d/${esc(c.id)}.webp" alt="" width="420" height="420"><span>${esc(c.title)}</span></a></li>`).join('')}</ul></div>
   <button type="button" class="skip-intro" data-skip>Пропустити</button>
 </section>
 <section class="wrap hot" aria-labelledby="hot"><div class="kt"><h2 id="hot">Гарячі пропозиції</h2><a class="more" href="katalog/index.html">Увесь каталог</a></div>
@@ -159,10 +163,10 @@ ${hot.map(i => card(i, '')).join('\n')}
 </section>`,
 }));
 
-const group = c => { const l = items.filter(i => i.cat === c.id); return `<section class="group" id="${esc(c.id)}" data-group="${esc(c.id)}" aria-labelledby="g-${esc(c.id)}">
+const group = (c, n) => { const l = items.filter(i => i.cat === c.id); return `<section class="group" id="${esc(c.id)}" data-group="${esc(c.id)}" aria-labelledby="g-${esc(c.id)}">
   <h2 id="g-${esc(c.id)}"><img src="../assets/3d/${esc(c.id)}.webp" alt="" width="420" height="420">${esc(c.title)}</h2>
   <ul class="goods">
-${l.map(i => card(i, '../')).join('\n')}
+${l.map((i, k) => card(i, '../', n === 0 && k < 4)).join('\n')}
   </ul></section>`; };
 write('katalog/index.html', page({
   title: `Каталог | ${cfg.name}`, description: `${cats.map(c => c.title).join(', ')}. Оплата при отриманні, доставка по Україні.`,
@@ -179,6 +183,7 @@ ${cats.map(group).join('\n')}
 }));
 
 for (const i of items) {
+  if (!/^\w{1,20}$/.test(i.sku)) throw new Error(`Артикул ${i.sku} не підходить для адреси сторінки.`);
   const cat = cats.find(c => c.id === i.cat);
   const near = items.filter(x => x.cat === i.cat && x !== i).slice(0, 4);
   write(`p/${i.sku}/index.html`, page({
@@ -231,7 +236,7 @@ write('zamovlennia/index.html', page({
     <div class="picks two">${pick('pay', 'cod', 'При отриманні', 'Платите, коли забираєте посилку', 'checked')}${pick('pay', 'card', 'Карткою онлайн', 'Ще не підключено', 'disabled')}</div>
     <label>Коментар, якщо потрібно<textarea name="note" rows="2" maxlength="300"></textarea></label>
   </fieldset>
-  <label class="agree"><input type="checkbox" name="agree" required><span>Погоджуюся, щоб магазин обробляв мої дані для замовлення, як описано в розділі <a href="../umovy/index.html#dani" target="_blank">«Ваші дані»</a>.</span></label>
+  <label class="agree"><input type="checkbox" name="agree" required><span>Погоджуюся, щоб магазин обробляв мої дані для замовлення, як описано в розділі <a href="../umovy/index.html#dani" target="_blank" rel="noopener">«Ваші дані»</a>.</span></label>
   <button class="btn big-btn">${cfg.live ? 'Замовити' : 'Показати приклад замовлення'}</button>
   <p class="err" role="alert" data-fail hidden></p>
   <p class="small">${cfg.live ? 'Без передоплати. Ми зв’яжемося з вами й підтвердимо замовлення.' : 'Магазин ще не відкрито: ви побачите приклад, він нікуди не надсилається.'} <a href="../umovy/index.html">Умови</a></p>
