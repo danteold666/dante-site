@@ -83,7 +83,7 @@ const bag = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5
 
 // Виконується до першого показу сторінки: відкриття один раз за візит і фото, що перелітає між сторінками
 function headScript(home) {
-  return `(()=>{const d=document.documentElement;d.classList.add('js');${home ? `try{if(!sessionStorage.dstore&&!location.hash&&!location.search.includes('cat=')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.dstore=1;d.classList.add('intro');setTimeout(()=>d.classList.remove('intro'),4000)}}catch(e){}` : ''}
+  return `(()=>{const d=document.documentElement;d.classList.add('js');addEventListener('click',e=>{if(e.target.closest?.('[data-skip]'))d.classList.remove('intro')});${home ? `try{if(!sessionStorage.dstore&&!location.hash&&!location.search.includes('cat=')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.dstore=1;d.classList.add('intro');setTimeout(()=>d.classList.remove('intro'),4000)}}catch(e){}` : ''}
 addEventListener('pagereveal',e=>{if(!e.viewTransition)return;d.classList.remove('intro');let s;try{s=navigation.activation.from.url.match(/\\/p\\/(\\w+)\\//)}catch(x){}const c=s&&!document.querySelector('.big')&&document.querySelector('.cell[data-sku="'+s[1]+'"] .photo');if(c){c.style.viewTransitionName='photo';e.viewTransition.finished.then(()=>c.style.viewTransitionName='')}})})()`;
 }
 
@@ -113,10 +113,10 @@ write('index.html', page({
   path: '', image: new URL('../media/og-shop.jpg', cfg.baseUrl).href, up: '', home: true,
   body: `<section class="hero">
   <div class="stage" data-model="assets/3d/d-store.glb"><div class="word"><img src="assets/3d/word.webp" width="1000" height="220" alt=""></div>
+  <h1>Корисні речі для дому, авто й відпочинку</h1>
   <ul class="balls">${cats.map(c => `<li><a class="ball" href="?cat=${esc(c.id)}#katalog" data-pick="${esc(c.id)}"><img src="assets/3d/${esc(c.id)}.webp" alt="" width="420" height="420"><span>${esc(c.title)}</span></a></li>`).join('')}</ul></div>
   <button type="button" class="skip-intro" data-skip>Пропустити</button>
-  <div class="wrap say"><h1>Корисні речі для дому, авто й відпочинку</h1>
-  <p>Оберіть річ, замовте за хвилину й заплатіть, коли заберете посилку.</p>
+  <div class="wrap say"><p>Оберіть річ, замовте за хвилину й заплатіть, коли заберете посилку.</p>
   <a class="btn big-btn" href="#katalog">Обрати товар</a></div>
 </section>
 <div class="tape" aria-hidden="true"><div>${('<span>Оплата при отриманні</span><i></i><span>Нова пошта й Укрпошта</span><i></i><span>14 днів на повернення</span><i></i>').repeat(6)}</div></div>
@@ -125,6 +125,7 @@ write('index.html', page({
   <form class="find" role="search"><label>Пошук<input type="search" name="q" autocomplete="off"></label>
   <label>Порядок<select name="sort"><option value="">Наш вибір</option><option value="up">Спочатку дешевші</option><option value="down">Спочатку дорожчі</option></select></label></form></div>
   <div class="cats" role="group" aria-label="Категорії"><button type="button" data-cat-btn="" aria-pressed="true">Усі</button>${cats.map(c => `<button type="button" data-cat-btn="${esc(c.id)}" aria-pressed="false"><img src="assets/3d/${esc(c.id)}.webp" alt="" width="420" height="420" loading="lazy">${esc(c.title)}</button>`).join('')}</div>
+  <p class="sr" role="status" data-found></p>
   <p class="none" hidden>Нічого не знайшлося. Спробуйте коротше слово або <button type="button" data-reset>покажіть усі товари</button>.</p>
   <ul class="goods">
 ${items.map(i => card(i, '')).join('\n')}

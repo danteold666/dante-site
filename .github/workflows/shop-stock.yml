@@ -29,7 +29,8 @@ jobs:
           git add shop
           if ! git diff --cached --quiet; then
             git commit -m "Update shop prices and stock"
-            git push
+            # Якщо main змінився під час роботи, накладаємо оновлення поверх
+            git push || { git pull --rebase && git push; }
             # Коміт від GITHUB_TOKEN сам не запускає GitHub Pages
             gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
           fi

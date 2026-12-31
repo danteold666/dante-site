@@ -9,7 +9,7 @@ const feed = parseFeed(`<offers>
 <offer id="1" available="true"><price>330.15</price><vendorCode>A</vendorCode><picture>https://dropt.in.ua/image/a.webp</picture><picture>https://evil.ua/image/b.webp</picture><picture>javascript:1</picture></offer>
 <offer id="B" available="false"><price>100</price></offer>
 <offer id="3" available="true"><price>100</price><vendorCode><![CDATA[C]]></vendorCode><quantity_in_stock>0</quantity_in_stock></offer>
-<offer id="4"><price>0.00</price><vendorCode>D</vendorCode></offer></offers>`);
+<offer id="4"><price>0.00</price><vendorCode>D</vendorCode></offer></offers></yml_catalog>`);
 
 test('ціна: множник, мінімальна маржа, закінчення на 9', () => {
   assert.equal(retail(330.15, pricing), 499);
@@ -38,6 +38,12 @@ test('ручна ціна нижча за закупівлю не діє', () =>
 test('підозріло дешевий товар не продається', () => {
   const [a] = merge({ items: [{ sku: 'A', price: 2000, available: true, images: [] }] }, feed, { A: {} }, pricing);
   assert.deepEqual([a.price, a.available], [2000, false]);
+});
+test('обірваний файл не приймається', () => assert.throws(() => parseFeed('<offers><offer id="1" available="true"><price>1</price></offer>')));
+test('стрибок ціни вгору теж зупиняє продаж, а ручна ціна його повертає', () => {
+  const stock = { items: [{ sku: 'A', price: 100, available: true, images: [] }] };
+  assert.equal(merge(stock, feed, { A: {} }, pricing)[0].available, false);
+  assert.deepEqual(merge(stock, feed, { A: { price: 459 } }, pricing).map(i => [i.price, i.available]), [[459, true]]);
 });
 test('відомі фото лишаються зі старими адресами', () => {
   const b = 'https://dropt.in.ua/image/';

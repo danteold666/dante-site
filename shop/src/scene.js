@@ -89,7 +89,7 @@ async function start() {
     if (calm || shown) frame(); // зміна розміру очищує полотно, тому малюємо одразу
   }
 
-  const intro = root.classList.contains('intro') && !calm, at = intro ? { word: .35, balls: .95, ui: 2.1 } : { word: -9, balls: -.1, ui: 0 };
+  const intro = root.classList.contains('intro') && !calm, at = intro ? { word: .35, balls: .95, ui: 2.1 } : { word: -9, balls: -9, ui: 0 };
   const clock = new Timer(); let t = calm ? 99 : 0, mx = 0, my = 0, ex = 0, ey = 0;
 
   // Поштовх: рух миші чи пальця відносить кулю, пружина повертає її на місце, а сусідні кулі відштовхуються.
