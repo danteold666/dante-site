@@ -6,7 +6,12 @@ import { root, readJson } from './lib.mjs';
 const cfg = readJson('config.json');
 const curated = readJson('data/curated.json');
 const stock = readJson('data/stock.json');
-const all = stock.items.filter(i => curated[i.sku] && i.images.length).map(i => ({ ...i, ...curated[i.sku] }));
+// Без даних продавця приймати замовлення не можна
+if (cfg.live && !cfg.seller) throw new Error('live: true, але seller порожній. Заповніть дані продавця у config.json.');
+if (cfg.live && !cfg.ordersUrl) throw new Error('live: true, але ordersUrl порожній. Підключіть приймання замовлень: shop/server/README.md');
+if (cfg.ordersUrl && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.ordersUrl)) throw new Error('ordersUrl має бути адресою веб-застосунку Google Apps Script, що закінчується на /exec.');
+// Ціна лише зі stock.json: там імпорт уже перевірив, що ручна ціна не нижча за закупівлю
+const all = stock.items.filter(i => curated[i.sku] && i.images.length).map(i => ({ ...curated[i.sku], ...i }));
 // Перемішуємо категорії по колу, щоб у каталозі поруч стояли різні речі
 const shelf = cfg.categories.map(c => all.filter(i => i.cat === c.id));
 const items = Array.from({ length: Math.max(...shelf.map(s => s.length)) }, (_, n) => shelf.flatMap(s => s[n] ?? [])).flat();
@@ -22,18 +27,18 @@ const img = (u, alt, sizes, attrs = 'loading="lazy"') =>
 function page({ title, description, path, image, up, body, home = false, sku = null, hide = false }) {
   const url = cfg.baseUrl + path, head = headScript(home);
   const data = `window.SHOP=${JSON.stringify({
-    up, live: cfg.live, telegram: cfg.telegram, sku,
+    up, live: cfg.live, telegram: cfg.telegram, sku, ...(path === 'zamovlennia/' ? { orders: cfg.ordersUrl } : {}),
     items: Object.fromEntries(items.map(i => [i.sku, { t: i.title, p: i.price, a: i.available, i: sized(i.images[0], 300) }])),
   }).replace(/</g, '\\u003c')}`;
   // Браузер виконає лише ці два вбудовані скрипти та файли магазину; чужий код, стилі й рамки заборонено
   const sha = s => `'sha256-${createHash('sha256').update(s).digest('base64')}'`;
-  const csp = `default-src 'none'; script-src 'self' 'wasm-unsafe-eval' ${sha(head)} ${sha(data)}; style-src 'self'; img-src 'self' https://dropt.in.ua; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'`;
+  const csp = `default-src 'none'; script-src 'self' 'wasm-unsafe-eval' ${sha(head)} ${sha(data)}; style-src 'self'; img-src 'self' https://dropt.in.ua; font-src 'self'; connect-src 'self'${path === 'zamovlennia/' ? ' https://script.google.com https://script.googleusercontent.com' : ''}; base-uri 'none'; form-action 'none'`;
   return `<!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="referrer" content="same-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -71,7 +76,7 @@ ${body}
   <div class="cart-head"><h2 id="cart-title">Кошик</h2><button type="button" class="close" data-close-cart>Закрити</button></div>
   <div data-cart-body data-empty="${up}assets/3d/box.webp"></div>
 </dialog>
-<nav class="tabs" aria-label="Меню внизу екрана">${MENU.map(m => link(m, up, path, true)).join('')}<button type="button" data-open-bot><img src="${up}assets/3d/bot.webp" alt="" width="320" height="320">Помічник</button></nav>
+<nav class="tabs" aria-label="Меню внизу екрана">${MENU.map(m => link(m, up, path, true)).join('')}</nav>
 <p class="toast" role="status" aria-live="polite"></p>
 <div class="bot" data-goods="${up}assets/catalog.json" hidden>
   <section class="bot-panel" id="bot-panel" role="dialog" aria-label="Помічник магазину" tabindex="-1" hidden>
@@ -83,7 +88,7 @@ ${body}
 </div>
 <script>${data}</script>
 <script src="${up}assets/shop.js" defer${path === 'katalog/' ? ' blocking="render"' : ''}></script>
-<script type="module" src="${up}assets/bot.mjs"></script>${home ? '\n<script type="module" src="assets/scene.js"></script>' : ''}
+<script type="module" src="${up}assets/bot.mjs"></script>
 </body>
 </html>
 `;
@@ -95,11 +100,14 @@ const bag = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5
 
 // Виконується до першого показу сторінки: відкриття один раз за візит і фото, що перелітає між сторінками
 function headScript(home) {
-  return `(()=>{const d=document.documentElement;d.classList.add('js');${home ? `if(/[?&]cat=/.test(location.search))location.replace('katalog/index.html'+location.search);` : ''}addEventListener('click',e=>{if(e.target.closest?.('[data-skip]'))d.classList.remove('intro')});${home ? `try{if(!sessionStorage.dstore&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.dstore=1;d.classList.add('intro');setTimeout(()=>d.classList.remove('intro'),4000)}}catch(e){}` : ''}
+  return `(()=>{const d=document.documentElement;d.classList.add('js');try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){d.style.display='none';try{top.location=location.href}catch(x){}}
+const c=navigator.connection||{};if(c.saveData||/2g|3g/.test(c.effectiveType)||navigator.deviceMemory<=2)d.classList.add('lite');${home ? `if(/[?&]cat=/.test(location.search))location.replace('katalog/index.html'+location.search);` : ''}addEventListener('click',e=>{if(e.target.closest?.('[data-skip]'))d.classList.remove('intro')});${home ? `try{if(!sessionStorage.dstore&&!location.hash&&!d.classList.contains('lite')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.dstore=1;d.classList.add('intro');setTimeout(()=>{if(!document.querySelector('.stage.live'))d.classList.remove('intro')},2500);setTimeout(()=>d.classList.remove('intro'),4000)}}catch(e){}` : ''}
 addEventListener('pagereveal',e=>{let o;try{o=JSON.parse(sessionStorage.dive);sessionStorage.removeItem('dive')}catch(x){}
 if(!e.viewTransition)return;d.classList.remove('intro');let k='';
 const rank=u=>/\\/p\\//.test(u)?2:/\\/katalog\\//.test(u)?1:/\\/umovy\\//.test(u)?3:/\\/zamovlennia\\//.test(u)?4:0;
-try{const f=navigation.activation.from.url;if(o){k='dive';d.style.setProperty('--x',o[0]+'%');d.style.setProperty('--y',o[1]+'%')}else if(rank(location.href)<rank(f))k='rev'}catch(x){}
+try{const f=navigation.activation.from.url;if(o&&Date.now()-o[3]<8000&&rank(location.href)===1){k='dive';const m=document.body.appendChild(document.createElement('i'));m.className='lens';
+const off=/Android/.test(navigator.userAgent)?Math.max(0,m.offsetHeight-innerHeight):0,R=Math.hypot(Math.max(o[0],innerWidth-o[0]),Math.max(o[1],innerHeight-o[1]))+off+20;m.classList.add('on');
+for(const [n,v] of [['x',o[0]],['y',o[1]],['cy',o[1]+off],['r',o[2]],['big',R]])d.style.setProperty('--'+n,v+'px');d.style.setProperty('--k',R/o[2]);e.viewTransition.finished.finally(()=>m.remove())}else if(rank(location.href)<rank(f))k='rev'}catch(x){}
 if(k){d.classList.add(k);e.viewTransition.finished.finally(()=>d.classList.remove(k))}let s;try{s=navigation.activation.from.url.match(/\\/p\\/(\\w+)\\//)}catch(x){}const c=s&&!document.querySelector('.big')&&document.querySelector('.cell[data-sku="'+s[1]+'"] .photo');if(c){c.style.viewTransitionName='photo';e.viewTransition.finished.then(()=>c.style.viewTransitionName='')}})})()`;
 }
 
@@ -116,7 +124,7 @@ const card = (i, up) => `<li class="cell" data-sku="${esc(i.sku)}" data-cat="${e
 // Шрифти не чіпаємо: CSS просить їх без версії, і вони не змінюються
 const tag = {};
 const mark = f => tag[f] ??= createHash('sha256').update(fs.readFileSync(root + f)).digest('hex').slice(0, 10);
-const fresh = s => s.replace(/((?:href|src|data-model|data-empty|data-goods)="(?:\.\.\/)*)(assets\/(?!fonts\/)[^"?]+)"/g, (_, a, f) => `${a}${f}?v=${mark(f)}"`);
+const fresh = s => s.replace(/((?:href|src|data-model|data-small|data-scene|data-empty|data-goods)="(?:\.\.\/)*)(assets\/(?!fonts\/)[^"?]+)"/g, (_, a, f) => `${a}${f}?v=${mark(f)}"`);
 
 const write = (p, s) => { fs.mkdirSync((root + p).replace(/[^/]+$/, ''), { recursive: true }); fs.writeFileSync(root + p, fresh(s)); };
 const cats = cfg.categories.filter(c => items.some(i => i.cat === c.id));
@@ -134,7 +142,7 @@ write('index.html', page({
   description: 'Інструменти, речі для авто й туризму, електроніка, світло, товари для кухні, дому, тварин і дітей. Оплата при отриманні, доставка по Україні.',
   path: '', image: new URL('../media/og-shop.jpg', cfg.baseUrl).href, up: '', home: true,
   body: `<section class="hero">
-  <div class="stage" data-model="assets/3d/d-store.glb"><div class="word"><img src="assets/3d/word.webp" width="1000" height="220" alt=""></div>
+  <div class="stage" data-scene="assets/scene.js" data-model="assets/3d/d-store.glb" data-small="assets/3d/d-store-s.glb"><div class="word"><img src="assets/3d/word.webp" width="1000" height="220" alt=""></div>
   <h1>Корисні речі для дому, авто й відпочинку</h1>
   <ul class="balls">${cats.map(c => `<li><a class="ball" href="katalog/index.html?cat=${esc(c.id)}" data-pick="${esc(c.id)}"><img src="assets/3d/${esc(c.id)}.webp" alt="" width="420" height="420"><span>${esc(c.title)}</span></a></li>`).join('')}</ul></div>
   <button type="button" class="skip-intro" data-skip>Пропустити</button>
@@ -146,7 +154,7 @@ ${hot.map(i => card(i, '')).join('\n')}
 </section>
 <div class="tape" aria-hidden="true"><div>${('<span>Оплата при отриманні</span><i></i><span>Нова пошта й Укрпошта</span><i></i><span>14 днів на повернення</span><i></i>').repeat(6)}</div></div>
 <section class="wrap how" aria-labelledby="how"><h2 id="how">Як замовити</h2>
-  <ol class="steps"><li><b>Оформіть замовлення</b>Зберіть кошик, залиште ім’я, телефон і відділення пошти.</li><li><b>Надішліть у Telegram</b>Замовлення відкриється готовим повідомленням, лишиться натиснути «Надіслати».</li><li><b>Заберіть і заплатіть</b>Огляньте посилку у відділенні, а потім оплатіть.</li></ol>
+  <ol class="steps"><li><b>Оформіть замовлення</b>Зберіть кошик, залиште ім’я, телефон і відділення пошти.</li><li><b>Дочекайтеся підтвердження</b>Ми одразу отримаємо замовлення і зв’яжемося з вами.</li><li><b>Заберіть і заплатіть</b>Огляньте посилку у відділенні, а потім оплатіть.</li></ol>
   <p class="end"><a class="btn big-btn" href="katalog/index.html">Обрати товар</a></p>
 </section>`,
 }));
@@ -178,7 +186,7 @@ for (const i of items) {
     path: `p/${i.sku}/`, image: sized(i.images[0], 1000), up: '../../', sku: i.sku,
     body: `<article class="wrap item">
   <div class="show"><div class="big">${img(i.images[0], i.title, '(max-width:860px) 100vw, 600px', 'fetchpriority="high" data-main')}</div>
-  ${i.images.length > 1 ? `<div class="thumbs">${i.images.map((u, n) => `<button type="button" data-full="${esc(sized(u, 1000))}" aria-pressed="${n === 0}" aria-label="Фото ${n + 1}"><img src="${esc(sized(u, 1000))}" width="90" height="90" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div>
+  ${i.images.length > 1 ? `<div class="thumbs">${i.images.map((u, n) => `<button type="button" data-full="${esc(sized(u, 1000))}" aria-pressed="${n === 0}" aria-label="Фото ${n + 1}"><img src="${esc(sized(u, 300))}" width="90" height="90" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div>
   <div class="info"><p class="back"><a href="../../katalog/index.html?cat=${esc(i.cat)}">${esc(cat?.title ?? 'Усі товари')}</a></p>
   <h1>${esc(i.title)}</h1><p class="text">${esc(i.text)}</p>
   <p class="price">${money(i.price)}</p>
@@ -197,7 +205,7 @@ write('umovy/index.html', page({
 <section class="panel"><h2>Доставка</h2><p>Відправляємо Новою поштою (відділення або поштомат) та Укрпоштою по Україні.</p><p>Вартість рахує пошта за своїм тарифом. Точний термін підтвердимо, коли приймемо замовлення.</p></section>
 <section class="panel"><h2>Оплата</h2><p>Без передоплати: платите, коли забираєте посилку. Щоб спершу оглянути річ, оберіть відділення, а не поштомат.</p><p>Пошта може взяти комісію за переказ грошей, її суму покаже перевізник.</p></section>
 <section class="panel"><h2>Повернення</h2><p>Товар належної якості можна повернути протягом 14 днів, не рахуючи дня покупки, якщо ним не користувалися та збереглися упаковка, ярлики й чек. Доставку назад у такому разі оплачує покупець. Деякі товари за законом не повертаються, якщо вони справні.</p><p>Якщо річ прийшла з браком або не та, напишіть нам і додайте фото.</p></section>
-<section class="panel"><h2>Ваші дані</h2><p>Сайт не зберігає ім’я, телефон чи адресу. Вони потрапляють лише в повідомлення, яке ви самі надсилаєте нам у Telegram. Ми передаємо їх постачальнику та пошті, щоб доставити посилку.</p><p>Кошик і розмова з помічником лишаються у вашому браузері.</p></section>
+<section class="panel" id="dani"><h2>Ваші дані</h2><p>Коли ви оформлюєте замовлення, ми отримуємо прізвище, ім’я, телефон, місце доставки й перелік товарів. Вони зберігаються в нашій закритій Google Таблиці та приходять нам у Telegram.</p><p>Дані потрібні, щоб виконати замовлення й давати знижки постійним покупцям. Доставляючи посилку, ми передаємо їх постачальнику та пошті.</p><p>Щоб дізнатися, які дані про вас є, виправити чи видалити їх, <a href="https://t.me/${esc(cfg.telegram)}" target="_blank" rel="noopener">напишіть нам</a>.</p><p>Кошик і розмова з помічником лишаються у вашому браузері. Фото товарів завантажуються із сайту постачальника, тож він бачить технічні дані з’єднання, наприклад IP-адресу.</p></section>
 <section class="seller"><h2>Продавець</h2><p>${cfg.seller ? esc(cfg.seller) : 'Дані продавця з’являться тут до відкриття магазину.'}</p></section>
 <p class="end"><a class="btn big-btn" href="../katalog/index.html">Обрати товар</a></p></article>`,
 }));
@@ -208,7 +216,9 @@ write('zamovlennia/index.html', page({
   body: `<div class="wrap checkout"><h1>Оформлення замовлення</h1>
 <form class="panel" data-checkout novalidate>
   <fieldset><legend><i>1</i>Хто отримає</legend>
-    <label>Ім’я та прізвище<input name="name" autocomplete="name" maxlength="80" required></label>
+    <div class="pair"><label>Прізвище<input name="last" autocomplete="family-name" maxlength="40" required></label>
+    <label>Ім’я<input name="first" autocomplete="given-name" maxlength="40" required></label></div>
+    <input name="site" autocomplete="off" tabindex="-1" aria-hidden="true" hidden>
     <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="067 123 45 67" maxlength="24" required></label>
   </fieldset>
   <fieldset><legend><i>2</i>Доставка</legend>
@@ -221,8 +231,10 @@ write('zamovlennia/index.html', page({
     <div class="picks two">${pick('pay', 'cod', 'При отриманні', 'Платите, коли забираєте посилку', 'checked')}${pick('pay', 'card', 'Карткою онлайн', 'Ще не підключено', 'disabled')}</div>
     <label>Коментар, якщо потрібно<textarea name="note" rows="2" maxlength="300"></textarea></label>
   </fieldset>
-  <button class="btn big-btn">${cfg.live ? 'Перейти до Telegram' : 'Показати приклад замовлення'}</button>
-  <p class="small">${cfg.live ? 'Відкриється Telegram із готовим повідомленням. Залишиться натиснути «Надіслати».' : 'Магазин ще не відкрито: ви побачите приклад, він нікуди не надсилається.'} Сайт не зберігає ваші дані. <a href="../umovy/index.html">Умови</a></p>
+  <label class="agree"><input type="checkbox" name="agree" required><span>Погоджуюся, щоб магазин обробляв мої дані для замовлення, як описано в розділі <a href="../umovy/index.html#dani" target="_blank">«Ваші дані»</a>.</span></label>
+  <button class="btn big-btn">${cfg.live ? 'Замовити' : 'Показати приклад замовлення'}</button>
+  <p class="err" role="alert" data-fail hidden></p>
+  <p class="small">${cfg.live ? 'Без передоплати. Ми зв’яжемося з вами й підтвердимо замовлення.' : 'Магазин ще не відкрито: ви побачите приклад, він нікуди не надсилається.'} <a href="../umovy/index.html">Умови</a></p>
 </form>
 <aside class="panel" aria-labelledby="your"><h2 id="your">Ваше замовлення</h2><div data-summary></div><button type="button" class="link" data-open-cart>Змінити кошик</button></aside>
 <div class="panel checkout-empty"><p>Кошик порожній. Додайте товар, і тут з’явиться форма замовлення.</p><a class="btn" href="../katalog/index.html">До каталогу</a></div></div>`,

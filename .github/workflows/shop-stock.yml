@@ -14,6 +14,8 @@ jobs:
     steps:
       # Версії зафіксовано за комітом, щоб підмінений тег не отримав доступ до репозиторію
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false # токен потрібен лише для push, скрипти його не бачать
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
@@ -21,16 +23,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node shop/tools/import.mjs
-          node shop/tools/build.mjs
-          node --test shop/tools/test.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add shop
-          if ! git diff --cached --quiet; then
+          push() { git -c credential.helper='!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' push origin "HEAD:$GITHUB_REF_NAME"; }
+          # Якщо гілка змінилася під час роботи, беремо її свіжу версію і збираємо та перевіряємо все заново
+          for try in 1 2 3; do
+            env -u GH_TOKEN node shop/tools/import.mjs
+            env -u GH_TOKEN node shop/tools/build.mjs
+            env -u GH_TOKEN node --test shop/tools/test.mjs
+            git add shop
+            if git diff --cached --quiet; then echo "Змін немає"; exit 0; fi
             git commit -m "Update shop prices and stock"
-            # Якщо main змінився під час роботи, накладаємо оновлення поверх
-            git push || { git pull --rebase && git push; }
-            # Коміт від GITHUB_TOKEN сам не запускає GitHub Pages
-            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
-          fi
+            if push; then
+              # Коміт від GITHUB_TOKEN сам не запускає GitHub Pages
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+              exit 0
+            fi
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard FETCH_HEAD
+          done
+          echo "::error::Не вдалося надіслати оновлення після трьох спроб"; exit 1
