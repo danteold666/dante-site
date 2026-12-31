@@ -21,9 +21,10 @@ def shot(n,rx,ry,sc,rot,f=None):
         P=[m.matrix_world@Vector(q) for m in D.objects[n].children_recursive if m.type=='MESH' for q in m.bound_box];cz=(max(p.z for p in P)+min(p.z for p in P))/2;cx=(max(p.x for p in P)+min(p.x for p in P))/2
         co.location=(cx,-12,3.2+cz);co.rotation_euler=(R(75),0,0)
     c.ortho_scale=sc;S.render.resolution_x=rx;S.render.resolution_y=ry;S.render.filepath=f'/tmp/d-store/i_{n}.png';bpy.ops.render.render(write_still=True)
-only=sys.argv[sys.argv.index('--')+1].split(',') if '--' in sys.argv else TOYS+['box','word']
+only=sys.argv[sys.argv.index('--')+1].split(',') if '--' in sys.argv else TOYS+['bot','box','word']
 for n in TOYS:
     if n in only:shot(n,420,420,3.2 if n=='turyzm' else 2.95,ROT.get(n,24))
+if 'bot' in only:shot('bot',320,320,3.0,14)
 if 'box' in only:shot('box',560,460,6.4,24)
 W=[m.matrix_world@Vector(q) for m in D.objects['word'].children for q in m.bound_box];ww=max(p.x for p in W)-min(p.x for p in W);print('WW',ww)
 

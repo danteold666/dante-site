@@ -10,6 +10,7 @@ const decode = s => s
   .replace(/&amp;/g, '&').trim();
 
 export function parseFeed(xml) {
+  if (!/<\/yml_catalog>\s*$/.test(xml)) throw new Error('Файл XML обірваний. Нічого не змінено.');
   const out = new Map();
   for (const [, attrs, body] of xml.matchAll(/<offer\b([^>]*)>([\s\S]*?)<\/offer>/g)) {
     const all = t => [...body.matchAll(new RegExp(`<${t}(?:\\s[^>]*)?>([\\s\\S]*?)</${t}>`, 'g'))].map(m => decode(m[1]));
@@ -17,7 +18,7 @@ export function parseFeed(xml) {
     const price = Number(all('price')[0]?.replace(',', '.'));
     if (!sku || !(price > 0)) continue;
     const qty = all('quantity_in_stock')[0] ?? all('stock_quantity')[0];
-    const available = !/\bavailable="(false|0|)"/.test(attrs) && (qty === undefined || Number(qty) > 0);
+    const available = /\bavailable=["'](true|1)["']/.test(attrs) && (qty === undefined || Number(qty) > 0);
     out.set(sku, { price, available, images: all('picture').filter(u => /^https:\/\/dropt\.in\.ua\/image\/[^\s"'<>\\]+$/.test(u)) });
   }
   return out;
@@ -41,9 +42,9 @@ export function merge(stock, feed, curated, pricing) {
     const drop = f.price / (1 + pricing.feedMarkupPercent / 100);
     const own = curated[sku].price, auto = retail(drop, pricing);
     const price = own >= drop + 100 ? own : auto; // ручна ціна діє, лише поки лишає хоч якийсь прибуток
-    // Ціна раптом упала більш ніж удвічі: схоже на помилку у файлі, тому товар ховаємо від продажу, а не продаємо задешево
-    const odd = o && price < o.price / 2;
-    if (odd) console.warn(`Перевірте ${sku}: було ${o.price} грн, у файлі виходить ${price} грн.`);
+    // Ціна раптом змінилася більш ніж удвічі: схоже на помилку у файлі, тому товар ховаємо від продажу. Щоб повернути, задайте price у curated.json
+    const odd = o && price !== own && (price < o.price / 2 || price > o.price * 2);
+    if (odd) console.log(`::warning::Перевірте ${sku}: було ${o.price} грн, у файлі виходить ${price} грн.`);
     return [{ sku, price: odd ? o.price : price, available: f.available && !odd, images: photos(f.images, o?.images) }];
   });
 }
