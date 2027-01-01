@@ -128,6 +128,19 @@ select#sort{width:auto;padding:8px 12px;border-radius:999px}
 .builder{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin-top:16px}
 #preview{position:relative;margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px #0009,0 0 34px #eea9a326}
 #pvMain{aspect-ratio:4/5}
+.pv3d{position:absolute;inset:0;display:none;background:radial-gradient(circle at 50% 38%,#4a3236,#1f1819 72%)}
+.pv3d canvas{display:block;width:100%;height:100%;cursor:grab}
+.pv3d canvas:active{cursor:grabbing}
+.pvmode,.pvhint{position:absolute;top:12px;z-index:2;display:none}
+.pvmode{right:12px;gap:4px;background:#140f10b3;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #ffffff26;border-radius:999px;padding:4px}
+.pvmode button{min-height:34px;padding:4px 14px;font-size:13px;border:0;background:none}
+.pvmode .on{background:var(--ink);color:var(--bg)}
+.pvhint{left:12px;font-size:13px;color:var(--ink);background:#140f10b3;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #ffffff26;border-radius:999px;padding:6px 12px;animation:hint 2.4s ease-in-out infinite;transition:opacity .4s}
+@keyframes hint{50%{transform:translateX(6px)}}
+#preview.has3d .pvmode{display:flex}
+#preview.is3d .pv3d{display:block}
+#preview.is3d .pvhint{display:block}
+#preview.is3d.touched .pvhint{opacity:0}
 #pvMain img,#pvMain svg{transition:opacity .45s,transform .6s}
 #pvMain.swap img{opacity:0;transform:scale(1.06)}
 #preview figcaption{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:12px;background:#140f10cc;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff26;border-radius:18px;padding:10px 12px}
@@ -257,10 +270,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 
 
   <section class="block" id="build">
     <h2>Зберіть свій букет</h2>
-    <p class="sub">Оберіть квіти, кількість і пакування. Фото й ціна змінюються одразу.</p>
+    <p class="sub">Оберіть квіти, кількість і пакування. 3D-букет і ціна змінюються одразу, а справжнє фото квітів видно в режимі «Фото».</p>
     <div class="builder">
       <figure id="preview">
         <div class="pic shot" id="pvMain"></div>
+        <div class="pv3d" id="pv3d"></div>
+        <span class="pvhint" aria-hidden="true">↔ Покрутіть букет</span>
+        <div class="pvmode" role="group" aria-label="Вигляд букета"><button type="button" data-mode="3d" class="on" aria-pressed="true">3D</button><button type="button" data-mode="photo" aria-pressed="false">Фото</button></div>
         <figcaption><span class="pv-wrap pic" id="pvWrap"></span><span><b id="pvTitle"></b><small id="pvSize"></small></span></figcaption>
       </figure>
       <div>
@@ -452,6 +468,7 @@ function setPhoto(box,shot,w,h,alt){
 }
 function build(){
   const n=+$('#count2').value;
+  if(window.Bouquet3D&&Bouquet3D.ready())Bouquet3D.set({kind,count:n,wrap:paper});
   $('#countText').textContent=n;$('#sum').textContent=ownPrice().toLocaleString('uk-UA')+' грн';
   const k=kinds[kind],w=wraps[paper];
   setPhoto('#pvMain',k[3],440,550,`Букет: ${k[0].toLowerCase()}`);
@@ -486,6 +503,19 @@ function fly(fromEl,shot){
 }
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)}
 
+// ---- 3D-букет: вантажимо лише коли конструктор поруч
+function loadScript(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)})}
+let started3d=false;
+function start3d(){
+  if(started3d)return;started3d=true;
+  (window.THREE?Promise.resolve():loadScript('../tattoo/three.min.js')).then(()=>loadScript('bouquet3d.js')).then(()=>{
+    if(!window.Bouquet3D||!Bouquet3D.mount($('#pv3d')))return;
+    $('#preview').classList.add('has3d','is3d');build();
+    $('#pv3d').addEventListener('pointerdown',()=>$('#preview').classList.add('touched'),{once:true});
+  }).catch(()=>{});
+}
+if('IntersectionObserver'in window){const o=new IntersectionObserver(a=>{if(a[0].isIntersecting){start3d();o.disconnect()}},{rootMargin:'600px'});o.observe($('#build'))}else start3d();
+
 // ---- кліки
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.btn');if(!b||reduce)return;const r=b.getBoundingClientRect(),o=document.createElement('span');o.className='ripple';o.style.left=e.clientX-r.left+'px';o.style.top=e.clientY-r.top+'px';b.append(o);setTimeout(()=>o.remove(),600)});
 document.addEventListener('click',e=>{
@@ -495,6 +525,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.max){max=+b.dataset.max;pick('#budget');draw()}
   if(b.dataset.kind){kind=b.dataset.kind;pick('#kind');$$('#kind button').forEach(x=>x.setAttribute('aria-pressed',x===b));build()}
   if(b.dataset.paper){paper=b.dataset.paper;pick('#wrapping');$$('#wrapping button').forEach(x=>x.setAttribute('aria-pressed',x===b));build()}
+  if(b.dataset.mode){const is=b.dataset.mode==='3d';$('#preview').classList.toggle('is3d',is);$$('.pvmode button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})}
   if(b.dataset.fav){const k=b.dataset.fav,on=!favs.has(k);on?favs.add(k):favs.delete(k);b.classList.toggle('on',on);b.textContent=on?'♥':'♡';b.setAttribute('aria-pressed',on);toast(on?`«${k}» в обраному`:`«${k}» прибрано з обраного`)}
   if(b.dataset.add){add(b.dataset.add,+b.dataset.price||0);fly(b,b.dataset.shot);toast(`Додано: ${b.dataset.add}`);if(!b.dataset.busy){const t=b.textContent;b.dataset.busy=1;b.textContent='Додано ✓';setTimeout(()=>{b.textContent=t;delete b.dataset.busy},900)}}
   if(b.id==='addOwn'){const name=`Свій букет: ${kinds[kind][0].toLowerCase()} ×${$('#count2').value}, ${wraps[paper][0].toLowerCase()}`;add(name,ownPrice());fly(b,kinds[kind][3]);toast('Ваш букет у кошику')}
