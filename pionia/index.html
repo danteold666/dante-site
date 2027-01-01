@@ -316,7 +316,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 
     <details><summary>Коли доставите?</summary><p>Щодня з 9:00 до 20:00 на обраний вами час, по місту зазвичай за 2 години.</p></details>
     <details><summary>Чи можна додати листівку?</summary><p>Так, текст пишеться під час оформлення замовлення, листівка безкоштовна.</p></details>
     <details><summary>Чи буде букет точно як на фото?</summary><p>Квіти живі, тому відтінки й форма можуть трохи відрізнятися. Перед доставкою ми надсилаємо фото.</p></details>
-    <details><summary>Як оплатити?</summary><p>Карткою на сайті або під час отримання. У цьому демо оплата вимкнена.</p></details>
+    <details><summary>Як оплатити?</summary><p>Під час отримання замовлення. У цьому демо замовлення не приймаються.</p></details>
   </section>
 </main>
 
@@ -428,7 +428,7 @@ function onImg(img){
 $('#heroArt').classList.add('pic');
 $('#heroArt').innerHTML=`<img ${src(shots.hero[0],440,550)} width="440" height="550" fetchpriority="high" alt="Букет рожевих троянд у світлому пакуванні" data-shot="hero">`;
 onImg($('#heroArt img'));
-const rib=['Свіжі квіти щодня','Листівка в подарунок','Фото перед доставкою','Доставка за 2 години','Букети від 890 грн'];
+const rib=['Свіжі квіти щодня','Листівка в подарунок','Фото перед доставкою','Доставка за 2 години','Готові букети від 890 грн'];
 $('#ribbon').innerHTML=[...rib,...rib].map(t=>`<span><i>✿</i> ${t}</span>`).join('');
 $('#credits').innerHTML='Фото букетів: '+Object.values(shots).filter((v,i,a)=>a.indexOf(v)===i).map(([,name,slug])=>`<a href="https://unsplash.com/photos/${slug}" target="_blank" rel="noopener">${name}</a>`).join(', ')+' на <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (Unsplash License).';
 

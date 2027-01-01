@@ -99,7 +99,7 @@
   }
   let sending = false, order = '';
   const newId = () => { const d = new Date(), two = n => String(n).padStart(2, '0'); return `D-${two(d.getDate())}${two(d.getMonth() + 1)}-${[...crypto.getRandomValues(new Uint8Array(8))].map(x => 'ABCDEFGHKLMNPRSTUVWXYZ23456789'[x % 30]).join('')}`; };
-  const WHY = { price: 'Ціна щойно змінилася. Оновіть сторінку, перевірте суму й замовте ще раз.', stock: 'Один із товарів щойно закінчився. Оновіть сторінку й перевірте кошик.', bad: 'Перевірте, чи правильно заповнена форма.', busy: 'Забагато спроб за короткий час. Зачекайте кілька хвилин або напишіть нам у Telegram.', changed: 'Це замовлення вже прийнято з іншим кошиком. Оновіть сторінку, перевірте кошик і замовте ще раз.' };
+  const WHY = { price: 'Ціна щойно змінилася. Оновіть сторінку, перевірте суму й замовте ще раз.', stock: 'Один із товарів щойно закінчився. Оновіть сторінку й перевірте кошик.', bad: 'Перевірте, чи правильно заповнена форма.', closed: 'Магазин зараз не приймає замовлення. Напишіть нам у Telegram.', busy: 'Забагато спроб за короткий час. Зачекайте кілька хвилин або напишіть нам у Telegram.', changed: 'Замовлення з цим номером уже прийнято з іншими даними. Щоб виправити його, напишіть нам у Telegram. Повторне натискання «Замовити» створить нове замовлення.' };
   // Замовлення йде в таблицю магазину, а бот одразу повідомляє продавця. Номер не змінюється між спробами, тому двічі воно не запишеться
   async function send() {
     if (sending) return;
@@ -113,7 +113,7 @@
     } catch { r = {}; }
     sending = false; btn.disabled = false; btn.textContent = old;
     if (r.ok) return thanks(order, sent, sum);
-    if (r.error === 'changed') order = ''; // старий номер уже зайнятий іншим кошиком
+    if (r.error === 'changed') order = ''; // старий номер уже зайнятий замовленням з іншими даними
     if (WHY[r.error]) { fail.textContent = WHY[r.error]; fail.hidden = false; return; }
     finish(); // зв'язку немає: покупець може надіслати те саме замовлення повідомленням
   }
@@ -238,13 +238,16 @@
     const u = new URL(location.href); c ? u.searchParams.set('cat', c) : u.searchParams.delete('cat'); history.replaceState(history.state, '', u);
     filter();
   }
+  // «ліхтарі» має знаходити те саме, що «ліхтар», а «повербанк» те, що «павербанк»: зводимо написання й відкидаємо закінчення
+  const spell = s => s.toLowerCase().replace(/['ʼ`]/g, '’').replace(/(?:по|па)вер[ -]?банк|power[ -]?bank/g, 'павербанк');
+  const root = w => (w.length > 4 ? w.replace(/(?<=.{4})(?:ами|ями|ах|ях|ів|їв|ом|ем|ою|ею|[аеєиіїоуюяьй])$/, '') : w);
   function filter() {
-    const words = find.q.value.toLowerCase().replace(/['ʼ`]/g, '’').split(/\s+/).filter(Boolean), dir = { up: 1, down: -1 }[find.sort.value];
+    const words = spell(find.q.value).split(/\s+/).filter(Boolean).map(root), dir = { up: 1, down: -1 }[find.sort.value];
     const mix = dir && !cat;
     let n = 0;
     for (const { g, ul, cells } of groups) {
       let m = 0;
-      for (const c of cells) { c.hidden = !((!cat || g.dataset.group === cat) && words.every(w => c.dataset.text.includes(w))); m += !c.hidden; }
+      for (const c of cells) { c.hidden = !((!cat || g.dataset.group === cat) && words.every(w => spell(c.dataset.text).includes(w))); m += !c.hidden; }
       if (!mix) ul.append(...(dir ? [...cells].sort((a, b) => dir * (a.dataset.price - b.dataset.price)) : cells));
       g.hidden = mix || !m; n += m;
     }

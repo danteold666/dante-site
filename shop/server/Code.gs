@@ -5,6 +5,8 @@
  */
 var SHOP = 'https://danteold666.github.io/dante-site/shop/';
 var ORDERS = 'Замовлення', BUYERS = 'Покупці';
+// Статуси, з якими замовлення потрапляє в підсумки покупця (регістр не важливий)
+var CONFIRMED = ['підтверджено', 'виконано'];
 var HEAD = {};
 HEAD[ORDERS] = ['Номер', 'Дата', 'Прізвище', 'Ім’я', 'Телефон', 'Що замовили', 'Сума, грн', 'Доставка', 'Місто', 'Відділення або індекс', 'Коментар', 'Звідки', 'Згода на обробку даних', 'Статус', 'Telegram'];
 HEAD[BUYERS] = ['Телефон', 'Прізвище', 'Ім’я', 'Замовлень', 'Сума, грн', 'Перше замовлення', 'Останнє замовлення', 'Що замовляли', 'Знижка, %', 'Нотатки'];
@@ -13,12 +15,16 @@ var POST = { np: 'Нова пошта, відділення', box: 'Нова п�
 /** Крок 1. Створює аркуші та знаходить ваш чат. Перед запуском напишіть своєму боту будь-що. */
 function setup() {
   sheet_(ORDERS); sheet_(BUYERS);
-  var updates = telegram_('getUpdates', {}).result || [], chat = null;
-  updates.forEach(function (u) { if (u.message && u.message.chat.type === 'private') chat = u.message.chat; });
-  if (!chat) throw new Error('Бот ще не отримав вашого повідомлення. Відкрийте його в Telegram, натисніть «Почати», напишіть «привіт» і запустіть setup знову.');
-  PropertiesService.getScriptProperties().setProperty('CHAT_ID', String(chat.id));
+  var props = PropertiesService.getScriptProperties(), saved = props.getProperty('CHAT_ID'), chats = {};
+  (saved ? [] : telegram_('getUpdates', {}).result || []).forEach(function (u) { if (u.message && u.message.chat.type === 'private') chats[u.message.chat.id] = u.message.chat; });
+  var ids = Object.keys(chats), name = function (c) { return [c.first_name, c.last_name, c.username && '@' + c.username].filter(Boolean).join(' '); };
+  if (!saved && !ids.length) throw new Error('Бот ще не отримав вашого повідомлення. Відкрийте його в Telegram, натисніть «Почати», напишіть «привіт» і запустіть setup знову.');
+  // Боту міг написати будь-хто: коли чатів кілька, свій власник обирає сам, щоб замовлення не пішли чужій людині
+  if (!saved && ids.length > 1) throw new Error('Боту писали кілька людей. Додайте у «Властивості скрипта» CHAT_ID зі своїм номером і запустіть setup знову: ' + ids.map(function (id) { return id + ' = ' + name(chats[id]); }).join('; '));
+  var chat = saved ? { id: saved } : chats[ids[0]];
+  props.setProperty('CHAT_ID', String(chat.id));
   telegram_('sendMessage', { chat_id: chat.id, text: 'D-Store підключено. Сюди приходитимуть нові замовлення.' });
-  console.log('Готово. Замовлення отримуватиме: ' + [chat.first_name, chat.last_name, chat.username && '@' + chat.username].filter(Boolean).join(' '));
+  console.log('Готово. Замовлення отримуватиме чат ' + chat.id + (saved ? ' (з властивості CHAT_ID)' : ': ' + name(chat)));
 }
 
 /** Крок 2. Пробне замовлення: рядок у таблиці та повідомлення в Telegram. Рядки потім можна видалити. */
@@ -32,6 +38,8 @@ function doPost(e) {
   try {
     var raw = e && e.postData && e.postData.contents || '';
     if (raw.length > 8000) throw 'bad';
+    // Адреса веб-застосунку загальнодоступна: поки власник не відкрив магазин, замовлення з неї не приймаємо. testOrder працює й так
+    if (PropertiesService.getScriptProperties().getProperty('SHOP_OPEN') !== '1') throw 'closed';
     out = accept_(JSON.parse(raw));
   } catch (err) {
     out = { ok: false, error: typeof err === 'string' ? err : 'server' };
@@ -61,21 +69,27 @@ function accept_(o) {
 
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) throw 'busy';
-  var row, count, orders = sheet_(ORDERS), now = Utilities.formatDate(new Date(), 'Europe/Kyiv', 'dd.MM.yyyy HH:mm');
+  var row, before, orders = sheet_(ORDERS), now = Utilities.formatDate(new Date(), 'Europe/Kyiv', 'dd.MM.yyyy HH:mm');
   try {
     // Повторне надсилання того самого замовлення (наприклад, зник зв'язок) не створює другого рядка
     var had = find_(orders, d.id);
-    if (had) { if (orders.getRange(had, 6).getDisplayValues()[0][0] !== lines.join('\n')) throw 'changed'; return { ok: true, id: d.id, total: total }; }
+    if (had) {
+      var old = orders.getRange(had, 1, 1, 11).getDisplayValues()[0];
+      // Прізвище, ім’я, телефон, товари, сума, доставка, місто, відділення, коментар
+      var same = [d.last, d.first, d.phone, lines.join('\n'), total, POST[d.post], d.city, d.branch, d.note].every(function (v, i) { return plain_(old[i + 2]) === plain_(v); });
+      if (!same) throw 'changed';
+      return { ok: true, id: d.id, total: total };
+    }
     limit_('p' + d.phone, 3, 600); limit_('all', 200, 3600);
+    before = history_(orders, d.phone).length;
     orders.appendRow([d.id, now, d.last, d.first, d.phone, lines.join('\n'), total, POST[d.post], d.city, d.branch, d.note, d.from, 'Так, ' + now, 'Нове', ''].map(cell_));
     row = orders.getLastRow();
-    count = buyer_(d, lines, total, now);
     SpreadsheetApp.flush();
   } finally { lock.releaseLock(); }
 
   // Замовлення вже в таблиці: якщо Telegram не відповість, воно не загубиться
   try {
-    telegram_('sendMessage', { chat_id: PropertiesService.getScriptProperties().getProperty('CHAT_ID'), text: ['Нове замовлення ' + d.id, ''].concat(lines, ['Разом: ' + total + ' грн, оплата при отриманні', '', d.last + ' ' + d.first, d.phone, POST[d.post] + ': ' + d.city + ', ' + d.branch], d.note ? ['Коментар: ' + d.note] : [], d.from ? ['Звідки: ' + d.from] : [], ['', count > 1 ? 'Постійний покупець, замовлення №' + count : 'Новий покупець']).join('\n').slice(0, 4000) });
+    telegram_('sendMessage', { chat_id: PropertiesService.getScriptProperties().getProperty('CHAT_ID'), text: ['Нове замовлення ' + d.id, ''].concat(lines, ['Разом: ' + total + ' грн, оплата при отриманні', '', d.last + ' ' + d.first, d.phone, POST[d.post] + ': ' + d.city + ', ' + d.branch], d.note ? ['Коментар: ' + d.note] : [], d.from ? ['Звідки: ' + d.from] : [], ['', before ? 'Постійний покупець, підтверджених замовлень раніше: ' + before : 'Підтверджених замовлень із цього номера ще не було']).join('\n').slice(0, 4000) });
     orders.getRange(row, HEAD[ORDERS].length).setValue('Надіслано');
   } catch (err) {
     console.error(err);
@@ -84,17 +98,49 @@ function accept_(o) {
   return { ok: true, id: d.id, total: total };
 }
 
-/** Один рядок на номер телефону: скільки разів, на яку суму й що замовляли */
-function buyer_(d, lines, total, now) {
-  var s = sheet_(BUYERS), row = find_(s, d.phone);
-  if (!row) { s.appendRow([d.phone, d.last, d.first, 1, total, now, now, lines.join('\n'), '', ''].map(cell_)); return 1; }
-  var old = s.getRange(row, 1, 1, 8).getValues()[0], count = Number(old[3]) + 1;
-  s.getRange(row, 2, 1, 7).setValues([[d.last, d.first, count, Number(old[4]) + total, old[5], now, (lines.join('\n') + '\n' + old[7]).slice(0, 5000)].map(cell_)]);
-  return count;
+/** Підсумки покупця рахуються лише з підтверджених замовлень: вигадане замовлення їх не накрутить і не перепише ім’я */
+function onEdit(e) {
+  var r = e && e.range;
+  if (!r || r.getSheet().getName() !== ORDERS) return;
+  var status = HEAD[ORDERS].indexOf('Статус') + 1;
+  if (r.getColumn() > status || r.getLastColumn() < status) return;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var orders = r.getSheet(), done = {};
+    for (var row = Math.max(2, r.getRow()); row <= r.getLastRow(); row++) {
+      var phone = plain_(orders.getRange(row, 5).getDisplayValues()[0][0]);
+      if (phone && !done[phone]) { done[phone] = true; buyer_(orders, phone); }
+    }
+  } finally { lock.releaseLock(); }
+}
+
+/** Підтверджені замовлення з цього номера, від старіших до новіших */
+function history_(orders, phone) {
+  var last = orders.getLastRow(); if (last < 2) return [];
+  return orders.getRange(2, 1, last - 1, HEAD[ORDERS].length).getDisplayValues().filter(function (r) {
+    return plain_(r[4]) === phone && CONFIRMED.indexOf(r[13].trim().toLowerCase()) >= 0;
+  });
+}
+
+/** Один рядок на номер телефону. Рахуємо заново з аркуша замовлень, тож повторна зміна статусу нічого не подвоює. «Знижка» й «Нотатки» не чіпаються */
+function buyer_(orders, phone) {
+  var list = history_(orders, phone), s = sheet_(BUYERS), row = find_(s, phone);
+  if (!row && !list.length) return;
+  var data = [phone, '', '', 0, 0, '', '', ''];
+  if (list.length) {
+    var first = list[0], last = list[list.length - 1];
+    data = [phone, plain_(last[2]), plain_(last[3]), list.length, list.reduce(function (sum, r) { return sum + Number(String(r[6]).replace(/[^\d.]/g, '')); }, 0), first[1], last[1],
+      list.map(function (r) { return plain_(r[5]); }).reverse().join('\n').slice(0, 5000)];
+  }
+  data = data.map(cell_);
+  if (row) s.getRange(row, 1, 1, 8).setValues([data]);
+  else s.appendRow(data.concat(['', '']));
 }
 
 // Текст, що починається з =, +, - або @, Таблиця сприйняла б як формулу
 function cell_(v) { return typeof v === 'string' && /^[=+\-@]/.test(v) ? "'" + v : v; }
+function plain_(v) { return String(v).replace(/^'/, ''); }
 function find_(s, key) {
   var last = s.getLastRow(); if (last < 2) return 0;
   var i = s.getRange(2, 1, last - 1, 1).getDisplayValues().map(function (r) { return r[0].replace(/^'/, ''); }).indexOf(key);
@@ -106,6 +152,8 @@ function sheet_(name) {
   return s;
 }
 function limit_(key, max, seconds) {
+  // Номер часового проміжку в ключі: інакше кожне нове замовлення подовжувало б лічильник і він не скидався б
+  key += ':' + Math.floor(Date.now() / (seconds * 1000));
   var c = CacheService.getScriptCache(), n = Number(c.get(key) || 0);
   if (n >= max) throw 'busy';
   c.put(key, String(n + 1), seconds);

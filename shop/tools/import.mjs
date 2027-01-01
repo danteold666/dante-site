@@ -43,9 +43,12 @@ export function merge(stock, feed, curated, pricing) {
     const own = curated[sku].price, auto = retail(drop, pricing);
     const price = own >= drop + 100 ? own : auto; // ручна ціна діє, лише поки лишає хоч якийсь прибуток
     // Ціна раптом змінилася більш ніж удвічі: схоже на помилку у файлі, тому товар ховаємо від продажу. Щоб повернути, задайте price у curated.json
-    const odd = o && price !== own && (price < o.price / 2 || price > o.price * 2);
-    if (odd) console.log(`::warning::Перевірте ${sku}: було ${o.price} грн, у файлі виходить ${price} грн.`);
-    return [{ sku, price: odd ? o.price : price, available: f.available && !odd, images: photos(f.images, o?.images) }];
+    // peak пам'ятає найвищу прийняту ціну: так помітне й поступове сповзання, кожен крок якого менший за двократний
+    const peak = o ? o.peak ?? o.price : price;
+    const odd = o && price !== own && (price < peak / 2 || price > o.price * 2);
+    if (odd) console.log(`::warning::Перевірте ${sku}: було ${o.price} грн (найвища ${peak} грн), у файлі виходить ${price} грн.`);
+    const shown = odd ? o.price : price, top = price === own ? price : odd ? peak : Math.max(peak, price);
+    return [{ sku, price: shown, ...(top > shown ? { peak: top } : {}), available: f.available && !odd, images: photos(f.images, o?.images) }];
   });
 }
 
