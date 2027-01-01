@@ -4,7 +4,7 @@
 
 | Де на сайті | Автор | Сторінка фото |
 |---|---|---|
-| Перший екран | jessie daniella | https://unsplash.com/photos/QLuleNy8LMM |
+| Перший екран, пакування «Білий» у конструкторі | jessie daniella | https://unsplash.com/photos/QLuleNy8LMM |
 | Ніжність | Rikonavt | https://unsplash.com/photos/oEWdQsbRVZk |
 | Персиковий сад | Angelina Jollivet | https://unsplash.com/photos/mNEpmNiFdXs |
 | Тюльпани | Uljana Borodina | https://unsplash.com/photos/NFj6pEUdmpY |
@@ -13,6 +13,11 @@
 | Кремова хмара | Rebecca | https://unsplash.com/photos/Ko6XKSsO4w8 |
 | Осінній бал | Annie Spratt | https://unsplash.com/photos/01Wa3tPoQQ8 |
 | Біла класика | jessie daniella | https://unsplash.com/photos/aiNU4cA4UzQ |
-| Сонячний настрій | Carrie Beth Williams | https://unsplash.com/photos/s3AFTBZ3cnc |
+| Сонячний настрій, пакування «Крафт» у конструкторі | Carrie Beth Williams | https://unsplash.com/photos/s3AFTBZ3cnc |
+| Конструктор: троянди | Cody Chan | https://unsplash.com/photos/OsHqxjVV0HE |
+| Конструктор: півонії | Patrick Langwallner | https://unsplash.com/photos/ti4M507Rac0 |
+| Конструктор: тюльпани | Catia Climovich | https://unsplash.com/photos/Z-6bfsa6rD8 |
+| Конструктор: ромашки | Rodion Kutsaiev | https://unsplash.com/photos/i__rd4LWg3s |
+| Конструктор: пакування «Пудровий» | Amelia Cui | https://unsplash.com/photos/3h5kKCsa9us |
 
 Фон `img/bg.webp` згенеровано програмно для цього демо (власний малюнок, без сторонніх фото).

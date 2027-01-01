@@ -126,8 +126,22 @@ select#sort{width:auto;padding:8px 12px;border-radius:999px}
 
 /* конструктор */
 .builder{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin-top:16px}
-#preview{background:radial-gradient(circle at 50% 40%,#3a2a2c,#1f1819 70%);border:1px solid var(--line);border-radius:var(--r);padding:10px}
-#preview svg{display:block;width:100%;height:auto}
+#preview{position:relative;margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px #0009,0 0 34px #eea9a326}
+#pvMain{aspect-ratio:4/5}
+#pvMain img,#pvMain svg{transition:opacity .45s,transform .6s}
+#pvMain.swap img{opacity:0;transform:scale(1.06)}
+#preview figcaption{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:12px;background:#140f10cc;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff26;border-radius:18px;padding:10px 12px}
+#preview figcaption b{display:block;font-family:Georgia,serif;font-weight:400;font-size:18px;line-height:1.25}
+#preview figcaption small{color:var(--mute);font-size:13px}
+.pv-wrap{flex:none;width:54px;height:54px;border-radius:50%;overflow:hidden;border:2px solid var(--rose);aspect-ratio:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:6px 0 4px}
+.tiles button{flex-direction:column;gap:6px;border-radius:16px;padding:8px;min-height:0;font-size:14px;line-height:1.2}
+.tiles .th{display:block;width:100%;aspect-ratio:1;border-radius:11px;overflow:hidden;background:var(--card2)}
+.tiles .th img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tiles button:hover .th img{transform:scale(1.08)}
+.tiles small{color:var(--mute);font-weight:500;font-size:12.5px}
+.tiles .on{border-color:var(--rose);background:#eea9a31f;box-shadow:0 0 0 2px var(--rose),0 0 22px #eea9a355}
+.tiles .on small{color:var(--rose)}
 .bloom{transform-box:fill-box;transform-origin:center;animation:open .8s cubic-bezier(.2,1.4,.4,1) backwards}
 @keyframes open{from{transform:scale(0);opacity:0}}
 output{display:block;font-size:34px;font-family:Georgia,serif;color:var(--rose);margin:10px 0 14px}
@@ -188,7 +202,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 
   .hero{grid-template-columns:1fr;text-align:center;padding:28px 0 40px;gap:40px}
   .hero p{margin-inline:auto}.actions,.perks{justify-content:center}
   .art{max-width:330px}.tag.t1{left:-6px}.tag.t2{right:-6px}
-  .builder{grid-template-columns:1fr}
+  .builder{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles button{padding:6px;font-size:12.5px}.tiles small{font-size:11.5px}#wrapping{grid-template-columns:repeat(3,minmax(0,1fr))}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .info{padding:10px}.info p{display:none}
   .buy{flex-direction:column;align-items:stretch}.buy button{width:100%}
@@ -243,13 +257,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 
 
   <section class="block" id="build">
     <h2>Зберіть свій букет</h2>
-    <p class="sub">Оберіть квіти, кількість і пакування. Ескіз і ціна змінюються одразу.</p>
+    <p class="sub">Оберіть квіти, кількість і пакування. Фото й ціна змінюються одразу.</p>
     <div class="builder">
-      <div id="preview"></div>
+      <figure id="preview">
+        <div class="pic shot" id="pvMain"></div>
+        <figcaption><span class="pv-wrap pic" id="pvWrap"></span><span><b id="pvTitle"></b><small id="pvSize"></small></span></figcaption>
+      </figure>
       <div>
-        <label>Квіти</label><div class="chips" id="kind"></div>
+        <label>Квіти</label><div class="tiles" id="kind"></div>
         <label for="count2">Кількість: <b id="countText"></b></label><input type="range" id="count2" min="3" max="25" step="2" value="9">
-        <label>Пакування</label><div class="chips" id="wrapping"></div>
+        <label>Пакування</label><div class="tiles" id="wrapping"></div>
         <output id="sum"></output>
         <button class="primary" id="addOwn">Додати в кошик</button>
       </div>
@@ -334,7 +351,13 @@ const shots={
  cream:['1561848355-890d054dc55a','Rebecca','Ko6XKSsO4w8'],
  garden:['1487530811176-3780de880c2d','Annie Spratt','01Wa3tPoQQ8'],
  white:['1523694576729-dc99e9c0f9b4','jessie daniella','aiNU4cA4UzQ'],
- sun:['1567696153798-9111f9cd3d0d','Carrie Beth Williams','s3AFTBZ3cnc']
+ sun:['1567696153798-9111f9cd3d0d','Carrie Beth Williams','s3AFTBZ3cnc'],
+ // конструктор
+ k_rose:['1578439231583-9eca0a363860','Cody Chan','OsHqxjVV0HE'],
+ k_peony:['1560256608-43f0b6f7588e','Patrick Langwallner','ti4M507Rac0'],
+ k_tulip:['1586968295564-92fd7572718b','Catia Climovich','Z-6bfsa6rD8'],
+ k_daisy:['1444567257257-a10a4088a89d','Rodion Kutsaiev','i__rd4LWg3s'],
+ w_blush:['1680563094046-5d846e2c59d1','Amelia Cui','3h5kKCsa9us']
 };
 
 // назва, ціна, приводи, фото, опис, позначка, намальована заміна [квіти, кількість, папір]
@@ -351,8 +374,9 @@ const items=[
 ];
 
 // ---- намальовані букети (ескіз конструктора й заміна, якщо фото не завантажилось)
-const kinds={rose:['Троянди',110,'#c8455a'],peony:['Півонії',190,'#eaa9a2'],tulip:['Тюльпани',75,'#e8b04b'],daisy:['Ромашки',55,'#f3ede2']};
-const wraps={kraft:['Крафт',60,'#b08a63'],black:['Чорний',90,'#2d2a29'],blush:['Пудровий',90,'#d8a8a4']};
+// назва, ціна за штуку, колір для намальованої заміни, фото, назва в родовому відмінку
+const kinds={rose:['Троянди',110,'#c8455a','k_rose',['троянда','троянди','троянд']],peony:['Півонії',190,'#eaa9a2','k_peony',['півонія','півонії','півоній']],tulip:['Тюльпани',75,'#e8b04b','k_tulip',['тюльпан','тюльпани','тюльпанів']],daisy:['Ромашки',55,'#f3ede2','k_daisy',['ромашка','ромашки','ромашок']]};
+const wraps={kraft:['Крафт',60,'#b08a63','sun'],white:['Білий',90,'#efe9e2','hero'],blush:['Пудровий',90,'#d8a8a4','w_blush']};
 function flower(kind,x,y,r,color,delay){
   let s='';
   const petals=(n,rx,ry,off,fill)=>{for(let i=0;i<n;i++)s+=`<ellipse cx="${x}" cy="${y-off}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="#0004" transform="rotate(${i*360/n} ${x} ${y})"/>`};
@@ -372,6 +396,8 @@ function bouquet(list,count,paper,label,tall){
 }
 const fallbackArt={hero:[[['rose','#e0708a'],['rose','#f2b8c0'],['daisy','#f3ede2']],15,'#d8a8a4']};
 items.forEach(i=>fallbackArt[i[3]]=i[6]);
+Object.values(kinds).forEach(k=>fallbackArt[k[3]]=[[[Object.keys(kinds).find(x=>kinds[x]===k),k[2]]],11,'#b08a63']);
+Object.values(wraps).forEach(w=>{if(!fallbackArt[w[3]])fallbackArt[w[3]]=[[['rose','#e0708a']],9,w[2]]});
 function onImg(img){
   const pic=img.parentElement;
   if(img.complete&&img.naturalWidth)pic.classList.add('ok');
@@ -414,12 +440,24 @@ document.addEventListener('pointerout',e=>{const c=e.target.closest?.('.card');i
 
 // ---- конструктор
 let kind='rose',paper='kraft';
-const chips=(box,data,key,cur)=>$(box).innerHTML=Object.entries(data).map(([k,v])=>`<button type="button" data-${key}="${k}" class="${k===cur?'on':''}">${v[0]}</button>`).join('');
+const tiles=(box,data,key,cur,unit)=>$(box).innerHTML=Object.entries(data).map(([k,v])=>`<button type="button" data-${key}="${k}" class="${k===cur?'on':''}" aria-pressed="${k===cur}"><span class="th pic"><img ${src(shots[v[3]][0],160,160)} width="160" height="160" loading="lazy" decoding="async" alt="" data-shot="${v[3]}"></span>${v[0]}<small>${v[1]} грн${unit}</small></button>`).join('');
 const ownPrice=()=>kinds[kind][1]*+$('#count2').value+wraps[paper][1];
+const plural=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+let shown={};
+function setPhoto(box,shot,w,h,alt){
+  if(shown[box]===shot)return;shown[box]=shot;
+  const el=$(box),old=el.querySelector('img,svg');
+  const put=()=>{el.classList.remove('ok');el.innerHTML=`<img ${src(shots[shot][0],w,h)} width="${w}" height="${h}" decoding="async" alt="${alt}" data-shot="${shot}">`;const im=el.querySelector('img');onImg(im);requestAnimationFrame(()=>el.classList.remove('swap'))};
+  if(old&&!reduce){el.classList.add('swap');setTimeout(put,220)}else put();
+}
 function build(){
   const n=+$('#count2').value;
   $('#countText').textContent=n;$('#sum').textContent=ownPrice().toLocaleString('uk-UA')+' грн';
-  $('#preview').innerHTML=bouquet([[kind,kinds[kind][2]]],n,wraps[paper][2],'Ескіз вашого букета');
+  const k=kinds[kind],w=wraps[paper];
+  setPhoto('#pvMain',k[3],440,550,`Букет: ${k[0].toLowerCase()}`);
+  setPhoto('#pvWrap',w[3],108,108,`Пакування: ${w[0].toLowerCase()}`);
+  $('#pvTitle').textContent=`${n} ${plural(n,k[4])}, ${w[0].toLowerCase()} папір`;
+  $('#pvSize').textContent=(n<=7?'Маленький':n<=15?'Середній':'Великий')+' букет · '+ownPrice().toLocaleString('uk-UA')+' грн';
 }
 
 // ---- кошик
@@ -455,11 +493,11 @@ document.addEventListener('click',e=>{
   const pick=g=>$$(g+' button').forEach(x=>x.classList.toggle('on',x===b));
   if(b.dataset.f){f=b.dataset.f;pick('#occasion');draw()}
   if(b.dataset.max){max=+b.dataset.max;pick('#budget');draw()}
-  if(b.dataset.kind){kind=b.dataset.kind;pick('#kind');build()}
-  if(b.dataset.paper){paper=b.dataset.paper;pick('#wrapping');build()}
+  if(b.dataset.kind){kind=b.dataset.kind;pick('#kind');$$('#kind button').forEach(x=>x.setAttribute('aria-pressed',x===b));build()}
+  if(b.dataset.paper){paper=b.dataset.paper;pick('#wrapping');$$('#wrapping button').forEach(x=>x.setAttribute('aria-pressed',x===b));build()}
   if(b.dataset.fav){const k=b.dataset.fav,on=!favs.has(k);on?favs.add(k):favs.delete(k);b.classList.toggle('on',on);b.textContent=on?'♥':'♡';b.setAttribute('aria-pressed',on);toast(on?`«${k}» в обраному`:`«${k}» прибрано з обраного`)}
   if(b.dataset.add){add(b.dataset.add,+b.dataset.price||0);fly(b,b.dataset.shot);toast(`Додано: ${b.dataset.add}`);if(!b.dataset.busy){const t=b.textContent;b.dataset.busy=1;b.textContent='Додано ✓';setTimeout(()=>{b.textContent=t;delete b.dataset.busy},900)}}
-  if(b.id==='addOwn'){const name=`Свій букет: ${kinds[kind][0].toLowerCase()} ×${$('#count2').value}, ${wraps[paper][0].toLowerCase()}`;add(name,ownPrice());toast('Ваш букет у кошику')}
+  if(b.id==='addOwn'){const name=`Свій букет: ${kinds[kind][0].toLowerCase()} ×${$('#count2').value}, ${wraps[paper][0].toLowerCase()}`;add(name,ownPrice());fly(b,kinds[kind][3]);toast('Ваш букет у кошику')}
   if(b.dataset.q){const i=cart.get(b.dataset.k);if(i){i.qty+=+b.dataset.q;if(i.qty<1)cart.delete(b.dataset.k)}sync()}
   if(b.hasAttribute('data-cart')){
     $('#form').hidden=false;$('#done').hidden=true;
@@ -478,7 +516,7 @@ $('#form').onsubmit=e=>{e.preventDefault();if(!cart.size)return;$('#form').hidde
 if(!reduce){const n=innerWidth<700?7:12;for(let i=0;i<n;i++){const p=document.createElement('i');p.className='petal';p.style.cssText=`left:${Math.random()*100}%;animation-duration:${10+Math.random()*10}s;animation-delay:-${Math.random()*20}s;scale:${.6+Math.random()*.7}`;$('#petals').append(p)}}
 if('IntersectionObserver'in window&&!reduce){const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.06});$$('section.block').forEach(s=>{s.classList.add('reveal');io.observe(s)})}
 
-chips('#kind',kinds,'kind',kind);chips('#wrapping',wraps,'paper',paper);draw();build();sync();
+tiles('#kind',kinds,'kind',kind,'/шт');tiles('#wrapping',wraps,'paper',paper,'');$$('.tiles img').forEach(onImg);draw();build();sync();
 </script>
 </body>
 </html>
