@@ -47,13 +47,18 @@ async function start() {
   const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(stage.dataset.model);
   const shell = new SphereGeometry(1, 48, 32);
   const balls = [...stage.querySelectorAll('.ball')].flatMap((el, i) => {
-    const model = gltf.scene.getObjectByName(el.dataset.pick); if (!model) return [];
-    model.position.set(0, 0, 0);
-    const box = new Box3().setFromObject(model), mid = box.getCenter(new Vector3()), s = box.getSize(new Vector3());
-    model.position.sub(mid); // обертається навколо власного центру
-    const toy = new Group(); toy.add(model);
-    const g = new Group(), skin = new Mesh(shell, glass()); skin.renderOrder = 2; g.add(toy, skin); scene.add(g);
-    const b = { el, g, toy, skin, i, fit: 1 / Math.hypot(Math.max(s.x, s.z * .8), s.y) * 2, turn: TURN[el.dataset.pick] ?? .4, over: false, hover: 0, spin: 0, x: 0, y: 0, r: 1, ox: 0, oy: 0, vx: 0, vy: 0 };
+    // Куля без 3D-моделі (.flat) малюється в CSS, але рухається разом з іншими: зсув і розмір задаємо їй через transform
+    const model = gltf.scene.getObjectByName(el.dataset.pick);
+    let g = null, toy = null, skin = null, fit = 1;
+    if (model) {
+      model.position.set(0, 0, 0);
+      const box = new Box3().setFromObject(model), mid = box.getCenter(new Vector3()), s = box.getSize(new Vector3());
+      model.position.sub(mid); // обертається навколо власного центру
+      toy = new Group(); toy.add(model);
+      g = new Group(); skin = new Mesh(shell, glass()); skin.renderOrder = 2; g.add(toy, skin); scene.add(g);
+      fit = 1 / Math.hypot(Math.max(s.x, s.z * .8), s.y) * 2;
+    }
+    const b = { el, g, toy, skin, i, fit, turn: TURN[el.dataset.pick] ?? .4, over: false, hover: 0, spin: 0, x: 0, y: 0, r: 1, ox: 0, oy: 0, vx: 0, vy: 0 };
     el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { b.over = true; b.spin = 1.2; } });
     el.addEventListener('pointerleave', () => { b.over = false; });
     el.addEventListener('focus', () => { b.over = el.matches(':focus-visible'); }); el.addEventListener('blur', () => { b.over = false; });
@@ -147,11 +152,13 @@ async function start() {
       b.hover += ((b.over || chosen === b ? 1 : 0) - b.hover) * Math.min(1, dt * 9); b.spin *= Math.exp(-dt * 2.4);
       const dx = Math.sin(t * .6 + k) * .035 + (1 - e) * Math.sin(k) * .8 + b.ox, dy = scroll * (.25 + b.i % 3 * .45) + Math.sin(t * .85 + k) * .055 - (1 - e) * (intro ? 7 : .6) + b.oy;
       const wob = Math.sin(t * 2.1 + k) * .008 + Math.sin(q * 14) * (1 - q) * .09 + clamp((Math.abs(b.vx) - Math.abs(b.vy)) * .035, -.09, .09), s = b.r * (calm ? 1 : Math.max(.001, outBack(clamp(q * 1.15)))) * (1 + b.hover * .055);
+      const move = `translate(${(dx * PX).toFixed(1)}px,${(-dy * PX).toFixed(1)}px)`;
+      if (!b.g) { const z = s / b.r; b.el.style.transform = `${move} scale(${(z * (1 + wob)).toFixed(4)},${(z * (1 - wob)).toFixed(4)})`; continue; }
       b.g.position.set(b.x + dx, b.y + dy, b.hover * .3); b.g.scale.set(s * (1 + wob), s * (1 - wob), s);
       b.toy.position.y = .16; b.toy.scale.setScalar(b.fit * (W < 700 ? .77 : .82) * (1 + b.hover * .06));
       b.toy.rotation.set(.16 + ey * .18 + Math.sin(t * .7 + k) * .04, b.turn + ex * .4 + Math.sin(t * .5 + k) * .16 + b.spin, 0);
       b.skin.material.uniforms.t.value = t + k; b.skin.material.uniforms.on.value = b.hover;
-      b.el.style.transform = `translate(${(dx * PX).toFixed(1)}px,${(-dy * PX).toFixed(1)}px)`;
+      b.el.style.transform = move;
     }
     renderer.render(scene, camera);
     if (!shown) { shown = true; stage.append(renderer.domElement); stage.classList.add('live'); }

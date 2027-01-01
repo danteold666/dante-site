@@ -56,7 +56,6 @@ h2{font-size:clamp(1.6rem,3.4vw,2.4rem);text-wrap:balance}
 .live .ball{background:none}.live .ball img,.live .word img{opacity:0}
 /* Куля без 3D-моделі лишається картинкою й після запуску сцени */
 .live .ball.flat{background:radial-gradient(36% 20% at 32% 14%,rgba(255,255,255,.75),transparent),radial-gradient(circle,rgba(60,110,240,.12) 55%,rgba(130,180,255,.55) 100%)}.live .ball.flat img{opacity:1}
-.ball.flat{transition:opacity .6s}.intro .ball.flat{opacity:0}
 .skip-intro{display:none;position:fixed;right:20px;bottom:24px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:12px 22px;font-weight:600}
 .js .hot,.js .tabs,.js .top,.js .notice{transition:opacity .6s,translate .7s cubic-bezier(.2,.9,.3,1)}
 .intro body{overflow:hidden}
