@@ -233,7 +233,7 @@ write('zamovlennia/index.html', page({
     <p class="small">Вартість доставки рахує пошта за своїм тарифом. Щоб оглянути річ до оплати, оберіть відділення, а не поштомат.</p>
   </fieldset>
   <fieldset><legend><i>3</i>Оплата</legend>
-    <div class="picks two">${pick('pay', 'cod', 'При отриманні', 'Платите, коли забираєте посилку', 'checked')}${pick('pay', 'card', 'Карткою онлайн', 'Ще не підключено', 'disabled')}</div>
+    <div class="picks">${pick('pay', 'cod', 'При отриманні', 'Платите, коли забираєте посилку', 'checked')}</div>
     <label>Коментар, якщо потрібно<textarea name="note" rows="2" maxlength="300"></textarea></label>
   </fieldset>
   <label class="agree"><input type="checkbox" name="agree" required><span>Погоджуюся, щоб магазин обробляв мої дані для замовлення, як описано в розділі <a href="../umovy/index.html#dani" target="_blank" rel="noopener">«Ваші дані»</a>.</span></label>
