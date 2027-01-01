@@ -6,6 +6,9 @@
 <title>Піонія: демо сайту квіткарні · Dante</title>
 <meta name="description" content="Демонстраційний сайт вигаданої квіткарні «Піонія»: каталог букетів, конструктор, кошик і замовлення. Зроблено в Dante.">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Якщо змінюєш вбудований <script>, онови його sha256 у CSP нижче, інакше скрипт не запуститься -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-phVwWeNSmEqIaOVX6LZIb4GU6V564ysGH1/7FBMpnuY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.unsplash.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#140f10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23231417'/%3E%3Cg fill='%23eaa9a2'%3E%3Ccircle cx='16' cy='11' r='5'/%3E%3Ccircle cx='11' cy='17' r='5'/%3E%3Ccircle cx='21' cy='17' r='5'/%3E%3C/g%3E%3Ccircle cx='16' cy='15.5' r='3' fill='%23f6d3c8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -29,7 +32,7 @@ h3{font-size:19px}
 .scene,.petals{position:fixed;inset:0;overflow:hidden;pointer-events:none}.scene{z-index:-3}.petals{z-index:5}
 .bg{position:absolute;inset:-4%;z-index:-3;background:url(img/bg.webp) center/cover no-repeat;animation:drift 40s ease-in-out infinite alternate}
 .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#140f1099,#140f10e6 70%)}
-.glow{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.28;pointer-events:none}
+.glow{position:absolute;will-change:transform;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.28;pointer-events:none}
 .glow.a{background:#d96f86;top:-25vmax;left:-20vmax;animation:orbit 22s ease-in-out infinite alternate}
 .glow.b{background:#f3c98b;bottom:-30vmax;right:-25vmax;opacity:.16;animation:orbit 28s ease-in-out infinite alternate-reverse}
 @keyframes drift{to{transform:scale(1.08) translate(-1%,1%)}}
@@ -57,8 +60,8 @@ button:active,.btn:active{transform:scale(.95)}
 button:focus-visible,.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .primary{background:linear-gradient(120deg,#f8cfc3,#ee9ca0 50%,#d96f86);border-color:transparent;color:var(--dark);box-shadow:0 6px 22px #d96f8640}
 .primary:hover{box-shadow:0 10px 34px #eea9a370,0 0 0 4px #eea9a322}
-.primary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,#ffffffa0,transparent);transform:skewX(-20deg);animation:shine 3.8s infinite}
-@keyframes shine{0%,62%{left:-60%}100%{left:135%}}
+.primary::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,#ffffffa0,transparent);transform:translateX(-160%) skewX(-20deg);animation:shine 3.8s infinite;pointer-events:none;will-change:transform}
+@keyframes shine{0%,62%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(360%) skewX(-20deg)}}
 .pulse{animation:ring 2.6s infinite}
 @keyframes ring{0%{box-shadow:0 0 0 0 #eea9a366}70%{box-shadow:0 0 0 14px #eea9a300}100%{box-shadow:0 0 0 0 #eea9a300}}
 .ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff8;pointer-events:none;animation:ripple .6s ease-out forwards}
@@ -93,7 +96,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible,summary:focus-visible,in
 @keyframes run{to{transform:translateX(-50%)}}
 
 /* блоки */
-section.block{background:#1a1415d9;border:1px solid #ffffff14;border-radius:28px;padding:30px 20px;margin-bottom:22px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+section.block{scroll-margin-top:100px;background:#1a1415d9;border:1px solid #ffffff14;border-radius:28px;padding:30px 20px;margin-bottom:22px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chips button{font-size:14px;padding:7px 15px;min-height:38px}
@@ -103,7 +106,7 @@ select#sort{width:auto;padding:8px 12px;border-radius:999px}
 
 /* каталог */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:18px}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s,border-color .35s;animation:up .5s ease both;transform-style:preserve-3d}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s,border-color .35s;animation:up .5s ease backwards;transform-style:preserve-3d}
 .card:hover{border-color:var(--rose);box-shadow:0 18px 40px #000a,0 0 0 1px #eea9a355,0 0 34px #eea9a333}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),#ffffff1f,transparent 45%);opacity:0;transition:opacity .3s}
 .card:hover::after{opacity:1}
@@ -331,13 +334,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 
     <h2 id="dlgTitle">Ваше замовлення</h2>
     <div id="lines"></div>
     <div id="fields">
-      <label for="n">Ваше ім'я</label><input id="n" autocomplete="name" required>
-      <label for="p">Телефон</label><input id="p" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380" required>
+      <label for="n">Ваше ім'я</label><input id="n" autocomplete="name" maxlength="60" required>
+      <label for="p">Телефон</label><input id="p" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380 67 123 45 67" maxlength="20" pattern="\+?[0-9 \(\)\-]{10,20}" title="Номер телефону, наприклад +380 67 123 45 67" required>
       <div id="ship"><label for="w">Отримання</label><select id="w"><option value="d">Доставка (150 грн)</option><option value="s">Самовивіз</option></select></div>
-      <div id="addr"><label for="a">Адреса доставки</label><input id="a" autocomplete="street-address" required></div>
+      <div id="addr"><label for="a">Адреса доставки</label><input id="a" autocomplete="street-address" maxlength="150" required></div>
       <label for="d">Дата</label><input id="d" type="date" required>
       <label for="t">Час (9:00–20:00)</label><input id="t" type="time" min="09:00" max="20:00" required>
-      <label for="c">Текст листівки або побажання</label><textarea id="c" rows="2"></textarea>
+      <label for="c">Текст листівки або побажання</label><textarea id="c" rows="2" maxlength="300"></textarea>
       <div class="total"><span>Разом</span><b id="total"></b></div>
     </div>
     <div class="row"><button type="button" id="close">Закрити</button><button class="primary" id="send">Замовити</button></div>
@@ -468,7 +471,7 @@ function setPhoto(box,shot,w,h,alt){
 }
 function build(){
   const n=+$('#count2').value;
-  if(window.Bouquet3D&&Bouquet3D.ready())Bouquet3D.set({kind,count:n,wrap:paper});
+  if(window.Bouquet3D&&Bouquet3D.ready()){cancelAnimationFrame(build.raf);build.raf=requestAnimationFrame(()=>Bouquet3D.set({kind,count:+$('#count2').value,wrap:paper}))}
   $('#countText').textContent=n;$('#sum').textContent=ownPrice().toLocaleString('uk-UA')+' грн';
   const k=kinds[kind],w=wraps[paper];
   setPhoto('#pvMain',k[3],440,550,`Букет: ${k[0].toLowerCase()}`);
@@ -509,7 +512,7 @@ let started3d=false;
 function start3d(){
   if(started3d)return;started3d=true;
   (window.THREE?Promise.resolve():loadScript('../tattoo/three.min.js')).then(()=>loadScript('bouquet3d.js')).then(()=>{
-    if(!window.Bouquet3D||!Bouquet3D.mount($('#pv3d')))return;
+    if(!window.Bouquet3D||!Bouquet3D.mount($('#pv3d'),()=>$('#preview').classList.remove('has3d','is3d')))return;
     $('#preview').classList.add('has3d','is3d');build();
     $('#pv3d').addEventListener('pointerdown',()=>$('#preview').classList.add('touched'),{once:true});
   }).catch(()=>{});
@@ -537,7 +540,7 @@ document.addEventListener('click',e=>{
   }
   if(b.id==='close'||b.id==='ok'||b.id==='x')$('#dlg').close();
 });
-$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+$('#dlg').addEventListener('click',e=>{if(e.target!==$('#dlg'))return;const r=$('#dlg').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#dlg').close()});
 $('#count2').oninput=build;
 $('#w').onchange=()=>sync();
 $('#sort').onchange=e=>{sort=e.target.value;draw()};

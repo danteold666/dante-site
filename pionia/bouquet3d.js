@@ -131,16 +131,17 @@
 
   // ---------- сцена
   var S={};
-  function mount(el){
+  function mount(el,onLost){
     try{
       var cv=document.createElement('canvas');
       var gl=cv.getContext('webgl2',{antialias:true,alpha:true})||cv.getContext('webgl',{antialias:true,alpha:true});
       if(!gl)return false;
-      S.el=el;
+      S.el=el;S.onLost=onLost;
       S.r=new T.WebGLRenderer({canvas:cv,context:gl,antialias:true,alpha:true});
       S.r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
       S.r.outputEncoding=T.sRGBEncoding;S.r.toneMapping=T.ACESFilmicToneMapping;S.r.toneMappingExposure=1.05;
       el.appendChild(cv);cv.setAttribute('aria-hidden','true');
+      cv.addEventListener('webglcontextlost',function(e){e.preventDefault();S.ok=false;if(S.onLost)S.onLost()});
       S.scene=new T.Scene();
       S.cam=new T.PerspectiveCamera(30,1,0.1,100);
       S.scene.add(new T.HemisphereLight(0xfff3ef,0x2a1a1c,0.95));
@@ -174,7 +175,7 @@
     return S.cache[key];
   }
   function clearRoot(){
-    S.root.traverse(function(o){if(o.geometry&&o.userData.own)o.geometry.dispose()});
+    S.root.traverse(function(o){if(o.geometry&&o.userData.own)o.geometry.dispose();if(o.material&&o.material.userData.own&&o.material.dispose)o.material.dispose()});
     while(S.root.children.length)S.root.remove(S.root.children[0]);
   }
   function set(opt){
@@ -204,7 +205,8 @@
       stems.push(base);
     }
     // зелень між квітами й по краю
-    var lg=leafGeo(s*1.7,s*0.9),nl=Math.round(7+n*0.45);
+    if(!S.cache['leaf'+kind])S.cache['leaf'+kind]=leafGeo(s*1.7,s*0.9);
+    var lg=S.cache['leaf'+kind],nl=Math.round(7+n*0.45);
     for(i=0;i<nl;i++){
       var la=i/nl*PI*2+r()*0.3, lr=Rc*(0.75+r()*0.3), ly=cy+Math.sqrt(Math.max(0.01,Rs*Rs-lr*lr))-s*0.45;
       var leaf=new T.Mesh(lg,S.petalMat);leaf.userData.own=false;
@@ -225,14 +227,14 @@
     // обгортка: дві частини паперу, спідниця під перев'язкою, стрічка з бантом
     var rimY=cy+Math.sqrt(Math.max(0.01,Rs*Rs-Rc*Rc))-s*0.35, R=Rc+s*0.75;
     var tex=W.fiber?S.tex.kraft:S.tex.plain;
-    var pmat=new T.MeshStandardMaterial({vertexColors:true,map:tex,roughness:W.fiber?0.92:0.75,side:T.DoubleSide});
+    var pmat=new T.MeshStandardMaterial({vertexColors:true,map:tex,roughness:W.fiber?0.92:0.75,side:T.DoubleSide});pmat.userData.own=true;
     var wrapG=new T.Group();
     [{rb:0.2,R:R*0.93,yb:tie.y,yt:rimY-0.05,phi0:0,phiLen:PI*2,back:0.35,seed:3},
      {rb:0.23,R:R,yb:tie.y,yt:rimY-0.2,phi0:0.9,phiLen:PI*1.45,back:0.55,seed:9}].forEach(function(o){
       o.color=W.paper;o.edge=W.edge;var w=new T.Mesh(wrapSheet(o),pmat);w.userData.own=true;wrapG.add(w);
     });
     var skirt=new T.Mesh(wrapSheet({rb:0.2,R:0.34,yb:tie.y,yt:tie.y-0.38,phi0:0,phiLen:PI*2,back:0,seed:5,color:W.paper,edge:W.paper}),pmat);skirt.userData.own=true;wrapG.add(skirt);
-    var rmat=new T.MeshStandardMaterial({color:col(W.ribbon),roughness:0.35,metalness:0.05});
+    var rmat=new T.MeshStandardMaterial({color:col(W.ribbon),roughness:0.35,metalness:0.05});rmat.userData.own=true;
     var band=new T.Mesh(new T.TorusGeometry(0.225,0.03,8,40),rmat);band.rotation.x=PI/2;band.position.y=tie.y;band.userData.own=true;wrapG.add(band);
     [-1,1].forEach(function(sd){var loopM=new T.Mesh(new T.TorusGeometry(0.11,0.028,8,24),rmat);loopM.scale.set(1,0.55,1);loopM.position.set(sd*0.1,tie.y,0.25);loopM.rotation.set(0,sd*0.5,sd*0.5);loopM.userData.own=true;wrapG.add(loopM);
       var tail=new T.Mesh(new T.BoxGeometry(0.05,0.32,0.012),rmat);tail.position.set(sd*0.06,tie.y-0.17,0.25);tail.rotation.z=sd*0.25;tail.userData.own=true;wrapG.add(tail)});
