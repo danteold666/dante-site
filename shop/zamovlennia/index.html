@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IWeQdKE+zAxXeIbIUnQcGmP4k0sotuLGBonAvWYDPQg=' 'sha256-M7r+5yxoEclJ/ls4QSR82LIwUAxFyK1EdJLJldHmcTo='; style-src 'self'; img-src 'self' https://dropt.in.ua; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IWeQdKE+zAxXeIbIUnQcGmP4k0sotuLGBonAvWYDPQg=' 'sha256-c3fJZHrzvdagvDsTAv34oOvls7jKZQVXyxsVpQ+z9/U='; style-src 'self'; img-src 'self' https://dropt.in.ua; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="same-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оформлення замовлення | D-Store</title>
@@ -34,7 +34,7 @@ if(k){d.classList.add(k);e.viewTransition.finished.finally(()=>d.classList.remov
 <body>
 <div class="bg" aria-hidden="true"></div>
 <a class="skip" href="#main">До вмісту</a>
-<p class="notice">Скоро відкриття. Замовлення ще не приймаємо.</p>
+
 <header class="top wrap">
   <a class="logo" href="../index.html"><img src="../assets/3d/word.webp?v=02b2fa15fc" width="1000" height="220" alt="D-Store"></a>
   <nav aria-label="Головне меню"><a href="../index.html">Головна</a><a href="../katalog/index.html">Каталог</a><a href="../umovy/index.html">Доставка й оплата</a></nav>
@@ -60,9 +60,9 @@ if(k){d.classList.add(k);e.viewTransition.finished.finally(()=>d.classList.remov
     <label>Коментар, якщо потрібно<textarea name="note" rows="2" maxlength="300"></textarea></label>
   </fieldset>
   <label class="agree"><input type="checkbox" name="agree" required><span>Погоджуюся, щоб магазин обробляв мої дані для замовлення, як описано в розділі <a href="../umovy/index.html#dani" target="_blank" rel="noopener">«Ваші дані»</a>.</span></label>
-  <button class="btn big-btn">Показати приклад замовлення</button>
+  <button class="btn big-btn">Замовити</button>
   <p class="err" role="alert" data-fail hidden></p>
-  <p class="small">Магазин ще не відкрито: ви побачите приклад, він нікуди не надсилається. <a href="../umovy/index.html">Умови</a></p>
+  <p class="small">Без передоплати. Ми зв’яжемося з вами й підтвердимо замовлення. <a href="../umovy/index.html">Умови</a></p>
 </form>
 <aside class="panel" aria-labelledby="your"><h2 id="your">Ваше замовлення</h2><div data-summary></div><button type="button" class="link" data-open-cart>Змінити кошик</button></aside>
 <div class="panel checkout-empty"><p>Кошик порожній. Додайте товар, і тут з’явиться форма замовлення.</p><a class="btn" href="../katalog/index.html">До каталогу</a></div></div>
@@ -86,7 +86,7 @@ if(k){d.classList.add(k);e.viewTransition.finished.finally(()=>d.classList.remov
   </section>
   <button type="button" class="bot-open" aria-expanded="false" aria-controls="bot-panel" aria-label="Помічник"><img src="../assets/3d/bot.webp?v=6a82ade7a6" alt="" width="320" height="320"></button>
 </div>
-<script>window.SHOP={"up":"../","live":false,"telegram":"dante_sites_bots","sku":null,"orders":"https://script.google.com/macros/s/AKfycbyKOrbISl3Zg79Wiih3OBd_EykPiLhgx633ArYjUZ5YxZUVfUAu5wgSHWt1JJGYgpqbVA/exec"}</script>
+<script>window.SHOP={"up":"../","live":true,"telegram":"dante_sites_bots","sku":null,"orders":"https://script.google.com/macros/s/AKfycbyKOrbISl3Zg79Wiih3OBd_EykPiLhgx633ArYjUZ5YxZUVfUAu5wgSHWt1JJGYgpqbVA/exec"}</script>
 <script src="../assets/items.js?v=51e25cdcd3" defer></script>
 <script src="../assets/shop.js?v=2b1dccb4bb" defer></script>
 <script type="module" src="../assets/bot.mjs?v=45abe8f074"></script>
